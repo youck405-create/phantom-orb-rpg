@@ -176,7 +176,7 @@ async function endDrag(){
   }
   state.lastClearStats={groups:clearGroupCount,orbs:clearedOrbCount,chains:chain,combos:comboCount,byChain:groupBreakdown};
   comboEl.classList.remove("skyfall");
-  if(!chain){comboEl.textContent="";advanceEnemyTurns();renderAll();save();return}
+  if(!chain){comboEl.textContent="";if(state.playerStunned){state.playerStunned=false;log("💫 我方暈眩，本回合攻擊失效。")}advanceEnemyTurns();renderAll();save();return}
   damage=Math.round(damage*(1+(comboCount-1)*.3));
   if(state.playerStunned){damage=0;state.playerStunned=false;log("💫 我方暈眩，本回合攻擊失效；補血效果正常。")}
   const critChance=playerCritChance(comboCount);const isCritical=Math.random()<critChance;if(isCritical)damage*=3;

@@ -164,8 +164,6 @@ async function endDrag(){
  }catch(err){
   console.error("消除流程錯誤",err);
   comboEl.classList.remove("skyfall");
-  comboEl.textContent="流程已恢復，請再試一次";
-  log("消除流程發生異常，已解除操作鎖定。");
   try{renderAll()}catch(renderErr){console.error(renderErr)}
  }finally{
   resolving=false;

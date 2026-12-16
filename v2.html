@@ -157,7 +157,7 @@ async function endDrag(){
   const isCritical=Math.random()<0.15;if(isCritical)damage*=3;
   let target=state.enemyParty?.[state.targetEnemy];if(!target||target.hp<=0){state.targetEnemy=state.enemyParty.findIndex(e=>e.hp>0);target=state.enemyParty[state.targetEnemy]}if(target)target.hp=Math.max(0,target.hp-damage);state.enemyHp=target?.hp||0;
   state.playerHp=Math.min(maxHp(),state.playerHp+heal);
-  comboEl.textContent=comboCount+" Combo！"+(skyfall?"（天降追加 "+skyfall+" 輪）":"")+(isCritical?"　💥暴擊！":"")+" 造成 "+damage+" 傷害";
+  comboEl.textContent=comboCount+" Combo！"+(skyfall?"（天降追加 "+skyfall+" 輪）":"")+(isCritical?"　💥暴擊！":"");
   log(comboCount+" Combo"+(skyfall?"，天降追加 "+skyfall+" 輪":"")+(isCritical?"，💥暴擊 3 倍傷害":"")+"，造成 "+damage+" 傷害。"+(heal?"恢復 "+heal+" 生命。":""));
   renderEnemy();showEnemyDamage(state.targetEnemy,damage,isCritical);
   if((state.enemyParty||[]).every(enemy=>enemy.hp<=0)){

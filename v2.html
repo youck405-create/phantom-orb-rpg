@@ -101,7 +101,43 @@
 .damage-float.attack-lifesteal .attack-icon{filter:drop-shadow(0 0 10px #ff477d)}
 .damage-float.attack-charge .attack-icon{filter:drop-shadow(0 0 10px #ffc05c)}
 @keyframes attackIconPop{0%{opacity:0;transform:translateY(12px) scale(.45) rotate(-18deg)}65%{opacity:1;transform:translateY(-3px) scale(1.18) rotate(5deg)}100%{opacity:1;transform:translateY(0) scale(1)}}
-</style></head><body><main class="app">
+
+/* V2.1 mobile presentation only */
+.app[data-view="battle"]{gap:5px;max-width:560px}
+.app[data-view="battle"]>header{order:0;justify-content:flex-end;padding:2px 4px}
+.app[data-view="battle"] .brand{display:none}
+.app[data-view="battle"] #enemyPanel{order:1;min-height:145px;padding:9px;overflow:visible;background:radial-gradient(ellipse at 50% 0%,#694b77,#211a36 65%,#151021);position:relative}
+.app[data-view="battle"] #teamPanel{order:2;padding:7px 8px;margin-top:0;position:relative}
+.app[data-view="battle"] #battlePanel{order:3;padding:6px;margin-top:0;background:#171020}
+.app[data-view="battle"] #rewardPanel,.app[data-view="battle"] #logPanel,.app[data-view="battle"]>footer{display:none!important}
+.app[data-view="battle"] #enemyPanel h2,.app[data-view="battle"] #teamPanel h2,.app[data-view="battle"] #battlePanel h2{display:none}
+.app[data-view="battle"] #enemyPanel>.row{justify-content:center}
+#enemyPanel .enemy{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:5px;align-items:start}
+#enemyPanel .enemy-unit{padding:5px 3px;min-width:0;background:#20172b88;border-radius:10px}
+#enemyPanel .enemy-unit .enemyicon{height:62px!important;font-size:48px!important}
+#enemyPanel .enemy-unit.boss .enemyicon{height:82px!important;font-size:65px!important}
+#enemyPanel .hp-caption{font-size:10px;line-height:1.3}
+#enemyPanel .hp-caption small{font-size:9px}
+#enemyPanel .counter-label{display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:wrap;font-size:10px}
+#enemyPanel .enemy-health{height:11px;margin:4px 0}
+#teamPanel .team-health{height:12px;margin:3px 0 5px}
+#teamPanel .team-status-wrap{padding:0;margin:3px 0 5px;border:0;background:transparent}
+#teamPanel .team-status-title,#teamPanel .status-empty{display:none}
+#teamPanel .team-status-bar{min-height:0}
+#teamPanel .status-chip{font-size:12px;padding:4px 9px}
+#teamPanel .hero{padding:4px 2px;border-radius:8px}
+#teamPanel .hero .face{font-size:24px}
+#battlePanel .board{gap:4px;padding:5px;border-radius:9px;touch-action:none}
+#battlePanel .buttons button{min-height:42px;font-size:11px}
+#battlePanel .stun-status{font-size:11px;padding:5px;margin:0 0 5px}
+.app[data-view="home"] #homeScreen{gap:14px}
+.app[data-view="home"] .home-action{min-height:64px;border-radius:14px;box-shadow:0 5px 18px #0006}
+.app[data-view="training"] #teamPanel{order:1}
+.app[data-view="training"] #rosterPanel{order:2}
+.app[data-view="training"] #logPanel,.app[data-view="training"] #rewardPanel{display:none!important}
+@media(max-width:390px){body{padding-left:6px;padding-right:6px}.app[data-view="battle"] #enemyPanel{min-height:120px}.app[data-view="battle"] #enemyPanel .enemy-unit .enemyicon{height:52px!important;font-size:42px!important}#battlePanel .board{gap:3px;padding:4px}#teamPanel .hero .face{font-size:21px}}
+
+</style></head><body><main class="app home-mode" data-view="home">
 <header><div class="brand">幻龍轉珠 RPG<small>FANTASY ORB CHRONICLES · V2</small></div><span class="pill" id="goldDisplay">🪙 100 金幣</span></header>
 
 <div class="home-screen" id="homeScreen"><div class="home-hero"><div class="home-dragon">🐉</div><h1>幻龍轉珠 RPG</h1><p>選擇你的冒險方式</p></div><button id="homeBattle" class="gold home-action">⚔️ 進入關卡</button><button id="homeTraining" class="home-action">🧙 進入養成</button><div class="home-progress" id="homeProgress"></div></div><section class="panel enemy-panel" id="enemyPanel"><div class="stage-intro" id="stageIntro"><span id="introStage">第 1 關</span><b id="introEnemy">緋焰幼龍</b></div><div class="row"><h2>⚔️ 關卡魔物</h2><span class="pill" id="stageTag">第 1 關</span></div><div class="enemy"><div class="hp-caption"><b>魔物生命</b><small class="hint" id="enemyHp">HP 800 / 800</small></div><div class="bar enemy-health"><i id="enemyBar"></i></div><div class="enemyicon" id="enemyIcon">🐉</div><div class="enemy-info"><b id="enemyName">緋焰幼龍</b><div class="hint" id="enemyDesc">火屬性・試煉守衛</div></div></div><div class="enemy-detail-backdrop" id="enemyDetail" aria-hidden="true"><div class="enemy-detail-card"><button class="detail-close" id="closeEnemyDetail">✕</button><div class="detail-monster-icon" id="detailIcon">🐉</div><h3 id="detailName">魔物名稱</h3><div class="detail-hp" id="detailHp"></div><div class="detail-trait" id="detailTrait"></div><p id="detailDesc"></p><small>點擊其他魔物可切換攻擊目標</small></div></div></section>

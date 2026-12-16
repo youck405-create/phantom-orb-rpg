@@ -13,6 +13,38 @@
 @keyframes orbClear{0%{transform:scale(1);opacity:1;filter:brightness(1)}24%{transform:scale(1.22);opacity:1;filter:brightness(1.65)}48%{transform:scale(1.3);opacity:1;filter:brightness(1.9) saturate(.65)}76%{transform:scale(.62) rotate(18deg);opacity:.58;filter:brightness(1.45)}100%{transform:scale(.02) rotate(45deg);opacity:0;filter:brightness(1.8)}}@keyframes clearCore{0%,20%{transform:scale(.25);opacity:0}45%{transform:scale(1.1);opacity:.95}100%{transform:scale(1.7);opacity:0}}@keyframes clearRing{0%{transform:scale(.4);opacity:0}24%{transform:scale(.7);opacity:1}68%{transform:scale(1.45);opacity:.85}100%{transform:scale(2);opacity:0}}@keyframes skyPulse{from{transform:scale(1)}to{transform:scale(1.08)}}
 
 @keyframes orbDrop{0%{transform:translateY(-650%) scale(.78);opacity:.08;filter:brightness(1.45)}68%{transform:translateY(7%) scale(1.08);opacity:1}84%{transform:translateY(-3%) scale(.98)}100%{transform:translateY(0) scale(1);opacity:1;filter:brightness(1.22)}}
+
+/* Dungeon battle layout */
+.app{display:flex;flex-direction:column;gap:0;padding-top:7px}
+.app>header{order:0;padding:3px 4px 7px}
+.app>section:nth-of-type(1){order:1;margin-top:5px;padding:9px 11px;background:linear-gradient(110deg,#342044dd,#171329ee);border-color:#70517e}
+.app>section:nth-of-type(2){order:2;min-height:150px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 50% 5%,#8a536b88,transparent 58%),linear-gradient(180deg,#30203f 0%,#21172f 58%,#141020 100%);border-color:#87658e}
+.app>section:nth-of-type(2):before{content:"";position:absolute;inset:auto 0 0;height:42px;background:linear-gradient(transparent,#0c0918aa);pointer-events:none}
+.app>section:nth-of-type(2) h2{position:relative;z-index:1;margin-bottom:5px}
+.app>section:nth-of-type(2) .enemy{position:relative;z-index:1;flex-direction:column;gap:4px;text-align:center}
+.app>section:nth-of-type(2) .enemyicon{width:100%;height:80px;background:transparent;border:0;border-radius:0;font-size:66px;filter:drop-shadow(0 8px 6px #0009);animation:enemyFloat 3s ease-in-out infinite}
+.app>section:nth-of-type(2) .enemy>div:last-child{width:100%}
+.app>section:nth-of-type(2) .bar{height:10px;max-width:360px;margin:6px auto 3px;background:#130d1e;border:1px solid #a67a83}
+.app>section:nth-of-type(3){order:4;padding:10px 9px 12px;background:linear-gradient(160deg,#251b37,#120e20);border-color:#80618d}
+.app>section:nth-of-type(3) .row h2{margin:0}
+.app>section:nth-of-type(3) .combo{min-height:34px;padding:3px}
+.app>section:nth-of-type(3) .board{gap:4px;padding:6px;border-radius:10px;background:linear-gradient(145deg,#0a0812,#1a1228);border-color:#725784;box-shadow:inset 0 0 14px #000b,0 4px 12px #0007}
+.app>section:nth-of-type(3) .buttons{margin-top:8px}
+.app>section:nth-of-type(3) p{margin:7px 2px 0}
+.app>section:nth-of-type(4){order:3;padding:8px 9px;margin-top:8px;background:linear-gradient(90deg,#1d172b,#30213e,#1d172b);border-color:#665078}
+.app>section:nth-of-type(4) h2{margin-bottom:6px}
+.app>section:nth-of-type(4) .team{gap:5px}
+.app>section:nth-of-type(4) .hero{padding:4px 2px;background:#171126bb}
+.app>section:nth-of-type(4) .hero .face{font-size:24px}
+.app>section:nth-of-type(4) .hero b{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app>section:nth-of-type(4) .hero small{font-size:8px}
+.app>section:nth-of-type(4) p{margin:5px 0 0}
+.app>section:nth-of-type(5){order:5}
+.app>section:nth-of-type(6){order:6}
+.app>section:nth-of-type(7){order:7}
+@keyframes enemyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:390px){.app>section:nth-of-type(2){min-height:136px}.app>section:nth-of-type(2) .enemyicon{height:70px;font-size:58px}.app>section:nth-of-type(3) .board{gap:3px;padding:5px}.app>section:nth-of-type(4) .hero .face{font-size:21px}}
+
 @media(prefers-reduced-motion:reduce){.orb.falling,.board.skyfall-board,.combo.skyfall{animation:none!important}}</style></head><body><main class="app">
 <header><div class="brand">幻龍轉珠 RPG<small>FANTASY ORB CHRONICLES · V2</small></div><span class="pill">繁體中文版</span></header>
 <section class="panel"><div class="row"><div><small class="hint">冒險者・星界召喚師</small><div><b id="playerName">星界試煉</b></div></div><span class="pill" id="stageTag">第 1 關</span></div><div class="stats"><div class="stat"><b id="teamHp">0</b><small>隊伍生命</small></div><div class="stat"><b id="teamAtk">0</b><small>隊伍攻擊</small></div><div class="stat"><b id="gold">100</b><small>金幣</small></div></div><div class="hint" id="progress">通關進度：0 / 5</div></section>

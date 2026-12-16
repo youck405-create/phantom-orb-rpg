@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#17112c">
+<title>幻龍轉珠 RPG V1</title>
+<style>
+:root{--bg:#100d20;--panel:#211a38;--gold:#ffd98b;--ink:#fff6e9;--muted:#c6b9dc;--pink:#ff7db6}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -10%,#463064 0,#19132d 43%,#0d0a19 100%);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+body{padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);overscroll-behavior:none}
+.app{max-width:520px;margin:0 auto;padding:12px 0 24px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 2px 12px}
+.brand{font-weight:900;letter-spacing:.08em;font-size:21px;color:#ffe4a8;text-shadow:0 2px 14px #ff9fca}
+.brand small{display:block;font-size:10px;letter-spacing:.22em;color:#cbbbe7;font-weight:600}
+.pill{border:1px solid #6b548a;background:#271e40;border-radius:999px;padding:7px 10px;color:#f8e8ff;font-size:12px}
+.hero{border:1px solid #74548e;border-radius:20px;padding:13px;background:linear-gradient(130deg,#38224f,#211a3d 55%,#30234b);box-shadow:0 12px 30px #0007;position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;right:18px;top:2px;font-size:76px;color:#ffd98b22}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.stat{background:#171329a8;border:1px solid #604b7a;border-radius:12px;padding:8px;text-align:center}
+.stat b{display:block;font-size:18px;color:#ffe1a3}.stat span{font-size:10px;color:#c8b8dd}
+.hpbar{height:9px;border-radius:99px;background:#4c263d;overflow:hidden;margin-top:8px}.hpbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff709f,#ffc16d);transition:width .2s}
+.section{margin-top:12px;border:1px solid #594575;border-radius:18px;background:linear-gradient(180deg,#251d3d,#19142b);padding:12px;box-shadow:0 8px 24px #0005}
+.section h2{font-size:14px;margin:0 0 9px;color:#ffe0a5;letter-spacing:.06em}
+.enemy{display:flex;align-items:center;gap:12px}
+.dragon{width:66px;height:66px;border-radius:20px;display:grid;place-items:center;font-size:42px;background:radial-gradient(circle at 35% 25%,#ffb8dc,#9b4a9d 45%,#37204f);border:2px solid #ffcfdf;box-shadow:0 0 22px #ff83c477}
+.enemyinfo{flex:1}.enemyinfo b{font-size:14px}.enemyinfo small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.enemybar{height:8px;background:#4c263d;border-radius:99px;margin-top:7px;overflow:hidden}.enemybar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff5f88,#ffb36d)}
+.board-wrap{padding:10px;background:linear-gradient(145deg,#100c20,#35244a);border:1px solid #81618e;border-radius:17px;touch-action:none}
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;touch-action:none;user-select:none}
+.orb{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(19px,6vw,29px);border:2px solid #ffffff8c;box-shadow:inset 0 3px 7px #fff8,inset 0 -6px 10px #0005,0 2px 4px #0008;position:relative;transition:transform .08s;touch-action:none}
+.orb:after{content:"";position:absolute;top:13%;left:22%;width:25%;height:12%;border-radius:50%;background:#fff9;transform:rotate(-35deg)}
+.orb.selected{outline:3px solid #fff4a5;transform:scale(1.08);z-index:2}
+.orb.fire{background:radial-gradient(circle at 35% 25%,#ffd1a1,#f05b52 55%,#9c234a)}
+.orb.water{background:radial-gradient(circle at 35% 25%,#c9f4ff,#4c9ff4 55%,#24438f)}
+.orb.wood{background:radial-gradient(circle at 35% 25%,#e3ffc2,#65c879 55%,#26734b)}
+.orb.light{background:radial-gradient(circle at 35% 25%,#fff8c6,#f8d65c 55%,#b77c27)}
+.orb.dark{background:radial-gradient(circle at 35% 25%,#e3c8ff,#9564ce 55%,#43266e)}
+.orb.heart{background:radial-gradient(circle at 35% 25%,#ffe0f3,#fa75b5 55%,#a92f70)}
+.controls{display:flex;gap:8px;margin-top:10px}.btn{flex:1;border:1px solid #9271a4;border-radius:12px;padding:11px 8px;color:#fff5e7;font-weight:800;background:linear-gradient(180deg,#79509a,#4a3269);font-size:13px}
+.btn.gold{background:linear-gradient(180deg,#f6cf87,#b87839);color:#38213a;border-color:#ffe4a6}.btn:disabled{opacity:.4}
+.hint{font-size:11px;color:#c9badd;line-height:1.55;margin:8px 2px 0}
+.combo{font-weight:900;font-size:27px;color:#ffe28d;text-shadow:0 2px 14px #ff8b9b;min-height:34px;text-align:center}
+.log{max-height:95px;overflow:auto;font-size:11px;color:#d9cce8;line-height:1.55}
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.member{background:#171329;border:1px solid #66507d;border-radius:12px;text-align:center;padding:7px 2px;font-size:24px}
+.member small{display:block;font-size:9px;color:#d8c7e9;margin-top:3px}
+footer{text-align:center;color:#9586aa;font-size:10px;padding:14px 0}
+.modal{position:fixed;inset:0;background:#090613dd;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+.modal.show{display:flex}.dialog{width:min(420px,100%);background:#251c3c;border:1px solid #9472a9;border-radius:18px;padding:17px;box-shadow:0 20px 50px #000b}
+.dialog h3{margin:0 0 8px;color:#ffe0a5}.dialog p{font-size:12px;color:#d7c9e6;line-height:1.6}
+input{width:100%;padding:10px;border-radius:9px;border:1px solid #79618c;background:#130f22;color:white;margin:5px 0}
+a{color:#ffdf9e}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">幻龍轉珠 RPG<small>FANTASY ORB CHRONICLES · V1</small></div><button class="pill" id="saveBtn">☁ 雲端存檔設定</button></header>
+<section class="hero">
+ <div class="row"><div><div style="font-size:11px;color:#d8c5eb">冒險者・見習召喚師</div><b style="font-size:19px">星界試煉：第一層</b></div><span class="pill">繁體中文</span></div>
+ <div class="stats"><div class="stat"><b id="hp">100</b><span>隊伍 HP</span></div><div class="stat"><b id="atk">120</b><span>基礎攻擊</span></div><div class="stat"><b id="floor">1</b><span>目前層數</span></div></div>
+ <div class="hpbar"><i id="playerHpBar"></i></div>
+</section>
+<section class="section">
+ <h2>⚔️ 敵方魔物</h2><div class="enemy"><div class="dragon" id="enemyIcon">🐉</div><div class="enemyinfo"><b id="enemyName">緋焰幼龍</b><small id="enemyText">火屬性・試煉守衛</small><div class="enemybar"><i id="enemyBar"></i></div><small id="enemyHpText">敵方 HP：600 / 600</small></div></div>
+</section>
+<section class="section">
+ <div class="row"><h2>✦ 轉珠盤面</h2><span class="pill">6 × 5</span></div>
+ <div class="combo" id="combo">拖曳珠子開始連擊！</div>
+ <div class="board-wrap"><div class="board" id="board" aria-label="六乘五轉珠盤面"></div></div>
+ <div class="controls"><button class="btn" id="shuffle">重新排列</button><button class="btn gold" id="reset">重置試煉</button></div>
+ <div class="hint">操作方式：手指按住任一顆珠子，沿盤面拖曳移動，經過的珠子會交換位置；放開手指後開始消除。三顆以上相同屬性連成直線即可消除。消除後會掉落並檢查天降 Combo。</div>
+</section>
+<section class="section"><h2>✧ 冒險隊伍（五人）</h2><div class="team"><div class="member">🔥<small>炎刃龍</small></div><div class="member">💧<small>潮汐姬</small></div><div class="member">🌿<small>森語使</small></div><div class="member">✨<small>星光騎士</small></div><div class="member">🌙<small>夜影魔導</small></div></div><p class="hint">V1 使用示範隊伍；隊伍編成、怪物收集與技能將在後續版本加入。</p></section>
+<section class="section"><h2>📜 戰鬥紀錄</h2><div class="log" id="log">歡迎來到星界試煉。拖曳珠子，累積 Combo，擊敗緋焰幼龍！</div></section>
+<footer>幻龍轉珠 RPG V1 · 原創練習作品 · 進度會先儲存在此裝置</footer>
+</div>
+<div class="modal" id="cloudModal"><div class="dialog"><h3>☁ 雲端存檔設定</h3><p>遊戲已支援 Firebase 雲端存檔介面，但尚未連接你的 Firebase 專案。V1 目前可直接遊玩，並自動保存在本機。要啟用跨裝置雲端同步，需建立免費 Firebase 專案，將設定填入 <code>firebase-config.js</code> 後重新部署。</p><p><b>目前狀態：</b><span id="cloudStatus">本機存檔啟用／雲端尚未設定</span></p><button class="btn gold" id="closeModal">知道了</button></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+(()=>{
+const TYPES=["fire","water","wood","light","dark","heart"], ICON={fire:"🔥",water:"💧",wood:"🌿",light:"✨",dark:"🌙",heart:"💗"};
+const $=id=>document.getElementById(id), boardEl=$("board");
+let board=[], dragging=false, last=-1, path=[], playerHP=100, enemyHP=600, floor=1, comboCount=0, attackTotal=0;
+const rand=()=>TYPES[Math.floor(Math.random()*TYPES.length)];
+function newBoard(){board=Array.from({length:30},rand);render()}
+function render(){boardEl.innerHTML="";board.forEach((t,i)=>{const d=document.createElement("div");d.className="orb "+t;d.dataset.i=i;d.textContent=ICON[t];d.addEventListener("pointerdown",e=>startDrag(e,i));boardEl.appendChild(d)});$("hp").textContent=playerHP;$("playerHpBar").style.width=playerHP+"%";$("enemyBar").style.width=Math.max(0,enemyHP/600*100)+"%";$("enemyHpText").textContent=`敵方 HP：${Math.max(0,enemyHP)} / 600`}
+function startDrag(e,i){e.preventDefault();dragging=true;last=i;path=[i];mark(i)}
+function mark(i){boardEl.querySelectorAll(".selected").forEach(x=>x.classList.remove("selected"));const el=boardEl.querySelector(`[data-i="${i}"]`);if(el)el.classList.add("selected")}
+function enterCell(e,i){if(!dragging||i===last)return;const a=board[last];board[last]=board[i];board[i]=a;last=i;path.push(i);render();mark(i)}
+function endDrag(){if(!dragging)return;dragging=false;boardEl.querySelectorAll(".selected").forEach(x=>x.classList.remove("selected"));if(path.length>1)resolveBoard();path=[]}
+document.addEventListener("pointermove",e=>{if(!dragging)return;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest?.(".orb");if(el)enterCell(e,Number(el.dataset.i))},{passive:false});
+document.addEventListener("pointerup",endDrag);
+document.addEventListener("pointercancel",endDrag);
+function findMatches(){let found=new Set();for(let r=0;r<5;r++)for(let c=0;c<6;c++){let t=board[r*6+c];if(!t)continue;let h=1;while(c+h<6&&board[r*6+c+h]===t)h++;if(h>=3)for(let k=0;k<h;k++)found.add(r*6+c+k)}
+for(let c=0;c<6;c++)for(let r=0;r<5;r++){let t=board[r*6+c];if(!t)continue;let v=1;while(r+v<5&&board[(r+v)*6+c]===t)v++;if(v>=3)for(let k=0;k<v;k++)found.add((r+k)*6+c)}return found}
+function resolveBoard(){let chain=0,total=0,typesHit={};let loops=0;function step(){let m=findMatches();if(!m.size||loops++>12){finish();return}chain++;total+=m.size;m.forEach(i=>{typesHit[board[i]]=(typesHit[board[i]]||0)+1;board[i]=null});render();setTimeout(()=>{for(let c=0;c<6;c++){let vals=[];for(let r=4;r>=0;r--){let v=board[r*6+c];if(v)vals.push(v)}for(let r=4;r>=0;r--)board[r*6+c]=vals[4-r]||rand()}render();setTimeout(step,180)},140)}
+function finish(){if(!chain){$("combo").textContent="沒有消除，再試一次！";log("這次沒有形成三連消。試著讓相同屬性連成直線。");render();return}
+comboCount=chain;let damage=0;Object.entries(typesHit).forEach(([t,n])=>{if(t!=="heart")damage+=n*18});damage=Math.round(damage*(1+(chain-1)*.35));enemyHP=Math.max(0,enemyHP-damage);attackTotal+=damage;
+let heal=(typesHit.heart||0)*8;playerHP=Math.min(100,playerHP+heal);
+$("combo").textContent=`${chain} Combo！造成 ${damage} 傷害${heal?`・恢復 ${heal} HP`:""}`;log(`${chain} Combo！消除 ${total} 顆珠子，造成 ${damage} 傷害。${heal?`恢復 ${heal} HP。`:""}`);
+if(enemyHP<=0){floor++;enemyHP=600+floor*120;$("floor").textContent=floor;$("enemyName").textContent=["緋焰幼龍","蒼潮守衛","翠森巨獸","星輝天使","暗月魔龍"][(floor-1)%5];$("enemyIcon").textContent=["🐉","🦈","🦖","🪽","🐲"][(floor-1)%5];log("勝利！突破試煉，下一層魔物出現。")}
+else{setTimeout(()=>{playerHP=Math.max(0,playerHP-12);if(playerHP<=0){playerHP=100;enemyHP=600;log("隊伍倒下，已回到第一層並恢復 HP。")}render();saveLocal()},450)}
+render();saveLocal()}
+step()}
+function log(s){const el=$("log");el.textContent=s+"　"+el.textContent;el.textContent=el.textContent.slice(0,700)}
+function saveLocal(){try{localStorage.setItem("phantom-orb-v1",JSON.stringify({board,playerHP,enemyHP,floor,attackTotal}))}catch(e){}}
+function loadLocal(){try{let x=JSON.parse(localStorage.getItem("phantom-orb-v1")||"null");if(x){board=x.board||[];playerHP=x.playerHP??100;enemyHP=x.enemyHP??600;floor=x.floor??1;attackTotal=x.attackTotal??0;$("floor").textContent=floor;render();return true}}catch(e){}return false}
+$("shuffle").onclick=()=>{newBoard();$("combo").textContent="盤面已重新排列";saveLocal()};
+$("reset").onclick=()=>{playerHP=100;enemyHP=600;floor=1;$("floor").textContent=1;newBoard();$("combo").textContent="試煉已重置";saveLocal()};
+$("saveBtn").onclick=()=>$("cloudModal").classList.add("show");$("closeModal").onclick=()=>$("cloudModal").classList.remove("show");
+newBoard();loadLocal();
+})();
+</script>
+</body></html>

@@ -77,13 +77,12 @@
 .home-action{width:min(100%,330px);min-height:58px;font-size:17px;letter-spacing:1px}
 .home-progress{margin-top:12px}
 .view-hidden{display:none!important}
-#teamPanel .hint,#rosterPanel>.hint{display:none}
 </style></head><body><main class="app">
 <header><div class="brand">幻龍轉珠 RPG<small>FANTASY ORB CHRONICLES · V2</small></div><span class="pill" id="goldDisplay">🪙 100 金幣</span></header>
 
 <div class="home-screen" id="homeScreen"><div class="home-hero"><div class="home-dragon">🐉</div><h1>幻龍轉珠 RPG</h1><p>選擇你的冒險方式</p></div><button id="homeBattle" class="gold home-action">⚔️ 進入關卡</button><button id="homeTraining" class="home-action">🧙 進入養成</button><div class="home-progress" id="homeProgress"></div></div>\n<section class="panel enemy-panel" id="enemyPanel"><div class="stage-intro" id="stageIntro"><span id="introStage">第 1 關</span><b id="introEnemy">緋焰幼龍</b></div><div class="row"><h2>⚔️ 關卡魔物</h2><span class="pill" id="stageTag">第 1 關</span></div><div class="enemy"><div class="hp-caption"><b>魔物生命</b><small class="hint" id="enemyHp">HP 800 / 800</small></div><div class="bar enemy-health"><i id="enemyBar"></i></div><div class="enemyicon" id="enemyIcon">🐉</div><div class="enemy-info"><b id="enemyName">緋焰幼龍</b><div class="hint" id="enemyDesc">火屬性・試煉守衛</div></div></div></section>
 <section class="panel" id="battlePanel"><div class="row"><h2>✦ 轉珠戰鬥</h2></div><div class="board-wrap"><div class="combo" id="combo"></div><div class="board" id="board"></div></div><div class="buttons"><button id="skill" class="gold">隊長技能：烈焰爆發</button><button id="exitTraining">保留進度並退出到養成</button></div></section>
-<section class="panel team-panel" id="teamPanel"><div class="training-nav hidden" id="trainingNav"><button id="trainingHome">返回主畫面</button><button class="gold" id="trainingBattle">繼續關卡</button></div><h2>✧ 我的五人隊伍</h2><div class="hp-caption"><b>隊伍生命</b><small class="hint" id="teamHpBarText">0 / 0</small></div><div class="bar team-health"><i id="teamHpBar"></i></div><div class="team" id="team"></div><p class="hint">點擊下方英雄的「編入隊伍」即可更換隊員。隊伍最多五人。</p></section>
+<section class="panel team-panel" id="teamPanel"><div class="training-nav hidden" id="trainingNav"><button id="trainingHome">返回主畫面</button><button class="gold" id="trainingBattle">繼續關卡</button></div><h2>✧ 我的五人隊伍</h2><div class="hp-caption"><b>隊伍生命</b><small class="hint" id="teamHpBarText">0 / 0</small></div><div class="bar team-health"><i id="teamHpBar"></i></div><div class="team" id="team"></div></section>
 <section class="panel" id="rosterPanel"><h2>🧙 英雄圖鑑・養成</h2><div class="roster" id="roster"></div></section>
 <section class="panel" id="rewardPanel"><h2>🎁 關卡獎勵與進度</h2><div class="row"><span class="hint">擊敗魔物可獲得金幣與英雄經驗。</span><button id="next" class="gold">挑戰下一關</button></div></section>
 <section class="panel" id="logPanel"><div class="row"><h2>📜 戰鬥紀錄</h2><button id="reset">重置存檔</button></div><div class="log" id="log">V2 冒險開始！編成隊伍並挑戰魔物吧。</div></section>

@@ -181,7 +181,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#493d67 0%,#201a36 38%,#0b0b19
 .light{background:radial-gradient(circle at 32% 23%,#fffad0,#e9c34a 45%,#8b5a1f 92%)}
 .dark{background:radial-gradient(circle at 32% 23%,#eed4ff,#9864d5 45%,#38205f 92%)}
 .heart{background:radial-gradient(circle at 32% 23%,#ffe2f3,#e66ca7 45%,#8b285c 92%)}
-</style><link rel="stylesheet" href="art/moon.css?v=arrival1"><link rel="stylesheet" href="art/v3.css?v=skills1"></head><body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+</style><link rel="stylesheet" href="art/moon.css?v=arrival1"><link rel="stylesheet" href="art/v3.css?v=orbshift1"></head><body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
 <defs>
  <linearGradient id="steel" x2=".85" y2=".45"><stop stop-color="#f6ffff"/><stop offset=".47" stop-color="#a9eaff"/><stop offset=".49" stop-color="#588ac6"/><stop offset="1" stop-color="#daecff"/></linearGradient>
  <linearGradient id="gild" x2=".4" y2="1"><stop stop-color="#fffecc"/><stop offset=".45" stop-color="#ffcd55"/><stop offset="1" stop-color="#ed7413"/></linearGradient>
@@ -402,7 +402,7 @@ const heroes=[
 ];
 const FINAL_STAGE=10;
 const activeSkills={
- flame:{name:"龍焰灼天",cd:3,turns:1,desc:"將橫向相鄰的 3 顆珠子轉為火珠，避開凍珠。本回合火屬性攻擊 ×2。",buff:"火屬性攻擊 ×2。",color:"#ff8751",
+ flame:{converts:true,name:"龍焰灼天",cd:3,turns:1,desc:"將橫向相鄰的 3 顆珠子轉為火珠，避開凍珠。本回合火屬性攻擊 ×2。",buff:"火屬性攻擊 ×2。",color:"#ff8751",
   run(){
    const groups=[];
    for(let i=0;i<30;i++){
@@ -484,6 +484,41 @@ $("roster").addEventListener("click",e=>{
 $("closeSkill").innerHTML=icon("close");
 $("closeSkill").onclick=()=>skillDialog.close();
 skillDialog.onclick=e=>{if(e.target===skillDialog)skillDialog.close()};
+// State and saves already contain the result. Only the on-screen faces turn over.
+async function showConversion(indices,original){
+ const board=$("board"),quiet=reducedMotion.matches;
+ const frames=[];
+ try{
+  for(const [order,index] of indices.entries()){
+   const orb=board.children[index],old=original[index];
+   if(!old||!orb)continue;
+   const frame=document.createElement("div");
+   frame.className="orb-shift";
+   frame.style.setProperty("--flip",(340+order*115)+"ms");
+   orb.replaceWith(frame);
+   frame.append(orb);
+   frames.push({frame,orb});
+   if(quiet)continue;
+   old.setAttribute("aria-hidden","true");
+   old.classList.add("old-face");
+   frame.append(old);
+   const sparks=document.createElement("span");
+   sparks.className="shift-sparks";
+   sparks.setAttribute("aria-hidden","true");
+   for(let i=0;i<6;i++){
+    const ember=document.createElement("i");
+    ember.style.setProperty("--angle",(i*60+30)+"deg");
+    sparks.append(ember);
+   }
+   frame.append(sparks);
+  }
+  board.classList.add(quiet?"shift-still":"shifting");
+  await wait(quiet?520:1320);
+ }finally{
+  board.classList.remove("shifting","shift-still");
+  for(const {frame,orb} of frames)frame.replaceWith(orb);
+ }
+}
 $("castSkill").onclick=async()=>{
  const id=selectedSkill;
  if(!skillDialog.open||!battleActive||resolving||dragging||state.defeated||!state.team.includes(id)||skillBlock(id))return;
@@ -491,6 +526,7 @@ $("castSkill").onclick=async()=>{
  resolving=true;$("exitTraining").disabled=true;
  skillDialog.close();closeArrival();
  try{
+  const original=spec.converts?[...$("board").children]:null;
   let changed=[];
   if(!useActiveSkill(id,()=>{
    changed=spec.run?.()||[];
@@ -503,10 +539,11 @@ $("castSkill").onclick=async()=>{
   scene.innerHTML=portrait(heroes.indexOf(h))+'<div><small>'+h.name+'</small><strong>'+spec.name+'</strong></div>'+icon("seal-"+id);
   scene.hidden=false;
   if(!reducedMotion.matches){
-   for(const n of changed)$("board").children[n]?.animate?.([{filter:"brightness(1.7)",transform:"scale(.75)"},{filter:"none",transform:"none"}],{duration:620});
+   if(!original)for(const n of changed)$("board").children[n]?.animate?.([{filter:"brightness(1.7)",transform:"scale(.75)"},{filter:"none",transform:"none"}],{duration:620});
    pulse($("team").querySelector('[data-hero="'+id+'"] .face'),spec.color);
   }
-  await wait(reducedMotion.matches?240:780);
+  if(original&&changed.length)await showConversion(changed,original);
+  else await wait(reducedMotion.matches?240:780);
  }finally{
   scene.hidden=true;scene.replaceChildren();resolving=false;$("exitTraining").disabled=false;
  }

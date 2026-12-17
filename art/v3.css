@@ -79,3 +79,35 @@
 #finale h2{font-size:29px;color:#ffe39f}
 .finish-options{display:flex;gap:8px}
 .finish-options button{flex:1;font-size:14px;min-height:44px}
+
+/* The two faces share a grid cell. Keep the terrain overlay above the effect. */
+#board .orb-shift{position:relative;min-width:0;aspect-ratio:1;z-index:2;pointer-events:none}
+#board .orb-shift>.orb{width:100%}
+#board .orb-shift>.old-face{position:absolute;inset:0}
+#board .orb-shift::before,#board .orb-shift::after{content:"";position:absolute;inset:-2px;border-radius:50%;z-index:2;pointer-events:none}
+#board .orb-shift::before{border:2px solid #fff6bd;box-shadow:0 0 0 1px #e98b28,0 0 9px 2px #ff7329,inset 0 0 6px #ffdf86}
+#board.shifting>.orb{animation:shiftContrast 1.32s ease-in-out both}
+#board.shifting .orb-shift::before{animation:shiftHalo 1.32s ease-out both}
+#board.shifting .orb-shift::after{
+ background:radial-gradient(circle,#fffde1 0%,#ffea89 25%,#ff7728b0 49%,transparent 70%);
+ animation:shiftLight .44s ease-out var(--flip) both
+}
+#board.shifting .orb-shift>.old-face{animation:turnFrom .19s ease-in calc(var(--flip) - .12s) both}
+#board.shifting .orb-shift>.orb:first-child{animation:turnInto .43s ease-out calc(var(--flip) + .06s) both}
+.shift-sparks,.shift-sparks i{position:absolute;inset:0;pointer-events:none;z-index:3}
+.shift-sparks i{transform:rotate(var(--angle));animation:flareOut .53s ease-out calc(var(--flip) + .075s) both}
+.shift-sparks i::before{
+ content:"";position:absolute;top:0;left:45%;width:10%;height:25%;
+ background:linear-gradient(#ff992d,#fffed8 42%,#ffcc53);
+ clip-path:polygon(50% 0,70% 38%,100% 50%,70% 61%,50% 100%,30% 61%,0 50%,30% 38%)
+}
+@keyframes shiftContrast{0%,100%{opacity:1}15%,75%{opacity:.74}}
+@keyframes shiftHalo{0%{opacity:0;transform:scale(1.38)}16%,78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.08)}}
+@keyframes turnFrom{0%{transform:scale(1)}38%{transform:scale(1.07)}100%{transform:scale(.04,.82);opacity:0}}
+@keyframes turnInto{0%{transform:scale(.04,.8)}44%{transform:scale(1.16)}72%{transform:scale(.95)}100%{transform:scale(1)}}
+@keyframes shiftLight{0%{opacity:0;transform:scale(.25)}18%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.42)}}
+@keyframes flareOut{
+ 0%{opacity:0;transform:rotate(var(--angle)) scale(.64)}
+ 25%{opacity:1;transform:rotate(var(--angle)) scale(1.1)}
+ 100%{opacity:0;transform:rotate(var(--angle)) scale(1.68)}
+}

@@ -344,7 +344,6 @@ button>.sigil,h2>.sigil,h3>.sigil,.hp-caption b>.sigil,#detailDesc>.sigil,#detai
 #enemyPanel .scorpion-party .enemy-unit:only-child .hp-caption small{font-size:11px}
 #enemyPanel .scorpion-party .enemy-unit:only-child .hp-caption b{font-size:12px}
 #enemyPanel .scorpion-party .rage{bottom:1px;left:1px}
-#enemyPanel .scorpion-party .venom{border-color:#db99ff}
 .element-mark.none{color:white;font:700 12px/1 system-ui;background:linear-gradient(140deg,#aaa9c9,#302f54 64%);border:1px solid #eeedff}
 #formPicks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
 #formPicks button{padding:3px;border-color:#9b8c6d;background:#101e36}
@@ -365,8 +364,6 @@ button>.sigil,h2>.sigil,h3>.sigil,.hp-caption b>.sigil,#detailDesc>.sigil,#detai
 #phaseScene small{color:#c5e7ff;font-size:12px;letter-spacing:.17em}
 #phaseScene>div>span{color:#f7f5ed;font-weight:700;font-size:13px}
 .soul-break .enemy{animation:shatter .56s ease-in both}
-.soul-rise #phaseScene{animation:formReveal 1.34s ease-in-out both}
-.soul-rise #phaseScene .portrait{animation:formZoom 1.34s ease-out both}
 @keyframes shatter{40%{filter:brightness(1.6);transform:scale(1.04)}100%{opacity:0;transform:scale(.78);filter:blur(4px)}}
 @keyframes formReveal{0%{opacity:0;transform:scaleY(.12)}17%,79%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.03)}}
 @keyframes formZoom{0%{transform:translateX(-26%) scale(1.4)}100%{transform:none}}
@@ -496,3 +493,95 @@ button>.sigil,h2>.sigil,h3>.sigil,.hp-caption b>.sigil,#detailDesc>.sigil,#detai
  #battleLeader{min-height:27px;padding-block:2px;margin-top:4px}
  #battleLeader .sigil{width:18px;height:18px}
 }
+/* Boss arrival */
+#bossArrival{
+ inset:0;position:fixed;width:100vw;height:100dvh;max-width:none;max-height:none;
+ margin:0;border:0;padding:0;color:#ffedbb;overflow:hidden;background:#040813;
+ text-align:center;cursor:pointer;touch-action:manipulation;animation:arrivalFade 2.85s ease both
+}
+#bossArrival::backdrop{background:transparent}
+.arrival-cover{
+ --diameter:min(115vw,63dvh,640px);
+ position:relative;height:100%;width:min(100%,650px);margin:auto;isolation:isolate;
+ background:radial-gradient(ellipse at 50% 47%,color-mix(in srgb,var(--aura) 35%,#0c1728),transparent 69%);
+ font-family:var(--serif);overflow:hidden
+}
+.arrival-cover:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(transparent 45%,#030713d6 69%,#020612 90%);z-index:-1
+}
+.arrival-image,.arrival-ring{position:absolute;top:44%;left:50%;width:var(--diameter);aspect-ratio:1;translate:-50% -50%}
+.arrival-image{z-index:-4;animation:bossZoom 2.85s cubic-bezier(.12,.68,.21,1) both;mask-image:radial-gradient(ellipse,black 45%,#000f 51%,transparent 71%)}
+.arrival-image .portrait{width:100%;height:100%;aspect-ratio:1}
+.arrival-image .art-11{--cy:257%;--min-w:145%}
+.arrival-ring{z-index:-3;color:var(--aura);animation:orbit 3s ease-out both;filter:drop-shadow(0 0 5px var(--aura));mask-image:linear-gradient(black,transparent 32%,transparent 63%,black)}
+.arrival-heading,.arrival-title{position:absolute;left:0;width:100%;display:grid;justify-items:center;align-content:center;text-shadow:0 2px 5px #000,0 0 12px #000}
+.arrival-heading{top:7%;gap:5px;animation:proclaim .6s .06s both}
+.arrival-heading .sigil{width:31px;height:31px;filter:drop-shadow(0 0 8px #e8a63d66)}
+.arrival-heading span{font:600 13px system-ui;letter-spacing:.17em;color:#fff3cf}
+.arrival-heading b{display:flex;align-items:center;gap:10px;font-size:clamp(18px,3dvh,25px);letter-spacing:.28em;text-indent:.28em}
+.arrival-heading b:before,.arrival-heading b:after{content:"";height:1px;width:52px;background:linear-gradient(90deg,transparent,#ffda85)}
+.arrival-heading b:after{transform:rotate(180deg)}
+.arrival-title{top:64%;gap:6px;animation:revealName .62s .28s ease-out both}
+.arrival-title small{display:flex;gap:7px;align-items:center;font-size:14px;letter-spacing:.16em;color:var(--aura)}
+.arrival-title strong{
+ font-weight:900;font-size:clamp(31px,min(11vw,6.6vh),58px);line-height:1.25;letter-spacing:.15em;text-indent:.15em;
+ background:linear-gradient(#fffcea 25%,#ffdc92 60%,#e2a654 78%,#fff7ce 95%);background-clip:text;
+ color:transparent;text-shadow:none;filter:drop-shadow(0 2px 1px #612b12) drop-shadow(0 0 9px #050204)
+}
+.arrival-rule{width:82%;height:2px;background:linear-gradient(90deg,transparent,#c2a478 32%,#fff3c9 50%,#c2a478 68%,transparent);margin:5px auto}
+.arrival-rule i{display:block;width:10px;height:10px;transform:rotate(45deg);border:2px solid #fff1ba;margin:-4px auto;background:var(--aura);box-shadow:0 0 12px var(--aura)}
+.arrival-title p{color:#e3e9fb;font-size:clamp(13px,3.9vw,18px);letter-spacing:.09em;margin:5px 0}
+.arrival-cover button{position:absolute;bottom:max(4%,env(safe-area-inset-bottom));right:15px;color:#d0d6e3;background:none;box-shadow:none;outline-offset:0;border:0;padding:10px;font-size:12px}
+.arrival-cover button:focus:not(:focus-visible){outline:none}
+.arrival-motes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.arrival-motes i{position:absolute;bottom:12%;left:var(--x);width:3px;height:6px;border-radius:100%;background:#fff5cf;box-shadow:0 0 7px 2px var(--aura);animation:emberRise 2.45s var(--delay) linear infinite}
+.arrival-motes i:nth-child(2n){width:2px;height:2px;animation-duration:1.9s}
+@keyframes arrivalFade{0%,100%{opacity:0}9%,87%{opacity:1}}
+@keyframes bossZoom{0%{scale:1.52;opacity:0;filter:brightness(.2)}17%{scale:.99;opacity:1;filter:brightness(1.28)}33%{filter:none}100%{scale:1.12}}
+@keyframes orbit{0%{opacity:0;rotate:-52deg;scale:.6}30%{opacity:.85;scale:1.02}100%{rotate:18deg;opacity:.42;scale:1.08}}
+@keyframes proclaim{from{opacity:0;transform:translateY(-18px)}}
+@keyframes revealName{from{opacity:0;transform:translateY(28px) scale(1.23)}}
+@keyframes emberRise{0%,100%{opacity:0}25%,65%{opacity:.9}100%{transform:translate(var(--drift),-75vh) rotate(155deg)}}
+#enemyPanel.soul-rise .boss .enemy-health [data-hp-target]{transition:none!important;background:linear-gradient(90deg,#b80736,#ff4460 77%,#ffeb99);box-shadow:0 0 9px #ffea78}
+#enemyPanel.soul-rise .boss{border-color:#ffefac;box-shadow:0 0 16px #ffd78499}
+#enemyPanel.soul-rise .boss .hp-caption small{color:#fff4ae;font-variant-numeric:tabular-nums}
+#phaseScene small .sigil{width:22px;height:22px}
+#phaseScene:not([hidden]){border-color:var(--aura)}
+.soul-rise #phaseScene{animation:formReveal 1.1s ease-in-out both}
+.soul-rise #phaseScene .portrait{animation:formZoom 1.1s ease-out both}
+@media(prefers-reduced-motion:reduce){
+ #bossArrival,#bossArrival *,.soul-rise #phaseScene,.soul-rise #phaseScene .portrait{animation:none}
+ .arrival-motes{display:none}
+}
+@media(max-height:500px){
+ .arrival-heading{top:3%}.arrival-heading .sigil,.arrival-motes{display:none}
+ .arrival-title{top:61%;gap:2px}.arrival-cover button{bottom:0}
+}
+/* Effects and reference */
+#enemyPanel .trait-icon.toxin{border-color:#dcaaff;right:26px}
+#enemyPanel .trait-icon.kindle{border-color:#ffae5b}
+#enemyPanel .trait-icon.rage{border-color:#ffb148}
+#detailTrait:has(div){display:grid;gap:4px;font-size:13px}
+.fx-silence{--tint:#ffa6b6;--ink:#c73f73;--shade:#541c4d}
+#teamPanel .bound:has(.fx-silence){display:flex;align-items:center;justify-content:center}
+#teamPanel .bound:has(.fx-silence) .effect-badge{width:50%}
+#teamPanel .bound:has(.fx-silence) .turn-count{right:0}
+#stagePicker #openGuide{margin-left:auto;color:#ffde9f;background:#10203a;border-color:#c6a264;padding:4px 8px;font-size:13px}
+#guide{width:min(94vw,400px);max-width:none;max-height:90dvh;background:linear-gradient(145deg,#192e50,#08152d);border:1px solid #d5ae68;border-radius:15px;padding:0 15px 13px;color:#ffe8b6;overscroll-behavior:contain}
+#guide::backdrop{background:#01071ad9;backdrop-filter:blur(4px)}
+#guide .pickHeader{position:sticky;top:0;z-index:1;background:#172c4d;box-shadow:0 4px 16px #060f29;margin:0 -15px 12px;padding:9px 14px}
+#guide h2,#guide h3{font-family:var(--serif);margin:0}
+#guide h2{font-size:19px;letter-spacing:.12em}
+#guide h3{font-size:16px;color:#f5d693;border-bottom:1px solid #f5d69350;padding-bottom:5px;margin:14px 0 8px}
+#closeGuide{font:24px/1 system-ui;width:38px;height:38px;padding:4px}
+.guide-row{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:7px;padding:4px 0}
+#guide b{font-size:14px;color:var(--tint,#ffdab0)}
+#guide p{font-size:13px;color:#dbe7ff;line-height:1.5;margin:2px 0}
+#guide .sigil{width:29px;height:29px}
+#guide .seal{background:radial-gradient(ellipse at 32% 25%,var(--ink),var(--shade));border:1px solid var(--tint);display:grid;place-items:center;border-radius:6px;height:33px}
+#guide .seal .sigil{width:25px;height:25px}
+#guide .practice{background:#08152b;border:1px solid #575673;border-radius:8px;margin:6px 0 9px;padding:9px 11px}
+#guide .practice span{float:right;font-size:11px;color:#a9b8db}
+#guide .practice div{display:flex;gap:7px;margin-top:7px}
+#guide .practice button{flex:1;font-size:13px;min-height:38px;padding:5px}

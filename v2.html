@@ -181,7 +181,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#493d67 0%,#201a36 38%,#0b0b19
 .light{background:radial-gradient(circle at 32% 23%,#fffad0,#e9c34a 45%,#8b5a1f 92%)}
 .dark{background:radial-gradient(circle at 32% 23%,#eed4ff,#9864d5 45%,#38205f 92%)}
 .heart{background:radial-gradient(circle at 32% 23%,#ffe2f3,#e66ca7 45%,#8b285c 92%)}
-</style><link rel="stylesheet" href="art/moon.css?v=seals1"></head><body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+</style><link rel="stylesheet" href="art/moon.css?v=arrival1"></head><body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
 <defs>
  <linearGradient id="steel" x2=".85" y2=".45"><stop stop-color="#f6ffff"/><stop offset=".47" stop-color="#a9eaff"/><stop offset=".49" stop-color="#588ac6"/><stop offset="1" stop-color="#daecff"/></linearGradient>
  <linearGradient id="gild" x2=".4" y2="1"><stop stop-color="#fffecc"/><stop offset=".45" stop-color="#ffcd55"/><stop offset="1" stop-color="#ed7413"/></linearGradient>
@@ -270,7 +270,11 @@ body{background:radial-gradient(ellipse at 50% 0%,#493d67 0%,#201a36 38%,#0b0b19
  <path fill="#d5a2ff" stroke="#f5eaff" stroke-width="2" fill-rule="evenodd" d="M15 35Q4 33 5 22A20 18 0 1 1 45 22Q46 33 35 35V44H15ZM11 22A6 6 0 1 0 23 22A6 6 0 1 0 11 22M27 22A6 6 0 1 0 39 22A6 6 0 1 0 27 22M25 28L21 34H29Z"/>
  <path stroke="#491865" stroke-width="3" d="M21 38V46M29 38V46"/>
 </symbol>
-<symbol id="i-venom" viewBox="0 0 50 50"><use href="#i-burn"/><use href="#i-poison" transform="translate(8 14) scale(.68)"/></symbol>
+<symbol id="i-seal-silence" viewBox="0 0 50 50">
+ <path d="M3 25Q12 19 17 18L23 20L29 18Q37 19 45 25Q34 42 15 36Q9 34 3 25Z" fill="#fff6ea"/>
+ <path d="M7 26Q20 30 40 25" stroke="#743254" fill="none" stroke-width="3"/>
+ <path d="M6 42L41 4" stroke="#74273d" stroke-width="10"/><path d="M6 42L41 4" stroke="#ffdab9" stroke-width="5"/>
+</symbol>
 <symbol id="i-frost" viewBox="0 0 50 50">
  <g stroke="white" stroke-linecap="round" fill="none" stroke-width="3.5">
   <path id="frostRay" d="M25 3V47M17 8L25 15L33 8M17 42L25 35L33 42"/>
@@ -284,8 +288,19 @@ body{background:radial-gradient(ellipse at 50% 0%,#493d67 0%,#201a36 38%,#0b0b19
  <p id="defeatReason"></p>
  <div class="buttons"><button id="fallBack">返回選關</button><button class="gold" id="retryBattle">重新挑戰</button></div>
 </dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <div class="pickHeader"><h2 id="guideTitle">戰鬥機制圖鑑</h2><button id="closeGuide" aria-label="關閉圖鑑">×</button></div>
+ <h3>異常狀態 · 控制</h3><div id="controlRules"></div>
+ <div class="practice"><b>禁言試用</b><span>不影響隊伍</span>
+ <p id="trialResult" role="status"></p><div><button id="toggleSilence"></button><button id="trialSkill" class="gold">施放治癒術</button></div></div>
+ <h3>異常狀態 · 持續傷害</h3><div id="dotRules"></div>
+ <h3>命中特性</h3><div id="traitRules"></div>
+ <h3>地形與凍珠</h3><p id="fieldRules"></p>
+ <h3>回合順序</h3><p>轉珠時先判定中毒與火格，再結算消珠、回血和攻擊。若仍在同一階段，結算燒傷與狀態倒數，再由敵方行動，最後生成地形。新施加的狀態從下回合開始倒數，重複命中會更新回合數。</p>
+</dialog>
+<dialog id="bossArrival" aria-label="魔王登場"></dialog>
 <dialog id="stagePicker" aria-labelledby="pickTitle">
- <div class="pickHeader"><h2 id="pickTitle">選關測試</h2><button type="button" id="closePicker" aria-label="關閉選關"></button></div>
+ <div class="pickHeader"><h2 id="pickTitle">選關測試</h2><button type="button" id="openGuide">機制圖鑑</button><button type="button" id="closePicker" aria-label="關閉選關"></button></div>
  <p>沿用目前隊伍。測試進度與獎勵不會寫入存檔。</p>
  <form id="pickForm" novalidate>
   <label for="stageNumber">指定關卡</label>
@@ -470,7 +485,7 @@ function passiveText(h){
 function attackOf(h){return h.atk+(lv(h.id)-1)*8}
 function recover(count){return Math.round(count*18*(leader()?.healingLeader?rates.leader:1))}
 function attackParts(cleared,combos){
- if(state.playerStunned)return [];
+ if(state.db.stun)return [];
  const bonus=1+Math.max(0,combos-1)*.3;
  return team().filter(h=>canAct(h.id)&&elements[h.type]&&cleared[h.type]>0).map(h=>({
   id:h.id,type:h.type,base:attackOf(h)*cleared[h.type]/3*bonus*leaderRate(h.type)
@@ -487,7 +502,7 @@ function livingTarget(start){
 // Spend each hero's pre-affinity power separately, including overflow.
 async function resolveAttacks(parts,critical){
  const hits=[];
- if(state.playerStunned||!parts.length)return hits;
+ if(state.db.stun||!parts.length)return hits;
  const party=state.enemyParty;
  let target=livingTarget(state.targetEnemy);
  for(const part of parts){
@@ -539,17 +554,71 @@ const scorpion={
   {name:"冰晶蠍王",type:"water",art:18,hp:2400,testHp:3200,atk:42,moves:["combo"]}
  ]
 };
-const hazard={burn:.05,poison:3,fire:120,duration:2,bind:2};
+const hazard={burn:40,poison:3,fire:120,fireLimit:5,duration:2,bind:2};
+const statusEffects={
+ bind:{name:"束縛",group:"control",target:"member",description:"此隊員無法攻擊或追打。"},
+ stun:{name:"眩暈",group:"control",target:"team",description:"全隊無法攻擊，仍可消珠回血。"},
+ silence:{name:"禁言",group:"control",target:"member",description:"此隊員無法發動主動技能。普攻、追打與被動隊長技照常生效。"},
+ poison:{name:"中毒",group:"dot",target:"team",description:"每移動一格扣 "+hazard.poison+" HP，最低保留 1 HP。"},
+ burn:{name:"燒傷",group:"dot",target:"team",description:"每回合結束固定扣 "+hazard.burn+" HP，可致死。"}
+};
+const hitTraits={
+ toxin:{name:"毒素",icon:"poison",effect:"poison"},
+ kindle:{name:"引燃",icon:"burn",effect:"burn"}
+};
+function emptyDb(){return {bind:{},silence:{},stun:0,burn:0,poison:0}}
+function applyDb(id,turns,member,db=state.db){
+ const spec=statusEffects[id];
+ if(!spec||!Number.isInteger(turns)||turns<1)return;
+ if(spec.target==="member"){
+  if(member)db[id][member]=Math.max(db[id][member]||0,turns);
+ }else db[id]=Math.max(db[id],turns);
+}
+function canAct(id,action="attack",db=state.db){
+ if(action==="active")return !db.silence[id];
+ if(action==="attack"||action==="followup")return !db.stun&&!db.bind[id];
+ return true;
+}
+function useActiveSkill(id,cast,db=state.db){
+ if(!canAct(id,"active",db))return false;
+ cast();return true;
+}
+function applyHitTraits(enemy,damage){
+ if(damage<=0||state.defeated)return;
+ for(const key of enemy.hitTraits||[]){
+  const trait=hitTraits[key];
+  if(trait)applyDb(trait.effect,hazard.duration);
+ }
+}
+function countDown(db){
+ for(const [key,spec] of Object.entries(statusEffects)){
+  if(spec.target==="team"){
+   if(db[key]>0)db[key]--;
+  }else{
+   for(const id of Object.keys(db[key]))if(--db[key][id]<=0)delete db[key][id];
+  }
+ }
+}
+function tickHazardTimers(){
+ if(state.db.burn)hurtByHazard("burn",hazard.burn);
+ countDown(state.db);
+}
+function traitMarks(enemy){
+ return (enemy.hitTraits||[]).filter(k=>hitTraits[k]).map(k=>{
+  const trait=hitTraits[k];
+  return '<span class="trait-icon '+k+'" aria-label="'+trait.name+'">'+icon(trait.icon)+'</span>';
+ }).join("");
+}
 function sampleOne(items){return items[Math.floor(Math.random()*items.length)]}
 function stageBoss(){return state.enemyParty.find(e=>e.boss)}
 function newScorpion(phase=1){
  const form=scorpion.forms[phase-1];
  const carry=phase===3?sampleOne(state.scorpion?.fires||[]):undefined;
- state.scorpion={phase,souls:scorpion.forms.length-phase,fires:carry===undefined?[]:[carry],frozen:[],burn:0,poison:0,bound:{}};
- state.playerStunned=false;
+ state.scorpion={phase,souls:scorpion.forms.length-phase,fires:carry===undefined?[]:[carry],frozen:[]};
+ state.db=emptyDb();
  const hp=regularState?form.testHp:form.hp;
  const boss={name:form.name,type:form.type,art:form.art,hp,max:hp,baseAtk:form.atk,boss:true,
-  scorpion:true,trait:"normal",moveIndex:0,attackIntent:form.moves[0],counter:2,counterMax:2,rage:2};
+  scorpion:true,hitTraits:["toxin","kindle"],trait:"normal",moveIndex:0,attackIntent:form.moves[0],counter:2,counterMax:2,rage:2};
  const party=[boss];
  if(phase===3){
   if(!state.scorpion.fires.length)ignite();
@@ -564,20 +633,46 @@ function phasePending(){
  return state.scorpion?.souls>0&&stageBoss()?.hp===0;
 }
 async function nextSoul(){
- const phase=state.scorpion.phase+1;
- const panel=$("enemyPanel");
- hideCombo();clearTimeout(introTimer);$("stageIntro").classList.remove("show");
- panel.classList.add("soul-break");
- if(!reducedMotion.matches)await wait(540);
- panel.classList.remove("soul-break");
+ const phase=state.scorpion.phase+1,panel=$("enemyPanel");
+ hideCombo();closeArrival();closeEffect();
+ if(!reducedMotion.matches){
+  panel.classList.add("soul-break");
+  await wait(540);
+  panel.classList.remove("soul-break");
+ }
  newScorpion(phase);
- renderAll();save();
- const scene=$("phaseScene"),boss=stageBoss();
- scene.innerHTML=portrait(boss.art)+'<div><small>第 '+phase+' 階段</small><b>'+boss.name+'</b><span>'+(phase===2?"爆擊 · 點燃":"暴走 · 凍結")+'</span></div>';
+ renderAll();
+ // A refresh during the transformation resumes the new phase at full health.
+ save();
+ const scene=$("phaseScene"),boss=stageBoss(),card=panel.querySelector(".boss");
+ const hpText=card.querySelector(".hp-caption small"),bar=card.querySelector("[data-hp-target]");
+ const duration=reducedMotion.matches?400:2400;
+ scene.style.setProperty("--aura",bossAccents[boss.type]);
+ scene.innerHTML=portrait(boss.art)+'<div><small>'+icon("soul")+' 第 '+phase+' 階段</small><b>'+boss.name+'</b><span>'+(phase===2?"爆擊 · 點燃":"暴走 · 凍結")+'</span></div>';
  scene.hidden=false;
- if(!reducedMotion.matches)panel.classList.add("soul-rise");
- try{await wait(reducedMotion.matches?500:1350)}
- finally{panel.classList.remove("soul-rise");scene.hidden=true;scene.replaceChildren()}
+ panel.classList.add("soul-rise");
+ function update(fraction){
+  boss.hp=state.enemyHp=Math.round(boss.max*fraction);
+  hpText.textContent="HP "+boss.hp+" / "+boss.max;
+  bar.dataset.hpTarget=String(fraction*100);
+  bar.style.width=bar.dataset.hpTarget+"%";
+ }
+ try{
+  update(0);
+  await wait(reducedMotion.matches?80:1100);
+  scene.hidden=true;
+  const start=performance.now();
+  while(!document.hidden){
+   const t=Math.min(1,(performance.now()-start)/duration);
+   update(t*t*(3-2*t));
+   if(t===1)break;
+   await wait(20);
+  }
+ }finally{
+  update(1);
+  panel.classList.remove("soul-rise");
+  scene.hidden=true;scene.replaceChildren();
+ }
 }
 function soulDisplay(){
  const s=state.scorpion;
@@ -589,14 +684,17 @@ function describePhase(e){
  const s=state.scorpion;
  if(!s||!e.scorpion)return;
  $("detailName").append(" · "+s.phase+"/3");
- $("detailTrait").innerHTML=icon("venom")+"火毒 · 命中後燃燒、中毒各 "+hazard.duration+" 回合";
- const base="從下次轉珠起，燃燒在回合結束扣最大生命 5%，中毒每移一格扣 3 點。兩者至少留 1 HP，再次命中時重設為 2 回合。";
+ $("detailTrait").innerHTML=e.hitTraits.map(k=>{
+  const trait=hitTraits[k];
+  return '<div>'+icon(trait.icon)+trait.name+' · 造成傷害後'+statusEffects[trait.effect].name+' '+hazard.duration+' 回合</div>';
+ }).join("");
  const desc=[
-  "普攻和重擊交替。普攻隨機束縛一名隊員 2 回合，無法攻擊或追打。重擊暈眩 1 回合。",
-  "每次爆擊新增一個火格，持續到換階段。經過火格扣 120 點生命，可致死。",
-  "暴走從連擊 ×2 開始，每次受傷增加 1 擊，上限 6。開場保留一個火格。每輪連擊凍結一顆珠子並新增一個火格，火格持續到戰鬥結束。凍珠不能消除，移入火格會安全解凍。火格扣 120 點，可致死。"
+  "普攻和重擊交替。普攻隨機束縛一名隊員 2 回合，禁止攻擊與追打。重擊眩暈 1 回合。",
+  "攻擊必定爆擊，造成 2 倍傷害。",
+  "暴走從連擊 ×2 開始，每次受傷增加 1 擊，上限 6。開場保留一個火格，每輪連擊凍結一顆珠子。凍珠無法消除，移入火格會安全解凍。"
  ][s.phase-1];
- $("detailDesc").innerHTML=icon(e.attackIntent)+intentLabel(e)+" · "+e.counter+" 回合後<br>"+desc+"<br>"+base;
+ const terrain=s.phase>1?"<br>每回合結束新增 1 個火格（"+s.fires.length+" / "+hazard.fireLimit+"），經過扣 "+hazard.fire+" HP，可致死。":"";
+ $("detailDesc").innerHTML=icon(e.attackIntent)+intentLabel(e)+" · "+e.counter+" 回合後<br>"+desc+terrain+"<br>中毒每移動一格扣 "+hazard.poison+" HP，最低留 1 HP。燒傷每回合固定扣 "+hazard.burn+" HP，可致死。";
  $("detailHp").textContent="生命 "+e.hp+" / "+e.max+"　額外魂 "+s.souls;
 }
 function availableCells(){
@@ -605,41 +703,26 @@ function availableCells(){
 }
 function ignite(){
  const s=state.scorpion;
+ if(!s||s.phase<2||s.fires.length>=hazard.fireLimit)return;
  const cell=sampleOne(availableCells());
  if(cell!==undefined)s.fires.push(cell);
 }
 function scorpionAttack(move){
  const s=state.scorpion;
- s.poison=hazard.duration;
- s.burn=hazard.duration;
  if(move==="normal"){
-  const free=state.team.filter(canAct);
+  const free=state.team.filter(id=>canAct(id));
   const id=sampleOne(free.length?free:state.team);
-  s.bound[id]=hazard.bind;
- }else if(move==="critical")ignite();
- else if(move==="combo"){
-  ignite();
+  applyDb("bind",hazard.bind,id);
+ }else if(move==="combo"){
   const i=sampleOne(availableCells());
   if(i!==undefined)s.frozen.push(i);
  }
-}
-function canAct(id){return !state.scorpion?.bound[id]}
-function tickHazardTimers(){
- const s=state.scorpion;if(!s)return;
- if(s.poison)s.poison--;
- burnAtTurnEnd();
- for(const id of Object.keys(s.bound))if(--s.bound[id]<=0)delete s.bound[id];
-}
-function burnAtTurnEnd(){
- const s=state.scorpion;if(!s?.burn)return;
- hurtByHazard("burn",Math.max(1,Math.round(maxHp()*hazard.burn)));
- s.burn--;
 }
 let damageTimer;
 function hurtByHazard(kind,amount){
  if(state.defeated)return;
  const before=state.playerHp;
- state.playerHp=Math.max(kind==="fire"?0:1,before-amount);
+ state.playerHp=Math.max(kind==="poison"?1:0,before-amount);
  if(state.playerHp===0)state.defeated=true;
  stats();
  const lost=before-state.playerHp;
@@ -650,9 +733,17 @@ function hurtByHazard(kind,amount){
   flash.innerHTML=icon(kind==="poison"?"poison":"burn")+"−"+lost;
   damageTimer=setTimeout(()=>flash.hidden=true,720);
  }
- if(state.defeated)showDefeat("點燃地形耗盡了隊伍生命。");
+ if(state.defeated)showDefeat(kind==="burn"?"燒傷造成 "+hazard.burn+" 點傷害，隊伍倒下了。":"點燃地形耗盡了隊伍生命。");
 }
+// A tap that ends a turn can generate a click after the defeat dialog opens.
+let defeatPress=null;
+$("defeatDialog").addEventListener("pointerdown",e=>{defeatPress=e.target.closest("button")});
+$("defeatDialog").addEventListener("click",e=>{
+ if(e.detail>0&&e.target.closest("button")!==defeatPress)e.stopPropagation();
+ defeatPress=null;
+},true);
 function showDefeat(reason){
+ defeatPress=null;
  cancelDrag();hideCombo();
  $("exitTraining").disabled=true;
  $("defeatReason").textContent=reason;
@@ -665,7 +756,7 @@ function restartBattle(retry){
  $("defeatDialog").close();$("exitTraining").disabled=false;
  clearDamageEffects();
  if(!retry&&regularState){leaveTest();return}
- state.playerStunned=false;state.playerStatuses=[];state.playerHp=maxHp();
+ state.db=emptyDb();state.playerStatuses=[];state.playerHp=maxHp();
  makeStageEnemies(regularState?testPhase:1);newBoard();renderAll();save();
  if(retry)showStageIntro();else setView("home");
 }
@@ -675,12 +766,6 @@ function clearDamageEffects(){
  $("teamPanel").classList.remove("hurt","hp-damage");
  $("teamPanel").querySelectorAll(".damage-float,.recovery-pop,.enemy-impact").forEach(node=>node.remove());
 }
-const statusEffects={
- stun:{name:"暈眩",description:"本回合無法攻擊，回復效果正常。"},
- burn:{name:"燃燒",description:"每回合結束扣除最大生命的 "+Math.round(hazard.burn*100)+"%，最低保留 1 HP。"},
- poison:{name:"中毒",description:"每移動一格扣 "+hazard.poison+" HP，最低保留 1 HP。"},
- bind:{name:"束縛",description:"此隊員無法攻擊或追打。"}
-};
 function statusBadge(id,turns){
  const effect=statusEffects[id];
  return '<button type="button" class="effect-badge fx-'+id+'" data-effect="'+id+'" data-turns="'+turns+
@@ -688,8 +773,8 @@ function statusBadge(id,turns){
   '<span class="seal">'+icon("seal-"+id)+'</span><span class="turn-count" aria-hidden="true">'+turns+'</span></button>';
 }
 function chains(h){
- const turns=state.scorpion?.bound[h.id];
- return turns?'<span class="bound">'+statusBadge("bind",turns)+'</span>':"";
+ const badges=["bind","silence"].map(id=>state.db[id][h.id]?statusBadge(id,state.db[id][h.id]):"").join("");
+ return badges?'<span class="bound">'+badges+'</span>':"";
 }
 const info=$("effectInfo");
 let activeBadge=null;
@@ -733,8 +818,8 @@ window.addEventListener("resize",closeEffect);
 window.addEventListener("scroll",closeEffect,{passive:true});
 function renderTeamStatuses(){
  closeEffect();
- const bar=$("teamStatusBar"),s=state.scorpion;
- bar.innerHTML=(state.playerStunned?statusBadge("stun",1):"")+
+ const bar=$("teamStatusBar"),s=state.db;
+ bar.innerHTML=(s.stun?statusBadge("stun",s.stun):"")+
   (s?.burn?statusBadge("burn",s.burn):"")+(s?.poison?statusBadge("poison",s.poison):"");
  for(const x of Array.isArray(state.playerStatuses)?state.playerStatuses:[]){
   if(!x?.text)continue;
@@ -760,7 +845,8 @@ function drawFireTiles(){
  }
 }
 function touchCell(from,to){
- const s=state.scorpion;if(!s||state.defeated)return;
+ const s=state.scorpion;if(state.defeated)return;
+ if(!s){if(state.db.poison)hurtByHazard("poison",hazard.poison);return}
  const enterFire=s.fires.includes(to),leaveFire=s.fires.includes(from);
  const thaw=enterFire&&frozen(from)?to:leaveFire&&frozen(to)?from:null;
  s.frozen=s.frozen.map(i=>i===from?to:i===to?from:i).filter(i=>!s.fires.includes(i));
@@ -768,7 +854,7 @@ function touchCell(from,to){
   if(!reducedMotion.matches)$("terrain").querySelector('[data-cell="'+thaw+'"]')?.animate?.([{filter:"brightness(2) hue-rotate(180deg)"},{filter:"none"}],{duration:500});
   return;
  }
- if(s.poison)hurtByHazard("poison",hazard.poison);
+ if(state.db.poison)hurtByHazard("poison",hazard.poison);
  if(enterFire)hurtByHazard("fire",hazard.fire);
 }
 function dropFrozen(origins){
@@ -832,13 +918,50 @@ function load(){try{let x=JSON.parse(localStorage.getItem("phantom-orb-v2"));if(
 function stats(){let hp=maxHp();if(state.defeated)state.playerHp=0;else if(!state.playerHp||state.playerHp>hp)state.playerHp=hp;$("teamHpBarText").textContent=state.playerHp+" / "+hp;$("teamHpBar").style.width=Math.max(0,Math.min(100,state.playerHp/hp*100))+"%";$("coinCount").textContent=state.gold.toLocaleString("zh-TW")}
 function currentEnemyIndex(){return (state.stage-1)%enemyList.length}function enemyMaxHp(){let base=enemyList[currentEnemyIndex()][2]+Math.max(0,state.stage-5)*400;return Math.round(base)}
 function makeStageEnemies(startPhase=1){
- state.scorpion=null;state.defeated=false;
+ state.scorpion=null;state.defeated=false;state.db=emptyDb();
  if(state.stage===10){newScorpion(startPhase);return}
  let testMechanics=state.stage<=5,count=testMechanics?3:1+Math.floor(Math.random()*3),arr=[];for(let i=0;i<count;i++){let e=enemyList[(state.stage+i-1)%enemyList.length],hp=Math.max(1,Math.round((e[2]+Math.max(0,state.stage-5)*400)*(1+i*.12)*0.1)),trait=testMechanics?enemyTraits[(state.stage+i-1)%enemyTraits.length].id:undefined,intent=enemyIntents[(state.stage+i-1)%enemyIntents.length].id;arr.push(applyEnemyTrait({name:e[0],type:e[1],hp,max:hp,boss:false,trait,attackIntent:intent,counter:randomCounter(),counterMax:4}))}
 if(state.stage%10===0)arr.push(createBoss(state.stage));
 state.enemyParty=arr;state.stageEnemyTotal=arr.length;state.stageEnemyNo=1;state.targetEnemy=0;state.enemyHp=arr[0].hp}
 function ensureStageEnemies(){if(!state.stageEnemyTotal)makeStageEnemies();if(!state.stageEnemyNo)state.stageEnemyNo=1;if(!Array.isArray(state.enemyParty)||!state.enemyParty.length){makeStageEnemies()}if(state.stage<=5&&state.enemyParty.length!==3)makeStageEnemies();state.enemyParty.forEach((e,i)=>{if(typeof e.counter!=="number")e.counter=randomCounter();if(typeof e.counterMax!=="number")e.counterMax=4;if(state.stage<=5&&!e.boss){e.trait=enemyTraits[(state.stage+i-1)%enemyTraits.length].id;e.attackIntent=enemyIntents[(state.stage+i-1)%enemyIntents.length].id}applyEnemyTrait(e)});if(!Number.isInteger(state.targetEnemy)||!state.enemyParty[state.targetEnemy]||state.enemyParty[state.targetEnemy].hp<=0)state.targetEnemy=Math.max(0,state.enemyParty.findIndex(e=>e.hp>0))}
-function showStageIntro(){let alive=(state.enemyParty||[]).filter(e=>e.hp>0);$("introStage").textContent="第 "+state.stage+" 關 · "+alive.length+" 隻魔物";$("introEnemy").textContent=state.stage%10===0?bossFor(state.stage).name+" 現身！":"魔物來襲！";let el=$("stageIntro");el.classList.remove("show");void el.offsetWidth;el.classList.add("show");clearTimeout(introTimer);introTimer=setTimeout(()=>el.classList.remove("show"),1750)}
+// A skippable entrance for any living boss. Only the regular stage banner is used for other encounters.
+const arrival=$("bossArrival");
+const bossAccents={wood:"#6afdaa",fire:"#ff774b",water:"#71e5ff",light:"#ffe485",dark:"#ba88ff",none:"#dfddff"};
+const arcMarks=Array.from({length:36},(_,n)=>'<path transform="rotate('+n*10+' 200 200)" d="'+(n%3?'M200 9v9':'M200 5l4 11-4 10-4-10Z')+'"/>').join("");
+const halo='<svg class="arrival-ring" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="200" cy="200" r="198"/><circle cx="200" cy="200" r="172"/><circle cx="200" cy="200" r="166" stroke-dasharray="2 5"/>'+arcMarks+'</g></svg>';
+function closeArrival(){
+ clearTimeout(introTimer);
+ if(arrival.open)arrival.close();
+ arrival.replaceChildren();
+ $("stageIntro").classList.remove("show");
+}
+arrival.onclick=closeArrival;
+arrival.oncancel=e=>{e.preventDefault();closeArrival()};
+function showStageIntro(){
+ closeArrival();
+ const boss=stageBoss();
+ if(!boss||boss.hp<=0){
+  const el=$("stageIntro");
+  $("introStage").textContent="第 "+state.stage+" 關 · "+state.enemyParty.filter(e=>e.hp>0).length+" 隻魔物";
+  $("introEnemy").textContent="魔物來襲！";
+  void el.offsetWidth;el.classList.add("show");
+  introTimer=setTimeout(closeArrival,1750);
+  return;
+ }
+ const label=boss.name;
+ const line=boss.scorpion?["束縛　重擊","爆擊　點燃","暴走　凍結"][state.scorpion.phase-1]:bossPlan(bossFor(state.stage));
+ const sparks=Array.from({length:28},(_,i)=>'<i style="--x:'+((i*37+7)%100)+'%;--delay:-'+(i%11)*.17+'s;--drift:'+((i*47)%96-48)+'px"></i>').join("");
+ arrival.style.setProperty("--aura",bossAccents[boss.type]);
+ arrival.innerHTML='<div class="arrival-cover">'+
+  '<div class="arrival-image">'+monsterPortrait(boss)+'</div>'+halo+
+  '<div class="arrival-motes">'+sparks+'</div>'+
+  '<div class="arrival-heading">'+icon("crown")+'<span>第 '+state.stage+' 關</span><b>魔王降臨</b></div>'+
+  '<div class="arrival-title"><small>'+elementIcon(boss.type)+(boss.scorpion?"蠍子王 · 第 "+state.scorpion.phase+" 階段":(elements[boss.type]?.name||"無")+"屬性")+'</small>'+
+  '<strong>'+label+'</strong><div class="arrival-rule"><i></i></div><p>'+line+'</p></div>'+
+  '<button type="button" aria-label="略過魔王登場">略過  》</button></div>';
+ arrival.showModal();
+ introTimer=setTimeout(closeArrival,reducedMotion.matches?1150:2850);
+}
 // Artwork is indexed separately from the saved game state.
 function portrait(slot){
  return '<span class="portrait art-'+slot+'" aria-hidden="true"></span>';
@@ -948,8 +1071,7 @@ async function endDrag(){
   const hits=await resolveAttacks(parts,isCritical);
   state.lastClearStats.hits=hits;
   if(chain)log(comboCount+" Combo，造成 "+hits.reduce((sum,h)=>sum+h.damage,0)+" 傷害，回復 "+restored+" 生命。");
-  state.playerStunned=false;
-  renderTeamStatuses();
+
   if(hits.length&&!reducedMotion.matches)await wait(140);
   if(phasePending()){
    await nextSoul();
@@ -958,8 +1080,11 @@ async function endDrag(){
    await wait(490);if(checkStageClear())win();
   }else{
    tickHazardTimers();
+   if(state.defeated)return;
+   renderTeamStatuses();
    await advanceEnemyTurns();
    if(state.defeated)return;
+   ignite();
    renderAll();save();
   }
  }catch(err){
@@ -1009,7 +1134,7 @@ wrap.classList.toggle("scorpion-party",!!state.scorpion);
  if(state.scorpion)$("stageTag").innerHTML=(regularState?"測試":"第 10 關")+" · "+state.scorpion.phase+"/3 "+soulDisplay();
  const oldCards=wrap.party===state.enemyParty?[...wrap.children]:[];
 wrap.party=state.enemyParty;
-wrap.innerHTML=(state.enemyParty||[]).map((e,i)=>{let pct=Math.max(0,e.hp/e.max*100),selected=i===state.targetEnemy;return '<div class="enemy-unit trait-'+(e.trait||"normal")+' '+(e.boss?"boss":"")+(e.hp<=0?" defeated":"")+(selected?" selected":"")+'" data-target="'+i+'"><div class="hp-caption"><b>'+(e.boss?icon("crown"):"")+e.name+(selected?'<span class="aim" aria-label="鎖定">'+icon("aim")+'</span>':"")+'</b><small>HP '+e.hp+' / '+e.max+'</small></div><div class="bar enemy-health"><i data-hp-target="'+pct+'" style="width:100%"></i></div><div class="enemyicon">'+monsterPortrait(e)+elementIcon(e.type)+(e.scorpion?'<span class="trait-icon venom">'+icon("venom")+'</span>'+(state.scorpion.phase===3?'<span class="trait-icon rage">'+icon("rage")+'</span>':""):"")+(e.trait==="normal"?"":'<span class="trait-icon" aria-label="'+labels[e.trait]+'">'+icon(e.trait)+'</span>')+'</div><div class="counter-label'+(e.counter===1&&e.hp>0?' imminent':'')+'">'+(e.hp>0?'<span class="intent-icon">'+battleIconMap[e.attackIntent].icon+'</span><span class="intent-text">'+intentLabel(e)+'</span><span class="turns" aria-label="'+e.counter+' 回合">'+e.counter+'回</span>':"已被擊敗")+'</div></div>'}).join("");
+wrap.innerHTML=(state.enemyParty||[]).map((e,i)=>{let pct=Math.max(0,e.hp/e.max*100),selected=i===state.targetEnemy;return '<div class="enemy-unit trait-'+(e.trait||"normal")+' '+(e.boss?"boss":"")+(e.hp<=0?" defeated":"")+(selected?" selected":"")+'" data-target="'+i+'"><div class="hp-caption"><b>'+(e.boss?icon("crown"):"")+e.name+(selected?'<span class="aim" aria-label="鎖定">'+icon("aim")+'</span>':"")+'</b><small>HP '+e.hp+' / '+e.max+'</small></div><div class="bar enemy-health"><i data-hp-target="'+pct+'" style="width:100%"></i></div><div class="enemyicon">'+monsterPortrait(e)+elementIcon(e.type)+traitMarks(e)+(e.scorpion?(state.scorpion.phase===3?'<span class="trait-icon rage">'+icon("rage")+'</span>':""):"")+(e.trait==="normal"?"":'<span class="trait-icon" aria-label="'+labels[e.trait]+'">'+icon(e.trait)+'</span>')+'</div><div class="counter-label'+(e.counter===1&&e.hp>0?' imminent':'')+'">'+(e.hp>0?'<span class="intent-icon">'+battleIconMap[e.attackIntent].icon+'</span><span class="intent-text">'+intentLabel(e)+'</span><span class="turns" aria-label="'+e.counter+' 回合">'+e.counter+'回</span>':"已被擊敗")+'</div></div>'}).join("");
 // Retain damage indicators when a counterattack refreshes the same enemies.
 oldCards.forEach((old,i)=>{
  const card=wrap.children[i];
@@ -1096,9 +1221,10 @@ async function advanceEnemyTurns(){
    enemy.hp=Math.min(enemy.max,enemy.hp+Math.max(1,Math.round(hit*.3)));
   }
   if(!state.defeated&&move==="heavy"){
-   state.playerStunned=true;
+   applyDb("stun",1);
    renderTeamStatuses();
   }
+  applyHitTraits(enemy,hit);
   if(!state.defeated&&enemy.scorpion&&n===hits)scorpionAttack(move);
   stats();
   battleEffect(event);
@@ -1150,8 +1276,35 @@ function battleEffect({move,n,hits,hit}){
 }
 function win(){if(stageAdvancing||!checkStageClear())return;stageAdvancing=true;try{const clearedStage=state.stage;state.stageCleared=true;state.wins=(state.wins||0)+1;const reward=70+clearedStage*25;state.gold+=reward;log("第 "+clearedStage+" 關完成！獲得 "+reward+" 金幣，進入下一關。");team().forEach(h=>{if(Math.random()<.2)state.levels[h.id]++});state.playerHp=maxHp();state.stage=clearedStage+1;makeStageEnemies();newBoard();$("combo").textContent="";renderAll();save();showStageIntro()}catch(err){console.error("關卡推進錯誤",err);save()}finally{stageAdvancing=false}}function checkStageClear(){return !phasePending()&&Array.isArray(state.enemyParty)&&state.enemyParty.length>0&&state.enemyParty.every(e=>Number(e.hp)<=0)}
 
-function setView(view){closeEffect();hideCombo();window.scrollTo(0,0);battleActive=view==="battle";document.querySelector(".app").dataset.view=view;document.querySelector(".app").classList.toggle("home-mode",view==="home");const home=$("homeScreen"),battleIds=["enemyPanel","battlePanel","rewardPanel","logPanel"];home.classList.toggle("view-hidden",view!=="home");battleIds.forEach(id=>$(id).classList.toggle("view-hidden",view!=="battle"));$("teamPanel").classList.toggle("view-hidden",view==="home");$("rosterPanel").classList.toggle("view-hidden",view!=="training");if(view==="training"){$("teamPanel").classList.remove("view-hidden");$("rosterPanel").classList.remove("view-hidden")}if(view==="battle"){renderAll()}$("trainingNav").classList.toggle("hidden",view!=="training");if(view==="home"){$("homeProgress").textContent="目前進度：第 "+state.stage+" 關 · 金幣 "+state.gold}}
+function setView(view){closeArrival();closeEffect();hideCombo();window.scrollTo(0,0);battleActive=view==="battle";document.querySelector(".app").dataset.view=view;document.querySelector(".app").classList.toggle("home-mode",view==="home");const home=$("homeScreen"),battleIds=["enemyPanel","battlePanel","rewardPanel","logPanel"];home.classList.toggle("view-hidden",view!=="home");battleIds.forEach(id=>$(id).classList.toggle("view-hidden",view!=="battle"));$("teamPanel").classList.toggle("view-hidden",view==="home");$("rosterPanel").classList.toggle("view-hidden",view!=="training");if(view==="training"){$("teamPanel").classList.remove("view-hidden");$("rosterPanel").classList.remove("view-hidden")}if(view==="battle"){renderAll()}$("trainingNav").classList.toggle("hidden",view!=="training");if(view==="home"){$("homeProgress").textContent="目前進度：第 "+state.stage+" 關 · 金幣 "+state.gold}}
 // Test battles run on a copy. Leaving restores the party, board and pending turn.
+// The guide uses the same rules and cast gate as combat, on a separate training target.
+const guide=$("guide");
+function guideRow(id){
+ const {name,description}=statusEffects[id];
+ return '<div class="guide-row fx-'+id+'"><span class="seal">'+icon("seal-"+id)+'</span><div><b>'+name+'</b><p>'+description+'</p></div></div>';
+}
+for(const group of ["control","dot"]){
+ $(group+"Rules").innerHTML=Object.keys(statusEffects).filter(k=>statusEffects[k].group===group).map(guideRow).join("");
+}
+$("traitRules").innerHTML=Object.values(hitTraits).map(trait=>'<div class="guide-row">'+icon(trait.icon)+'<div><b>'+trait.name+'</b><p>造成傷害後施加'+statusEffects[trait.effect].name+' '+hazard.duration+' 回合。</p></div></div>').join("");
+$("fieldRules").textContent="火蠍與冰蠍每回合結束隨機點燃 1 格，最多 "+hazard.fireLimit+" 格。火格固定位置，經過扣 "+hazard.fire+" HP，可致死。冰蠍開場保留一格。凍珠無法消除，碰到火格會安全解凍。";
+const practice=emptyDb();
+function setPractice(muted){
+ practice.silence={};
+ if(muted)applyDb("silence",1,"trial",practice);
+ $("toggleSilence").textContent=muted?"解除禁言":"施加禁言";
+ $("trialResult").textContent=muted?"試用隊員已被禁言。":"試用隊員可以施法。";
+}
+$("toggleSilence").onclick=()=>setPractice(!practice.silence.trial);
+$("trialSkill").onclick=()=>{
+ const ok=useActiveSkill("trial",()=>{$("trialResult").textContent="治癒術發動成功。"},practice);
+ if(!ok)$("trialResult").textContent="禁言生效，無法發動治癒術。";
+};
+$("openGuide").onclick=()=>{
+ setPractice(true);guide.showModal();guide.scrollTop=0;
+};
+$("closeGuide").onclick=()=>guide.close();
 const picker=$("stagePicker"), stageInput=$("stageNumber");
 $("closePicker").innerHTML=$("closeEnemyDetail").innerHTML=icon("close");
 $("exitTraining").innerHTML=icon("exit");
@@ -1180,7 +1333,7 @@ function enterTest(stage,phase=1){
  picker.close();
  regularState=state;testPhase=phase;
  state=structuredClone(regularState);
- Object.assign(state,{stage,stageCleared:false,playerStunned:false,playerStatuses:[],lastClearStats:null,playerHp:maxHp()});
+ Object.assign(state,{stage,stageCleared:false,playerStatuses:[],lastClearStats:null,playerHp:maxHp()});
  makeStageEnemies(phase);
  newBoard();
  $("exitTraining").title="結束測試並返回選關";
@@ -1229,14 +1382,18 @@ $("homeBattle").onclick=()=>{setView("battle");showStageIntro()};$("homeTraining
 load();delete state.skillReady;$("rewardPanel").hidden=true;$("homeProgress").hidden=true;state.stageCleared=false;state.team=state.team.filter(id=>hero(id));if(!state.team.length)state.team=["flame","tide","forest","star","shade"];
 const resumeScorpion=state.stage===10&&state.scorpion&&state.enemyParty?.some(e=>e.scorpion)&&!state.defeated&&state.board?.length===30&&!phasePending()&&!checkStageClear();
 if(!resumeScorpion){
- if(state.defeated){state.playerHp=maxHp();state.playerStunned=false;state.playerStatuses=[]}
+ if(state.defeated){state.playerHp=maxHp();state.playerStatuses=[]}
  makeStageEnemies();newBoard()
 }else{
  // Migrate the single-tile format without losing the current phase or board.
  const s=state.scorpion;
  if(!Array.isArray(s.fires))s.fires=Number.isInteger(s.fire)?[s.fire]:[];
- delete s.fire;
+ s.fires=[...new Set(s.fires)].filter(i=>Number.isInteger(i)&&i>=0&&i<30).slice(0,hazard.fireLimit);
+ state.db={...emptyDb(),stun:state.playerStunned?1:0,burn:s.burn||0,poison:s.poison||0,bind:s.bound||{},...state.db};
+ stageBoss().hitTraits??=["toxin","kindle"];
+ delete s.fire;delete s.burn;delete s.poison;delete s.bound;
 }
+delete state.playerStunned;
 ensureStageEnemies();
 renderAll();setView("home");})();
 </script></body></html>

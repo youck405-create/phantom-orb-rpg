@@ -182,7 +182,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#493d67 0%,#201a36 38%,#0b0b19
 .light{background:radial-gradient(circle at 32% 23%,#fffad0,#e9c34a 45%,#8b5a1f 92%)}
 .dark{background:radial-gradient(circle at 32% 23%,#eed4ff,#9864d5 45%,#38205f 92%)}
 .heart{background:radial-gradient(circle at 32% 23%,#ffe2f3,#e66ca7 45%,#8b285c 92%)}
-</style><link rel="stylesheet" href="art/moon.css?v=scorpion1"></head><body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+</style><link rel="stylesheet" href="art/moon.css?v=embers2"></head><body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
 <defs>
  <linearGradient id="steel" x2=".85" y2=".45"><stop stop-color="#f6ffff"/><stop offset=".47" stop-color="#a9eaff"/><stop offset=".49" stop-color="#588ac6"/><stop offset="1" stop-color="#daecff"/></linearGradient>
  <linearGradient id="gild" x2=".4" y2="1"><stop stop-color="#fffecc"/><stop offset=".45" stop-color="#ffcd55"/><stop offset="1" stop-color="#ed7413"/></linearGradient>
@@ -265,8 +265,8 @@ body{background:radial-gradient(ellipse at 50% 0%,#493d67 0%,#201a36 38%,#0b0b19
 </svg>
 <dialog id="defeatDialog" aria-labelledby="fallTitle">
  <h2 id="fallTitle">隊伍倒下了</h2>
- <p>點燃地形耗盡了隊伍生命。</p>
- <div class="buttons"><button id="fallBack">返回選關</button><button class="gold" id="retryScorpion">重新挑戰</button></div>
+ <p id="defeatReason"></p>
+ <div class="buttons"><button id="fallBack">返回選關</button><button class="gold" id="retryBattle">重新挑戰</button></div>
 </dialog>
 <dialog id="stagePicker" aria-labelledby="pickTitle">
  <div class="pickHeader"><h2 id="pickTitle">選關測試</h2><button type="button" id="closePicker" aria-label="關閉選關"></button></div>
@@ -296,7 +296,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#493d67 0%,#201a36 38%,#0b0b19
  <button id="homeBattle" class="gold home-action">進入關卡</button>
  <button id="homeTraining" class="home-action">進入養成</button>
  <button id="chooseStage" class="home-action test-action" aria-haspopup="dialog">選關測試</button><div class="home-progress" id="homeProgress"></div></div><section class="panel enemy-panel" id="enemyPanel"><div class="stage-intro" id="stageIntro"><span id="introStage">第 1 關</span><b id="introEnemy">緋焰幼龍</b></div><div class="enemy"></div><div id="phaseScene" hidden aria-live="polite"></div><div class="enemy-detail-backdrop" id="enemyDetail" aria-hidden="true"><div class="enemy-detail-card"><button class="detail-close" id="closeEnemyDetail" aria-label="關閉詳細資料"></button><div class="detail-monster-icon" id="detailIcon"></div><h3 id="detailName">魔物名稱</h3><div class="detail-hp" id="detailHp"></div><div id="matchups"></div><div class="detail-trait" id="detailTrait"></div><p id="detailDesc"></p><small>點擊其他魔物可切換攻擊目標</small></div></div></section>
-<section class="panel" id="battlePanel"><div class="row"><h2>✦ 轉珠戰鬥</h2></div><div id="stunStatus" class="stun-status hidden" role="status">暈眩中！本回合無法造成攻擊傷害，消除仍可補血。</div><div class="board-wrap"><div class="combo" id="combo"></div><div class="board" id="board"></div><div class="terrain"><div id="fireTile" hidden aria-label="點燃地形"><svg class="sigil" viewBox="0 0 50 50"><use href="#i-burn"/></svg></div></div></div><div class="leader-bar" id="battleLeader"></div></section>
+<section class="panel" id="battlePanel"><div class="row"><h2>✦ 轉珠戰鬥</h2></div><div id="stunStatus" class="stun-status hidden" role="status">暈眩中！本回合無法造成攻擊傷害，消除仍可補血。</div><div class="board-wrap"><div class="combo" id="combo"></div><div class="board" id="board"></div><div class="terrain" id="terrain"></div></div><div class="leader-bar" id="battleLeader"></div></section>
 <section class="panel team-panel" id="teamPanel"><div class="training-nav hidden" id="trainingNav"><button id="trainingHome">返回主畫面</button><button class="gold" id="trainingBattle">繼續關卡</button></div><h2>✧ 我的五人隊伍</h2><div class="hp-caption"><b>隊伍生命</b><small class="hint" id="teamHpBarText">0 / 0</small></div><div class="bar team-health"><i id="teamHpBar"></i></div><div class="team-status-wrap"><div class="team-status-title">隊伍狀態</div><div class="team-status-bar" id="teamStatusBar" role="status"><span class="status-empty">目前沒有狀態</span></div></div><div class="team" id="team"></div><span id="hazardDamage" hidden></span>
 <div class="leader-bar" id="trainingLeader"></div>
 <details id="elementGuide"><summary>屬性相剋與隊長技</summary>
@@ -524,15 +524,15 @@ function sampleOne(items){return items[Math.floor(Math.random()*items.length)]}
 function stageBoss(){return state.enemyParty.find(e=>e.boss)}
 function newScorpion(phase=1){
  const form=scorpion.forms[phase-1];
- const carry=phase===3?state.scorpion?.fire:null;
- state.scorpion={phase,souls:scorpion.forms.length-phase,fire:carry??null,frozen:[],burn:0,poison:0,bound:{}};
+ const carry=phase===3?sampleOne(state.scorpion?.fires||[]):undefined;
+ state.scorpion={phase,souls:scorpion.forms.length-phase,fires:carry===undefined?[]:[carry],frozen:[],burn:0,poison:0,bound:{}};
  state.playerStunned=false;
  const hp=regularState?form.testHp:form.hp;
  const boss={name:form.name,type:form.type,art:form.art,hp,max:hp,baseAtk:form.atk,boss:true,
   scorpion:true,trait:"normal",moveIndex:0,attackIntent:form.moves[0],counter:2,counterMax:2,rage:2};
  const party=[boss];
  if(phase===3){
-  if(state.scorpion.fire===null)ignite();
+  if(!state.scorpion.fires.length)ignite();
   const guard=()=>({name:"幽晶幼蠍",type:"dark",art:19,baseAtk:32,hp:310,max:310,boss:false,
    minion:true,trait:"normal",attackIntent:"normal",counter:3,counterMax:3});
   party.unshift(guard());party.push({...guard(),counter:4});
@@ -570,22 +570,23 @@ function describePhase(e){
  if(!s||!e.scorpion)return;
  $("detailName").append(" · "+s.phase+"/3");
  $("detailTrait").innerHTML=icon("venom")+"火毒 · 命中後燃燒、中毒各 "+hazard.duration+" 回合";
- const base="燃燒在回合結束扣最大生命 5%，中毒每移動一格扣 3 點，兩者最低保留 1 點生命。";
+ const base="從下次轉珠起，燃燒在回合結束扣最大生命 5%，中毒每移一格扣 3 點。兩者至少留 1 HP，再次命中時重設為 2 回合。";
  const desc=[
   "普攻和重擊交替。普攻隨機束縛一名隊員 2 回合，無法攻擊或追打。重擊暈眩 1 回合。",
-  "每次爆擊點燃一格，經過會扣 120 點生命，可致死。",
-  "暴走從連擊 ×2 開始，每次受傷增加 1 擊，上限 6。每輪連擊凍結一顆珠子，並重新點燃一格。凍珠不能消除，移入火格會安全解凍。火格扣 120 點，可致死。"
+  "每次爆擊新增一個火格，持續到換階段。經過火格扣 120 點生命，可致死。",
+  "暴走從連擊 ×2 開始，每次受傷增加 1 擊，上限 6。開場保留一個火格。每輪連擊凍結一顆珠子並新增一個火格，火格持續到戰鬥結束。凍珠不能消除，移入火格會安全解凍。火格扣 120 點，可致死。"
  ][s.phase-1];
  $("detailDesc").innerHTML=icon(e.attackIntent)+intentLabel(e)+" · "+e.counter+" 回合後<br>"+desc+"<br>"+base;
  $("detailHp").textContent="生命 "+e.hp+" / "+e.max+"　額外魂 "+s.souls;
 }
 function availableCells(){
  const s=state.scorpion;
- return Array.from({length:30},(_,i)=>i).filter(i=>i!==s.fire&&!s.frozen.includes(i));
+ return Array.from({length:30},(_,i)=>i).filter(i=>!s.fires.includes(i)&&!s.frozen.includes(i));
 }
 function ignite(){
  const s=state.scorpion;
- s.fire=sampleOne(availableCells())??s.fire;
+ const cell=sampleOne(availableCells());
+ if(cell!==undefined)s.fires.push(cell);
 }
 function scorpionAttack(move){
  const s=state.scorpion;
@@ -606,6 +607,7 @@ function canAct(id){return !state.scorpion?.bound[id]}
 function tickHazardTimers(){
  const s=state.scorpion;if(!s)return;
  if(s.poison)s.poison--;
+ burnAtTurnEnd();
  for(const id of Object.keys(s.bound))if(--s.bound[id]<=0)delete s.bound[id];
 }
 function burnAtTurnEnd(){
@@ -615,6 +617,7 @@ function burnAtTurnEnd(){
 }
 let damageTimer;
 function hurtByHazard(kind,amount){
+ if(state.defeated)return;
  const before=state.playerHp;
  state.playerHp=Math.max(kind==="fire"?0:1,before-amount);
  if(state.playerHp===0)state.defeated=true;
@@ -627,26 +630,35 @@ function hurtByHazard(kind,amount){
   flash.innerHTML=icon(kind==="poison"?"poison":"burn")+"−"+lost;
   damageTimer=setTimeout(()=>flash.hidden=true,720);
  }
- if(state.playerHp===0)loseToFire();
+ if(state.defeated)showDefeat("點燃地形耗盡了隊伍生命。");
 }
-function loseToFire(){
+function showDefeat(reason){
  cancelDrag();hideCombo();
  $("exitTraining").disabled=true;
+ $("defeatReason").textContent=reason;
  $("fallBack").textContent=regularState?"返回選關":"返回首頁";
+ $("retryBattle").textContent=regularState&&testPhase>1&&state.stage===10?"重試第 "+testPhase+" 階段":"重新挑戰";
  $("defeatDialog").showModal();
  save();
 }
-function restartAfterFire(retry){
+function restartBattle(retry){
  $("defeatDialog").close();$("exitTraining").disabled=false;
+ clearDamageEffects();
  if(!retry&&regularState){leaveTest();return}
- state.defeated=false;state.playerHp=maxHp();
- newScorpion(1);newBoard();renderAll();save();
+ state.playerStunned=false;state.playerStatuses=[];state.playerHp=maxHp();
+ makeStageEnemies(regularState?testPhase:1);newBoard();renderAll();save();
  if(retry)showStageIntro();else setView("home");
+}
+function clearDamageEffects(){
+ clearTimeout(damageTimer);clearTimeout(impactTimer);
+ $("hazardDamage").hidden=true;
+ $("teamPanel").classList.remove("hurt","hp-damage");
+ $("teamPanel").querySelectorAll(".damage-float,.recovery-pop,.enemy-impact").forEach(node=>node.remove());
 }
 function scorpionStatuses(){
  const s=state.scorpion;
  if(!s)return "";
- const chip=(id,name,n)=>'<span class="status-chip fx-'+id+'">'+icon(id)+name+' '+n+'</span>';
+ const chip=(id,name,n)=>'<span class="status-chip fx-'+id+'">'+icon(id)+name+' · 剩 '+n+' 回合</span>';
  return (s.burn?chip("burn","燃燒",s.burn):"")+(s.poison?chip("poison","中毒",s.poison):"");
 }
 function chains(h){
@@ -654,22 +666,31 @@ function chains(h){
  return n?'<span class="bound" aria-label="束縛 '+n+' 回合">'+icon("bind")+'<b>'+n+'</b></span>':"";
 }
 function frozen(i){return !!state.scorpion?.frozen.includes(i)}
-function drawFireTile(){
- const i=state.scorpion?.fire,tile=$("fireTile");
- tile.hidden=!Number.isInteger(i);
- if(!tile.hidden){tile.style.gridColumn=i%6+1;tile.style.gridRow=Math.floor(i/6)+1}
+function drawFireTiles(){
+ const grid=$("terrain"), fires=state.scorpion?.fires||[];
+ // Keep the same tiles mounted while the beads move underneath them.
+ for(const tile of [...grid.children])if(!fires.includes(+tile.dataset.cell))tile.remove();
+ for(const i of fires){
+  if(grid.querySelector('[data-cell="'+i+'"]'))continue;
+  const tile=document.createElement("div");
+  tile.className="fire-tile";tile.dataset.cell=i;
+  tile.setAttribute("aria-label","點燃地形，本階段持續，每次經過扣 "+hazard.fire+" 點生命");
+  tile.style.gridColumn=i%6+1;tile.style.gridRow=Math.floor(i/6)+1;
+  tile.innerHTML=icon("burn");
+  grid.append(tile);
+ }
 }
 function touchCell(from,to){
- const s=state.scorpion;if(!s)return;
- // The frozen state belongs to a bead, while the fire stays on the board.
- const safe=(to===s.fire&&frozen(from))||(from===s.fire&&frozen(to));
- s.frozen=s.frozen.map(i=>i===from?to:i===to?from:i).filter(i=>i!==s.fire);
- if(safe){
-  if(!reducedMotion.matches)$("fireTile").animate?.([{filter:"brightness(2) hue-rotate(180deg)"},{filter:"none"}],{duration:500});
+ const s=state.scorpion;if(!s||state.defeated)return;
+ const enterFire=s.fires.includes(to),leaveFire=s.fires.includes(from);
+ const thaw=enterFire&&frozen(from)?to:leaveFire&&frozen(to)?from:null;
+ s.frozen=s.frozen.map(i=>i===from?to:i===to?from:i).filter(i=>!s.fires.includes(i));
+ if(thaw!==null){
+  if(!reducedMotion.matches)$("terrain").querySelector('[data-cell="'+thaw+'"]')?.animate?.([{filter:"brightness(2) hue-rotate(180deg)"},{filter:"none"}],{duration:500});
   return;
  }
  if(s.poison)hurtByHazard("poison",hazard.poison);
- if(to===s.fire)hurtByHazard("fire",hazard.fire);
+ if(enterFire)hurtByHazard("fire",hazard.fire);
 }
 function dropFrozen(origins){
  const s=state.scorpion;if(!s?.frozen.length)return;
@@ -677,7 +698,7 @@ function dropFrozen(origins){
  origins.forEach((from,i)=>{
   const column=i%6;
   if(from===undefined||!frozen(from*6+column))return;
-  const passed=s.fire!==null&&s.fire%6===column&&from*6+column<=s.fire&&s.fire<=i;
+  const passed=s.fires.some(cell=>cell%6===column&&from*6+column<=cell&&cell<=i);
   if(!passed)next.push(i);
  });
  s.frozen=next;
@@ -705,7 +726,7 @@ function advanceBossMove(enemy){
  enemy.moveIndex=(enemy.moveIndex+1)%moves.length;
  enemy.attackIntent=moves[enemy.moveIndex];
 }
-let regularState=null;
+let regularState=null,testPhase=1;
 let introTimer;
 const enemyList=[["緋焰幼龍","fire",800],["蒼潮巨鯊","water",1100],["翠森巨獸","wood",1450],["星輝守望者","light",1800],["暗月魔龍","dark",2300]];
 const enemyTraits=[{id:"followup",label:"追打",desc:"任意魔物發動攻擊後，追加一次自身攻擊力 0.5 倍的追打"},{id:"vampire",label:"吸血",desc:"每次攻擊吸收傷害的 30% 恢復生命"}];
@@ -729,7 +750,7 @@ const hero=id=>heroes.find(h=>h.id===id),lv=id=>state.levels[id]||1,team=()=>sta
 function log(s){$("log").textContent=s+"　"+$("log").textContent;$("log").textContent=$("log").textContent.slice(0,700)}
 function save(){if(regularState)return;try{localStorage.setItem("phantom-orb-v2",JSON.stringify(state))}catch(e){}}
 function load(){try{let x=JSON.parse(localStorage.getItem("phantom-orb-v2"));if(x&&x.team&&x.levels)state={...state,...x}}catch(e){}}
-function stats(){let hp=maxHp();if(!state.defeated&&(!state.playerHp||state.playerHp>hp))state.playerHp=hp;$("teamHpBarText").textContent=state.playerHp+" / "+hp;$("teamHpBar").style.width=Math.max(0,Math.min(100,state.playerHp/hp*100))+"%";$("coinCount").textContent=state.gold.toLocaleString("zh-TW")}
+function stats(){let hp=maxHp();if(state.defeated)state.playerHp=0;else if(!state.playerHp||state.playerHp>hp)state.playerHp=hp;$("teamHpBarText").textContent=state.playerHp+" / "+hp;$("teamHpBar").style.width=Math.max(0,Math.min(100,state.playerHp/hp*100))+"%";$("coinCount").textContent=state.gold.toLocaleString("zh-TW")}
 function currentEnemyIndex(){return (state.stage-1)%enemyList.length}function enemyMaxHp(){let base=enemyList[currentEnemyIndex()][2]+Math.max(0,state.stage-5)*400;return Math.round(base)}
 function makeStageEnemies(startPhase=1){
  state.scorpion=null;state.defeated=false;
@@ -774,12 +795,12 @@ function renderRoster(){
 $("roster").querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{let id=b.dataset.add;if(state.team.length>=5)state.team.pop();state.team.push(id);state.playerHp=maxHp();renderAll();log(hero(id).name+" 已加入隊伍。");save()});
 $("roster").querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>{let id=b.dataset.up,cost=lv(id)*45;if(state.gold<cost)return;state.gold-=cost;state.levels[id]++;state.playerHp=Math.min(maxHp(),state.playerHp+25);renderAll();log(hero(id).name+" 升級至 Lv."+lv(id)+"！");save()})}
 function renderAll(){stats();renderTeam();renderRoster();renderBoard();renderEnemy();renderStunStatus();renderTeamStatuses()}
-function renderTeamStatuses(){const el=$("teamStatusBar");if(!el)return;const items=[];if(state.playerStunned)items.push({text:state.scorpion?"暈眩 · 仍可回血":"暈眩 · 攻擊無效，仍可回血",kind:"debuff",stun:true});(Array.isArray(state.playerStatuses)?state.playerStatuses:[]).forEach(x=>{if(x&&x.text)items.push({text:String(x.text),kind:x.kind==="buff"?"buff":"debuff"})});el.innerHTML=items.length?items.map(x=>'<span class="status-chip '+(x.kind==="buff"?"buff":"")+'">'+(x.stun?icon("stun"):"")+x.text.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"' :"&quot;"}[c]))+'</span>').join(""):'<span class="status-empty">目前沒有狀態</span>';
+function renderTeamStatuses(){const el=$("teamStatusBar");if(!el)return;const items=[];if(state.playerStunned)items.push({text:state.scorpion?"暈眩 1 回合":"暈眩 · 攻擊無效，仍可回血",kind:"debuff",stun:true});(Array.isArray(state.playerStatuses)?state.playerStatuses:[]).forEach(x=>{if(x&&x.text)items.push({text:String(x.text),kind:x.kind==="buff"?"buff":"debuff"})});el.innerHTML=items.length?items.map(x=>'<span class="status-chip '+(x.kind==="buff"?"buff":"")+'">'+(x.stun?icon("stun"):"")+x.text.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"' :"&quot;"}[c]))+'</span>').join(""):'<span class="status-empty">目前沒有狀態</span>';
  el.insertAdjacentHTML("beforeend",scorpionStatuses());
 }
 function renderStunStatus(){let active=!!state.playerStunned,status=$("stunStatus"),wrap=$("battlePanel").querySelector(".board-wrap");if(status){status.classList.toggle("hidden",!active);status.textContent=active?"暈眩中！本回合攻擊傷害歸零；仍可消除回血。":" "}if(wrap)wrap.classList.toggle("stunned",active);}
 function newBoard(){state.board=Array.from({length:30},()=>types[Math.floor(Math.random()*types.length)]);renderBoard()}
-function renderBoard(falling=false,origins=null){let el=$("board");el.classList.toggle("skyfall-board",falling);el.innerHTML=state.board.map((t,i)=>'<div class="orb '+t+(frozen(i)?' frozen':'')+(falling?' falling':'')+'" data-i="'+i+'" aria-label="'+orbNames[t]+(frozen(i)?' 凍結':'')+'"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill-rule="evenodd" d="'+icons[t]+'"/></svg>'+(frozen(i)?'<span class="ice-shell">'+icon("frost")+'</span>':'')+'</div>').join("");drawFireTile();el.onpointerdown=e=>{let d=e.target.closest(".orb");if(!d||dragging||state.defeated||resolving||stageAdvancing||checkStageClear())return;e.preventDefault();hideCombo();dragging=true;last=+d.dataset.i;path=[last];d.classList.add("sel");try{el.setPointerCapture(e.pointerId)}catch(err){}};el.onpointerup=e=>{if(dragging)endDrag()};el.onpointercancel=e=>{if(dragging)cancelDrag()};if(falling){let cells=[...el.querySelectorAll(".orb")],pitch=cells[6]?cells[6].getBoundingClientRect().top-cells[0].getBoundingClientRect().top:cells[0]?.getBoundingClientRect().height||50;cells.forEach((cell,i)=>{let row=Math.floor(i/6),from=origins?.[i];let offset=(from===undefined?-1-row:from-row)*pitch;cell.style.transition="none";cell.style.transform="translateY("+offset+"px)";cell.style.opacity=from===undefined?".25":".72"});el.offsetHeight;cells.forEach((cell,i)=>{let row=Math.floor(i/6);setTimeout(()=>{cell.style.transition="transform .68s cubic-bezier(.18,.72,.22,1),opacity .42s ease";cell.style.transform="translateY(0)";cell.style.opacity="1"},row*55)});cells.forEach(cell=>cell.addEventListener("transitionend",e=>{if(e.propertyName==="transform"){cell.classList.remove("falling");cell.classList.add("landing");setTimeout(()=>cell.classList.remove("landing"),210)}},{once:true}));setTimeout(()=>el.classList.remove("skyfall-board"),850)}}function cancelDrag(){dragging=false;last=-1;path=[];document.querySelectorAll(".orb.sel").forEach(x=>x.classList.remove("sel"))}function enter(i){
+function renderBoard(falling=false,origins=null){let el=$("board");el.classList.toggle("skyfall-board",falling);el.innerHTML=state.board.map((t,i)=>'<div class="orb '+t+(frozen(i)?' frozen':'')+(falling?' falling':'')+'" data-i="'+i+'" aria-label="'+orbNames[t]+(frozen(i)?' 凍結':'')+'"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill-rule="evenodd" d="'+icons[t]+'"/></svg>'+(frozen(i)?'<span class="ice-shell">'+icon("frost")+'</span>':'')+'</div>').join("");drawFireTiles();el.onpointerdown=e=>{let d=e.target.closest(".orb");if(!d||dragging||state.defeated||resolving||stageAdvancing||checkStageClear())return;e.preventDefault();hideCombo();dragging=true;last=+d.dataset.i;path=[last];d.classList.add("sel");try{el.setPointerCapture(e.pointerId)}catch(err){}};el.onpointerup=e=>{if(dragging)endDrag()};el.onpointercancel=e=>{if(dragging)cancelDrag()};if(falling){let cells=[...el.querySelectorAll(".orb")],pitch=cells[6]?cells[6].getBoundingClientRect().top-cells[0].getBoundingClientRect().top:cells[0]?.getBoundingClientRect().height||50;cells.forEach((cell,i)=>{let row=Math.floor(i/6),from=origins?.[i];let offset=(from===undefined?-1-row:from-row)*pitch;cell.style.transition="none";cell.style.transform="translateY("+offset+"px)";cell.style.opacity=from===undefined?".25":".72"});el.offsetHeight;cells.forEach((cell,i)=>{let row=Math.floor(i/6);setTimeout(()=>{cell.style.transition="transform .68s cubic-bezier(.18,.72,.22,1),opacity .42s ease";cell.style.transform="translateY(0)";cell.style.opacity="1"},row*55)});cells.forEach(cell=>cell.addEventListener("transitionend",e=>{if(e.propertyName==="transform"){cell.classList.remove("falling");cell.classList.add("landing");setTimeout(()=>cell.classList.remove("landing"),210)}},{once:true}));setTimeout(()=>el.classList.remove("skyfall-board"),850)}}function cancelDrag(){dragging=false;last=-1;path=[];document.querySelectorAll(".orb.sel").forEach(x=>x.classList.remove("sel"))}function enter(i){
  if(!dragging||resolving||i===last||state.defeated)return;
  const start=last,dx=i%6-start%6,dy=Math.floor(i/6)-Math.floor(start/6);
  const steps=state.scorpion?Math.max(Math.abs(dx),Math.abs(dy)):1;
@@ -864,7 +885,7 @@ async function endDrag(){
   }else{
    tickHazardTimers();
    await advanceEnemyTurns();
-   burnAtTurnEnd();
+   if(state.defeated)return;
    renderAll();save();
   }
  }catch(err){
@@ -875,7 +896,7 @@ async function endDrag(){
   clearTimeout(comboTimer);
   comboTimer=setTimeout(hideCombo,1450);
   resolving=false;
-  $("exitTraining").disabled=false;
+  $("exitTraining").disabled=!!state.defeated;
   if(checkStageClear()&&!stageAdvancing){setTimeout(()=>{if(checkStageClear())win()},120)}
  }
 }
@@ -933,7 +954,44 @@ function enemyDamage(enemy,scale){
  const base=enemy.baseAtk??Math.round((90+state.stage*8)*(enemy.boss?1.7:1));
  return Math.max(1,Math.round(base*scale*affinity(enemy.type,leader().type)));
 }
+// The wind-up and hit are paced separately so a combo still reads as individual strikes.
+async function monsterStrike(source,{enemy,move,n,hits},duration){
+ const target=$("teamPanel").querySelector(".team-health");
+ const visible=source&&!document.hidden&&!reducedMotion.matches;
+ const heavy=move==="heavy",crit=move==="critical";
+ const rush=hits>1?Math.min(105,duration*.42):heavy?270:crit?230:160;
+ const [color,light]=magicColors[enemy.type];
+ if(visible){
+  const dx=Math.max(-15,Math.min(15,(centerOf(target)[0]-centerOf(source)[0])*.15));
+  const tilt=move==="combo"?(n%2?5:-5):0;
+  source.animate?.([
+   {transform:"none"},
+   {transform:"translateY(-7px) scale(.95) rotate("+tilt+"deg)",filter:"brightness(1.4) drop-shadow(0 0 8px "+light+")",offset:.48},
+   {transform:"translate("+dx+"px,"+(heavy||crit?17:11)+"px) scale(1.09) rotate("+(-tilt)+"deg)",filter:"brightness(1.15) drop-shadow(0 0 9px "+color+")",offset:.67},
+   {transform:"none"}
+  ],{duration:rush*2,easing:"ease-in-out"});
+  await wait(rush);
+ }
+ await flight(source,target,enemy.type,duration,crit,false);
+ if(!visible||document.hidden||reducedMotion.matches)return;
+ const impact=document.createElement("span");
+ impact.className="enemy-impact "+move+(n%2===0?" reverse":"");
+ impact.setAttribute("aria-hidden","true");
+ impact.style.setProperty("--impact",color);
+ impact.style.setProperty("--edge",light);
+ const cut='<path d="M7 104Q66 33 181 8Q83 43 7 104Z"/>';
+ const forms={
+  normal:cut+'<path d="M40 108Q96 54 163 41Q100 65 40 108Z"/>',
+  critical:cut+'<path d="M9 13Q111 34 185 105Q97 45 9 13ZM94 0L101 40L127 25L110 53L153 61L109 65L118 95L97 72L80 117L83 73L44 87L73 62L44 49L80 49Z"/>',
+  heavy:'<path d="M85 2L100 52L121 10L112 58L163 35L124 73L184 82L103 83L82 110L88 83L6 79L70 72L27 37L79 57Z"/>',
+  combo:cut,followup:'<path d="M96 113L52 48L89 70L93 3L102 70L139 48Z"/>'
+ };
+ impact.innerHTML='<svg viewBox="0 0 190 115">'+(forms[move]||cut)+'</svg>';
+ $("teamPanel").append(impact);
+ setTimeout(()=>impact.remove(),hits>1?265:440);
+}
 async function advanceEnemyTurns(){
+ if(state.defeated)return [];
  const events=[],alive=state.enemyParty.filter(e=>e.hp>0);
  for(const enemy of alive){
   enemy.counter=Math.max(0,enemy.counter-1);
@@ -951,26 +1009,35 @@ async function advanceEnemyTurns(){
  for(let i=0,count=events.length;i<count;i++){
   for(const enemy of followers)events.push({enemy,move:"followup",hit:enemyDamage(enemy,.5),n:1,hits:1});
  }
- const duration=Math.min(285,3100/Math.max(1,events.length));
+ const duration=Math.min(340,2650/Math.max(1,events.length));
+ const executed=[];
  for(const event of events){
   const {enemy,hit,move,n,hits}=event;
   const source=enemyCard(state.enemyParty.indexOf(enemy))?.querySelector(".enemyicon");
-  await flight(source,$("teamPanel").querySelector(".team-health"),enemy.type,duration,move==="critical");
-  state.playerHp=Math.max(1,state.playerHp-hit);
+  await monsterStrike(source,event,duration);
+  executed.push(event);
+  state.playerHp=Math.max(0,state.playerHp-hit);
+  if(state.playerHp===0)state.defeated=true;
   if(enemy.trait==="vampire"){
    enemy.hp=Math.min(enemy.max,enemy.hp+Math.max(1,Math.round(hit*.3)));
   }
-  if(move==="heavy"){
+  if(!state.defeated&&move==="heavy"){
    state.playerStunned=true;
    renderStunStatus();renderTeamStatuses();
   }
-  if(enemy.scorpion&&n===hits)scorpionAttack(move);
+  if(!state.defeated&&enemy.scorpion&&n===hits)scorpionAttack(move);
   stats();
   battleEffect(event);
-  if(events.length>1)await wait(reducedMotion.matches?110:45);
   log(enemy.name+" "+labels[move]+(hits>1?" "+n+"/"+hits:"")+"，造成 "+hit+" 傷害。");
+  if(state.defeated){
+   save();
+   await wait(reducedMotion.matches?100:540);
+   showDefeat(enemy.name+"的"+labels[move]+(hits>1?"第 "+n+" 擊":"")+"造成 "+hit+" 點傷害。");
+   break;
+  }
+  if(events.length>1)await wait(reducedMotion.matches?110:45);
  }
- return events;
+ return executed;
 }
 function playerCritChance(comboCount){return Math.min(0.5,Math.max(0,comboCount)*0.05)}
 function showEnemyDamage(index,amount,critical,type,multiplier){
@@ -1037,7 +1104,7 @@ function enterTest(stage,phase=1){
  if(resolving||stageAdvancing||dragging)return;
  if(stage===null){$("pickError").textContent="請輸入 1 至 999999 的整數";stageInput.focus();return}
  picker.close();
- regularState=state;
+ regularState=state;testPhase=phase;
  state=structuredClone(regularState);
  Object.assign(state,{stage,stageCleared:false,playerStunned:false,playerStatuses:[],lastClearStats:null,playerHp:maxHp()});
  makeStageEnemies(phase);
@@ -1051,10 +1118,9 @@ function enterTest(stage,phase=1){
 function leaveTest(){
  const stage=state.stage;
  closeEnemyDetail();
- $("hazardDamage").hidden=true;
- $("teamPanel").querySelectorAll(".damage-float,.recovery-pop").forEach(node=>node.remove());
+ clearDamageEffects();
  state=regularState;
- regularState=null;
+ regularState=null;testPhase=1;
  $("exitTraining").title="保留進度並退出到養成";
  $("exitTraining").setAttribute("aria-label",$("exitTraining").title);
  $("exitTraining").innerHTML=icon("exit");
@@ -1072,8 +1138,8 @@ for(const [id,step] of [["minusStage",-1],["plusStage",1]]){
  };
 }
 $("pickForm").onsubmit=event=>{event.preventDefault();enterTest(selectedStage())};
-$("retryScorpion").onclick=()=>restartAfterFire(true);
-$("fallBack").onclick=()=>restartAfterFire(false);
+$("retryBattle").onclick=()=>restartBattle(true);
+$("fallBack").onclick=()=>restartBattle(false);
 $("defeatDialog").oncancel=e=>e.preventDefault();
 $("formPicks").onclick=$("bossPicks").onclick=event=>{
  const button=event.target.closest("[data-stage]");
@@ -1088,7 +1154,15 @@ $("teamPanel").querySelector("h2").innerHTML=icon("crown")+"我的五人隊伍";
 $("homeBattle").onclick=()=>{setView("battle");showStageIntro()};$("homeTraining").onclick=()=>setView("training");$("exitTraining").onclick=()=>{if(regularState){if(!resolving&&!dragging&&!stageAdvancing)leaveTest();return}save();setView("training")};$("trainingHome").onclick=()=>{save();setView("home")};$("trainingBattle").onclick=()=>{setView("battle");showStageIntro()};$("reset").onclick=()=>{if(confirm("確定清除 V2 存檔並重新開始？")){localStorage.removeItem("phantom-orb-v2");location.reload()}};
 load();delete state.skillReady;$("rewardPanel").hidden=true;$("homeProgress").hidden=true;state.stageCleared=false;state.team=state.team.filter(id=>hero(id));if(!state.team.length)state.team=["flame","tide","forest","star","shade"];
 const resumeScorpion=state.stage===10&&state.scorpion&&state.enemyParty?.some(e=>e.scorpion)&&!state.defeated&&state.board?.length===30&&!phasePending()&&!checkStageClear();
-if(!resumeScorpion){makeStageEnemies();newBoard()}
+if(!resumeScorpion){
+ if(state.defeated){state.playerHp=maxHp();state.playerStunned=false;state.playerStatuses=[]}
+ makeStageEnemies();newBoard()
+}else{
+ // Migrate the single-tile format without losing the current phase or board.
+ const s=state.scorpion;
+ if(!Array.isArray(s.fires))s.fires=Number.isInteger(s.fire)?[s.fire]:[];
+ delete s.fire;
+}
 ensureStageEnemies();
 renderAll();setView("home");})();
 </script></body></html>

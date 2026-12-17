@@ -327,3 +327,76 @@ button>.sigil,h2>.sigil,h3>.sigil,.hp-caption b>.sigil,#detailDesc>.sigil,#detai
 #enemyPanel .enemy-unit.critical-hit{border:1px solid #feca66!important;box-shadow:0 0 15px #fd952acc!important}
 #enemyPanel .enemy-unit.damage-hit .enemy-health i{filter:brightness(1.25)}
 #enemyPanel .enemy-unit.damage-hit .enemy-health{animation:none}
+
+/* Scorpion forms, spirit counters and field effects */
+.art-16:before,.art-17:before,.art-18:before,.art-19:before{
+ background:url(scorpion.webp) var(--x) 0/204% auto;
+ padding-top:calc(max(100%,var(--min-w,0px)) * 2.04);
+ transform:translate(-50%,var(--y))
+}
+.art-16,.art-18{--x:1%}
+.art-17,.art-19{--x:99%}
+.art-16,.art-17{--y:-25%}
+.art-18,.art-19{--y:-75%}
+#enemyPanel .scorpion-party .portrait{--min-w:calc(var(--size) * 1.05)}
+#enemyPanel .scorpion-party .enemy-unit:only-child{max-width:min(72%,246px);padding-inline:5px}
+.app[data-view="battle"] #enemyPanel .scorpion-party .enemy-unit:only-child .enemyicon{--size:clamp(67px,calc(100dvh - 618px),168px)!important}
+#enemyPanel .scorpion-party .enemy-unit:only-child .enemyicon .portrait{max-width:calc(var(--size) * 1.56);margin:auto}
+#enemyPanel .scorpion-party .enemy-unit:only-child .enemyicon{background:radial-gradient(ellipse,#501838,#160d24)}
+#enemyPanel .scorpion-party .enemy-unit:only-child .hp-caption{flex-direction:row;justify-content:space-between;gap:4px}
+#enemyPanel .scorpion-party .enemy-unit:only-child .hp-caption small{font-size:11px}
+#enemyPanel .scorpion-party .enemy-unit:only-child .hp-caption b{font-size:12px}
+#enemyPanel .scorpion-party .rage{bottom:1px;left:1px}
+#enemyPanel .scorpion-party .venom{border-color:#db99ff}
+.element-mark.none{color:white;font:700 12px/1 system-ui;background:linear-gradient(140deg,#aaa9c9,#302f54 64%);border:1px solid #eeedff}
+#formPicks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+#formPicks button{padding:3px;border-color:#9b8c6d;background:#101e36}
+#formPicks b{font-size:13px;display:block;margin:4px auto}
+#formPicks .portrait{border-radius:5px;aspect-ratio:1.48}
+#stagePicker h3{margin:10px 0 6px}
+#stagePicker .pickHeader h2{margin:0}
+#bossPicks button{min-height:44px}
+#bossPicks .portrait{height:41px}
+#stageTag .soul-count{display:inline-flex;vertical-align:middle;gap:0}
+.soul-count .sigil{height:24px;width:23px}
+.soul-count .charged{filter:drop-shadow(0 0 4px #3ff9ff88)}
+.soul-count .spent{filter:grayscale(1);opacity:.26}
+#phaseScene:not([hidden]){position:absolute;inset:0;z-index:50;border-radius:12px;border:1px solid #ffda8b;overflow:hidden;display:flex;align-items:center;background:linear-gradient(130deg,#222f50,#07152b 85%);box-shadow:0 0 16px #89d9ff55}
+#phaseScene .portrait{width:49%;height:100%;--min-w:196px;mask-image:linear-gradient(90deg,black 72%,transparent)}
+#phaseScene>div{display:grid;justify-items:center;flex:1;gap:5px}
+#phaseScene b{font:900 clamp(20px,6vw,30px) var(--serif);color:#ffdd91;letter-spacing:.12em}
+#phaseScene small{color:#c5e7ff;font-size:12px;letter-spacing:.17em}
+#phaseScene>div>span{color:#f7f5ed;font-weight:700;font-size:13px}
+.soul-break .enemy{animation:shatter .56s ease-in both}
+.soul-rise #phaseScene{animation:formReveal 1.34s ease-in-out both}
+.soul-rise #phaseScene .portrait{animation:formZoom 1.34s ease-out both}
+@keyframes shatter{40%{filter:brightness(1.6);transform:scale(1.04)}100%{opacity:0;transform:scale(.78);filter:blur(4px)}}
+@keyframes formReveal{0%{opacity:0;transform:scaleY(.12)}17%,79%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.03)}}
+@keyframes formZoom{0%{transform:translateX(-26%) scale(1.4)}100%{transform:none}}
+#teamPanel .status-chip.fx-burn,#teamPanel .status-chip.fx-poison{display:flex;align-items:center;font-size:11px;padding:2px 6px;white-space:nowrap;line-height:1.2}
+#teamPanel .status-chip.fx-burn{background:#57241e;border:1px solid #ff8e56;color:#ffe2ad}
+#teamPanel .status-chip.fx-poison{background:#381d56;border:1px solid #c89cff;color:#efdcff}
+#teamPanel .status-chip:has(.sigil-stun){font-size:11px}
+#teamPanel .team-status-bar{gap:3px}
+#teamPanel .bound{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#10071bb0;box-shadow:inset 0 0 0 1px #ffbd67;color:#ffdf9e}
+#teamPanel .bound .sigil{width:27px;height:27px}
+#teamPanel .bound b{margin:0;font:bold 13px system-ui;color:white}
+.terrain{position:absolute;inset:6px;pointer-events:none;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(5,1fr);gap:3px;z-index:5}
+#fireTile{position:relative;border:3px solid #ffb341;border-radius:8px;box-shadow:0 0 0 2px #ff3212,0 0 10px #ff4714,inset 0 0 14px 4px #ff3c00;outline:1px solid #ffe690;outline-offset:-2px}
+#fireTile .sigil{position:absolute;right:-4px;bottom:-5px;width:46%;height:46%;color:white;background:#6e120d;border:1px solid #ffa843;border-radius:5px}
+#board .orb.frozen .ice-shell{pointer-events:none;position:absolute;inset:-2px;display:grid;place-items:center;clip-path:polygon(18% 0,78% 0,100% 20%,100% 80%,82% 100%,18% 100%,0 82%,0 20%);background:linear-gradient(145deg,#fff9,#5ce3ff59 42%,#417cd266 45%,#9cfcffbf);box-shadow:inset 0 0 0 3px #8bfaff,inset 0 0 12px 5px #008dff;border:1px solid white}
+#board .orb.frozen .ice-shell svg{width:83%;height:83%;filter:drop-shadow(0 0 2px #0063db) drop-shadow(1px 1px 1px #004697)}
+#board .orb.frozen>svg{opacity:.45}
+#hazardDamage{position:absolute;right:4px;top:0;z-index:30;border-radius:8px;padding:2px 7px;pointer-events:none;color:white;font:bold 13px system-ui}
+#hazardDamage.heat{background:#8b2415}
+#hazardDamage.toxin{background:#602888}
+#defeatDialog{width:min(330px,90%);background:linear-gradient(#402037,#0a172d);border:1px solid #f3b575;border-radius:15px;color:#ffe8ca;text-align:center}
+#defeatDialog::backdrop{background:#030519cc}
+#defeatDialog h2{font:800 22px var(--serif);margin:4px}
+#defeatDialog button{min-height:44px}
+#defeatDialog p{font-size:14px}
+@media(max-width:350px){
+ .soul-count .sigil{height:18px;width:18px}
+ #enemyPanel .scorpion-party .enemy-unit:only-child .hp-caption small{font-size:10px}
+}
+.app[data-view="battle"]:has(#teamStatusBar .fx-poison) #enemyPanel .scorpion-party .enemy-unit:only-child .enemyicon{--size:clamp(67px,calc(100dvh - 638px),168px)!important}

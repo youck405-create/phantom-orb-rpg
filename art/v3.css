@@ -1,0 +1,81 @@
+/* V3 • party actions */
+#team .hero{position:relative}
+#team .hero-action{position:absolute;inset:0;border:none;border-radius:5px;background:none;box-shadow:none;padding:0;display:flex;align-items:flex-start;justify-content:flex-end;width:100%;height:100%;touch-action:manipulation}
+#team .hero-action:focus-visible{outline:2px solid #ffea81;outline-offset:-2px}
+#team .hero-action span{
+ position:absolute;top:calc((100% - 2px) * .65 - 17px);right:1px;display:grid;place-items:center;
+ border-radius:5px 2px 5px 2px;width:17px;height:17px;background:#192543e8;border:1px solid #d8e5ff;
+ color:white;font:800 12px/1 system-ui;box-shadow:0 1px 3px #080512ad
+}
+#team .hero-action.ready span{background:linear-gradient(145deg,#ab5808,#5a2633);border-color:#ffe09b;box-shadow:0 0 5px #ffcb44bb}
+#team .hero-action.muted span{background:#771433;border-color:#ffa579}
+#team .hero-action .sigil{width:14px;height:14px;margin:0}
+#team .bound{pointer-events:none}
+#team .bound .effect-badge{pointer-events:auto;z-index:3}
+#team .bound:not(:has(.fx-silence)) .effect-badge{max-width:36px}
+#team .hero:has(.bound) .hero-action span{display:none}
+#team .hero:has(.bound) .hero-action{z-index:1}
+#team .hero .face:has(.bound){z-index:2;pointer-events:none}
+#team .hero .face .effect-badge{pointer-events:auto}
+#team .hero-action:active{background:#ffe59433}
+#team .hero-action.ready{box-shadow:inset 0 -2px #eec56b}
+#team .hero:has(.ready){border-color:#d2b66f}
+#team .hero:has(.waiting){border-color:#596b88}
+.app[data-view="training"] .hero-action span{display:none!important}
+#rosterPanel .unit .skill-link{
+ width:calc(100% - 12px);margin:2px 6px;display:flex;align-items:center;gap:4px;padding:7px 5px;min-height:34px;
+ font-size:12px;border-color:#877046;background:linear-gradient(105deg,#32283a,#142441);color:#ffeab0
+}
+#rosterPanel .unit .skill-link span{font-size:10px;color:#dde5f9;margin-left:auto}
+#rosterPanel .unit .skill-link .sigil{margin:0;width:16px;height:16px}
+#teamStatusBar{gap:3px}
+#teamStatusBar:has(>:nth-child(7)) .effect-badge{width:32px}
+.fx-flame{--tint:#ffb070;--ink:#d83a0c;--shade:#48142b}
+.fx-forest{--tint:#8fffc4;--ink:#168767;--shade:#083737}
+.fx-star{--tint:#ffec93;--ink:#c38630;--shade:#633323}
+.fx-shade{--tint:#d2acff;--ink:#7251df;--shade:#211447}
+#teamStatusBar .effect-badge:is(.fx-flame,.fx-forest,.fx-star,.fx-shade) .seal{border-radius:50%;clip-path:circle(50%);background:linear-gradient(120deg,white,#83ebe1 40%,#247976 70%,#fff9a2)}
+#teamStatusBar .effect-badge:is(.fx-flame,.fx-forest,.fx-star,.fx-shade) .seal:before{border-radius:50%;clip-path:circle(50%)}
+.v3-card{box-sizing:border-box;background:linear-gradient(145deg,#172e50,#061127 80%);width:min(91vw,346px);max-width:none;max-height:91dvh;border:1px solid var(--skill,#f6d486);border-radius:16px;color:#fff4dc;padding:0;box-shadow:0 12px 45px #010412ba;overscroll-behavior:contain}
+.v3-card::backdrop{background:#020720c4;backdrop-filter:blur(3px)}
+#skillArt{position:relative}
+#skillArt .portrait{aspect-ratio:2.24;mask-image:linear-gradient(black 66%,transparent)}
+#skillArt>span:not(.portrait){position:absolute;width:51px;height:51px;bottom:-4px;right:19px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--skill);background:radial-gradient(#27456a,#090c24);box-shadow:0 0 0 3px #0a162b,0 0 12px var(--skill)}
+#skillArt .sigil{width:34px;height:34px}
+.v3-close{position:absolute;top:10px;right:10px;width:37px;height:37px;padding:0;border:1px solid #fff9;border-radius:50%;background:#06142dd9;display:grid;place-items:center}
+.v3-close .sigil{margin:0;width:23px;height:23px}
+.skill-copy{padding:5px 19px 19px}
+#skillOwner{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--skill);font-size:14px}
+#skillOwner small{font-size:12px;border-left:1px solid #8ba0bc;padding-left:8px;margin-left:3px;color:#ccdbf4}
+.skill-copy h2{font:900 25px/1.3 var(--serif);letter-spacing:.1em;margin:8px 0 5px;color:#ffdf9d}
+.skill-copy p{font-size:14px;line-height:1.65;margin:5px 0 13px}
+#skillPassive{border:1px solid #516889;border-radius:7px;padding:7px 10px;font-size:12px;background:#112747;line-height:1.6;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+#skillPassive b{color:#8ff8df;margin-left:auto}
+#skillNote{margin:10px 0;font-size:12px;color:#bfcfea}
+#castSkill{width:100%;font-size:16px;letter-spacing:.14em;min-height:44px}
+#castSkill:disabled{background:#374464;color:#e8f0ff;border-color:#7388b3}
+#castScene:not([hidden]){
+ pointer-events:none;position:fixed;z-index:80;left:50%;top:24%;translate:-50% -50%;
+ width:min(99vw,510px);height:clamp(85px,16dvh,126px);display:flex;align-items:center;overflow:hidden;
+ background:linear-gradient(110deg,#182c4b,#060e20f7);border-block:2px solid var(--skill);
+ box-shadow:0 0 18px #010718b0;animation:castIn .78s both
+}
+#castScene .portrait{height:100%;width:46%;mask-image:linear-gradient(95deg,black 55%,transparent);--min-w:max(100%,145px)}
+#castScene div{display:grid;gap:3px;z-index:1}
+#castScene small{font:700 13px var(--serif);letter-spacing:.18em;color:#fff2cc}
+#castScene strong{font:900 clamp(22px,6.9vw,31px) var(--serif);letter-spacing:.13em;color:var(--skill)}
+#castScene .sigil{position:absolute;right:-15px;width:100px;height:100px;opacity:.16;rotate:-15deg}
+@keyframes castIn{0%{transform:translateX(-20%);opacity:0}18%,75%{opacity:1;transform:none}100%{transform:translateX(14%);opacity:0}}
+@media(prefers-reduced-motion:reduce){#castScene:not([hidden]){animation:none}}
+#normalStages{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#normalStages button{display:flex;gap:6px;align-items:center;padding:3px;font-size:13px;white-space:nowrap;min-width:0}
+#normalStages .portrait{width:39%;aspect-ratio:1.06;border-radius:4px}
+#stagePicker button.current{border-color:#ffdc89;box-shadow:inset 0 0 9px #ffae483b;background:linear-gradient(135deg,#4c3940,#1e2946)}
+#guide .lava-heading{color:#ffbe86}
+#guide .lava-heading:before{content:"";display:inline-block;width:13px;height:13px;margin-right:7px;border-radius:4px;background:linear-gradient(145deg,#4d1014,#ff4217);border:1px solid #ffe385;box-shadow:0 0 6px #f50}
+.final-art{height:155px;background:linear-gradient(transparent 54%,#10203cff),url(scorpion.webp) 0 83%/200% auto;mask-image:linear-gradient(black 70%,transparent)}
+#finale{text-align:center}
+#finale small{color:#a0eaff;letter-spacing:.12em}
+#finale h2{font-size:29px;color:#ffe39f}
+.finish-options{display:flex;gap:8px}
+.finish-options button{flex:1;font-size:14px;min-height:44px}

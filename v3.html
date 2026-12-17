@@ -1,0 +1,1578 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#040d23"><title>幻龍轉珠 RPG V3</title>
+<link rel="preload" href="art/moon.webp" as="image" fetchpriority="high">
+<link rel="preload" href="art/faces.webp" as="image" fetchpriority="low">
+<style>
+:root{--bg:#130d25;--panel:#241a3b;--gold:#ffdc9b;--ink:#fff5e8;--muted:#c9b8dc;--line:#695184}*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 11px env(safe-area-inset-bottom);background:radial-gradient(ellipse at 50% -10%,#523568,#19122d 48%,#0c0917);color:var(--ink);font-family:system-ui,"Noto Sans TC",sans-serif}.app{max-width:560px;margin:auto;padding:12px 0 28px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.brand{font-weight:900;color:var(--gold);font-size:21px}.brand small{display:block;font-size:10px;letter-spacing:3px;color:var(--muted)}.pill{border:1px solid var(--line);background:#2c2144;color:#fff;border-radius:99px;padding:7px 10px;font-size:11px}.panel{margin-top:11px;padding:12px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(160deg,#2b2044,#191329);box-shadow:0 8px 22px #0005}.panel h2{font-size:14px;color:var(--gold);margin:0 0 9px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.stat{background:#171126;border:1px solid #59456e;border-radius:10px;text-align:center;padding:7px}.stat b{display:block;color:var(--gold);font-size:17px}.stat small{font-size:10px;color:var(--muted)}.enemy{display:flex;gap:10px;align-items:center}.enemyicon{font-size:42px;width:62px;height:62px;display:grid;place-items:center;border-radius:16px;background:#49264f;border:1px solid #a66b9d}.bar{height:8px;background:#54283d;border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff668d,#ffc16c);width:100%}.board-wrap{position:relative}.board-wrap .combo{position:absolute;z-index:6;left:0;right:0;top:38%;min-height:0;padding:6px 2px;margin:0;font-size:clamp(19px,5.8vw,27px);font-weight:1000;color:#ffe7a6;text-shadow:0 2px 4px #13091f,0 0 12px #ff9b45;pointer-events:none;opacity:.96}.board{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;touch-action:none;user-select:none;background:#100b1e;padding:8px;border:1px solid #80638e;border-radius:14px}.orb{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(19px,6vw,29px);border:2px solid #ffffff99;box-shadow:inset 0 3px 6px #fff8,inset 0 -5px 8px #0006;touch-action:none}.orb.sel{outline:3px solid #fff1a0;transform:scale(1.06)}.fire{background:radial-gradient(circle at 35% 25%,#ffd2a1,#ed594f 60%,#862342)}.water{background:radial-gradient(circle at 35% 25%,#d2f5ff,#438eea 60%,#203b80)}.wood{background:radial-gradient(circle at 35% 25%,#e3ffc5,#5cbd72 60%,#246746)}.light{background:radial-gradient(circle at 35% 25%,#fff8c9,#f0ce4d 60%,#986522)}.dark{background:radial-gradient(circle at 35% 25%,#e7d0ff,#8d5bc4 60%,#39205f)}.heart{background:radial-gradient(circle at 35% 25%,#ffe0f1,#ee6cae 60%,#92265c)}button{border:1px solid #9575a9;border-radius:11px;padding:10px;color:white;font-weight:800;background:linear-gradient(#79529a,#493064);font-size:12px}.gold{background:linear-gradient(#f6d28e,#b77b3c);color:#38213a;border-color:#ffe6ad}.buttons{display:flex;gap:7px;margin-top:9px}.buttons button{flex:1}.combo{text-align:center;min-height:32px;font-weight:900;font-size:23px;color:var(--gold);padding:4px}.team{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.hero{border:1px solid #5c4972;border-radius:12px;background:#171226;padding:7px 3px;text-align:center;min-width:0}.hero .face{font-size:27px}.hero b{display:block;font-size:10px}.hero small{font-size:9px;color:var(--muted)}.hero.active{border-color:#ffd98a;box-shadow:0 0 10px #ffcf7655}.roster{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.unit{border:1px solid #5b4772;background:#171226;border-radius:12px;padding:9px}.unit b{font-size:12px}.unit p{font-size:10px;color:var(--muted);margin:4px 0}.unit button{width:100%;padding:7px}.skillrow{display:flex;gap:7px;flex-wrap:wrap}.skillrow button{flex:1;min-width:30%}.hint,.log{font-size:11px;color:var(--muted);line-height:1.55}.log{max-height:100px;overflow:auto}.tabs{display:flex;gap:6px}.tabs button{flex:1}.hidden{display:none!important}footer{text-align:center;color:#8f82a5;font-size:10px;padding:15px}
+ .combo.skyfall{color:#fff2a6;text-shadow:0 0 8px #ff9b38,0 0 18px #ffcf67;animation:skyPulse .32s ease-in-out infinite alternate;font-size:clamp(25px,7vw,34px);letter-spacing:1px}
+.board.skyfall-board{border-color:#b9e8ff;box-shadow:0 0 0 2px #78cfff55,0 0 12px #78cfff55;transition:box-shadow .2s}
+.orb.clearing{z-index:3;position:relative;border:3px solid #fff!important;animation:orbClear .72s cubic-bezier(.18,.7,.22,1) forwards;box-shadow:0 0 0 4px #fff9,0 0 0 8px #ffffff55,0 0 20px 7px #fff9!important}
+.orb.clearing:before{content:"";position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle,#fff 0%,#fffde8 28%,#ffffff88 58%,transparent 75%);animation:clearCore .72s ease-out forwards;animation-delay:inherit;pointer-events:none}
+.orb.clearing:after{content:"";position:absolute;inset:-7px;border:4px solid #fff;border-radius:50%;box-shadow:0 0 0 3px #ffffff88;animation:clearRing .72s ease-out forwards;animation-delay:inherit;pointer-events:none}
+.orb.falling{will-change:transform,opacity;filter:brightness(1.16) drop-shadow(0 3px 5px #bdeaff);position:relative;z-index:1;transition:transform .68s cubic-bezier(.18,.72,.22,1),opacity .42s ease}
+.orb.landing{animation:orbLand .2s ease-out}
+@keyframes orbLand{0%{transform:scaleY(1.1) scaleX(.96)}55%{transform:scaleY(.91) scaleX(1.04)}100%{transform:scale(1)}}
+@keyframes orbClear{0%{transform:scale(1);opacity:1;filter:brightness(1)}24%{transform:scale(1.22);opacity:1;filter:brightness(1.65)}48%{transform:scale(1.3);opacity:1;filter:brightness(1.9) saturate(.65)}76%{transform:scale(.62) rotate(18deg);opacity:.58;filter:brightness(1.45)}100%{transform:scale(.02) rotate(45deg);opacity:0;filter:brightness(1.8)}}@keyframes clearCore{0%,20%{transform:scale(.25);opacity:0}45%{transform:scale(1.1);opacity:.95}100%{transform:scale(1.7);opacity:0}}@keyframes clearRing{0%{transform:scale(.4);opacity:0}24%{transform:scale(.7);opacity:1}68%{transform:scale(1.45);opacity:.85}100%{transform:scale(2);opacity:0}}@keyframes skyPulse{from{transform:scale(1)}to{transform:scale(1.08)}}
+
+@keyframes orbDrop{0%{transform:translateY(-650%) scale(.78);opacity:.08;filter:brightness(1.45)}68%{transform:translateY(7%) scale(1.08);opacity:1}84%{transform:translateY(-3%) scale(.98)}100%{transform:translateY(0) scale(1);opacity:1;filter:brightness(1.22)}}
+
+/* Dungeon battle layout */
+.app{display:flex;flex-direction:column;gap:0;padding-top:7px}
+.app>header{order:0;padding:3px 4px 7px}
+.app>section:nth-of-type(1){order:1;margin-top:5px;padding:9px 11px;background:linear-gradient(110deg,#342044dd,#171329ee);border-color:#70517e}
+.app>section:nth-of-type(1){order:2;min-height:150px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 50% 5%,#8a536b88,transparent 58%),linear-gradient(180deg,#30203f 0%,#21172f 58%,#141020 100%);border-color:#87658e}
+.app>section:nth-of-type(2):before{content:"";position:absolute;inset:auto 0 0;height:42px;background:linear-gradient(transparent,#0c0918aa);pointer-events:none}
+.app>section:nth-of-type(2) h2{position:relative;z-index:1;margin-bottom:5px}
+.app>section:nth-of-type(2) .enemy{position:relative;z-index:1;flex-direction:column;gap:4px;text-align:center}
+.app>section:nth-of-type(2) .enemyicon{width:100%;height:80px;background:transparent;border:0;border-radius:0;font-size:66px;filter:drop-shadow(0 8px 6px #0009);animation:enemyFloat 3s ease-in-out infinite}
+.app>section:nth-of-type(2) .enemy>div:last-child{width:100%}
+.app>section:nth-of-type(2) .bar{height:10px;max-width:360px;margin:6px auto 3px;background:#130d1e;border:1px solid #a67a83}
+.app>section:nth-of-type(2){order:4;padding:10px 9px 12px;background:linear-gradient(160deg,#251b37,#120e20);border-color:#80618d}
+.app>section:nth-of-type(3) .row h2{margin:0}
+.app>section:nth-of-type(3) .board-wrap .combo{min-height:0;padding:6px 2px}
+.app>section:nth-of-type(3) .board{gap:4px;padding:6px;border-radius:10px;background:linear-gradient(145deg,#0a0812,#1a1228);border-color:#725784;box-shadow:inset 0 0 14px #000b,0 4px 12px #0007}
+.app>section:nth-of-type(3) .buttons{margin-top:8px}
+.app>section:nth-of-type(3) p{margin:7px 2px 0}
+.app>section:nth-of-type(3){order:3;padding:8px 9px;margin-top:8px;background:linear-gradient(90deg,#1d172b,#30213e,#1d172b);border-color:#665078}
+.app>section:nth-of-type(4) h2{margin-bottom:6px}
+.app>section:nth-of-type(4) .team{gap:5px}
+.app>section:nth-of-type(4) .hero{padding:4px 2px;background:#171126bb}
+.app>section:nth-of-type(4) .hero .face{font-size:24px}
+.app>section:nth-of-type(4) .hero b{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app>section:nth-of-type(4) .hero small{font-size:8px}
+.app>section:nth-of-type(4) p{margin:5px 0 0}
+.app>section:nth-of-type(4){order:5}
+.app>section:nth-of-type(5){order:6}
+.app>section:nth-of-type(6){order:7}
+@keyframes enemyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.hp-caption{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--gold);gap:8px}
+.hp-caption small{font-size:10px}
+.enemy-health,.team-health{height:15px;margin:5px 0 9px;border:1px solid #ffffff55;background:#100b19;overflow:visible}
+.enemy-health{box-shadow:0 0 8px #ff637766}
+.enemy-health i{background:linear-gradient(90deg,#a90032,#ff315c 65%,#ff9a72);box-shadow:0 0 12px #ff174e;transition:width 4s cubic-bezier(.12,.65,.18,1)}
+.team-health i{background:linear-gradient(90deg,#087d55,#35d995 65%,#b5ff9a);box-shadow:0 0 12px #39e69b;transition:width 4s cubic-bezier(.12,.65,.18,1)}
+.enemy-info{text-align:center;width:100%}
+.enemy-panel .enemy{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));align-items:start;gap:8px}.enemy-unit{position:relative;overflow:visible;min-width:0;text-align:center;padding:7px;border:1px solid #70537e;border-radius:12px;background:linear-gradient(160deg,#30203f,#171126)}.enemy-unit .hp-caption{font-size:10px;justify-content:center;flex-wrap:wrap}.enemy-unit .enemy-health{width:100%;margin:5px auto;position:relative;overflow:hidden}.enemy-unit .enemyicon{height:66px!important;font-size:52px!important}.enemy-unit.boss{grid-column:1/-1;border:2px solid #ffbf69;box-shadow:0 0 14px #ff8c3c66;background:linear-gradient(160deg,#5a2a3d,#241126)}.enemy-unit.boss .enemyicon{font-size:70px!important}.enemy-unit.defeated{opacity:.35;filter:grayscale(1)}.enemy-unit{cursor:pointer;transition:border-color .15s,transform .15s}.enemy-unit.selected{border:2px solid #ffe08c;box-shadow:0 0 0 2px #ffc96b55,0 0 15px #ffc96b66;transform:translateY(-2px)}.counter-label{font-size:11px;color:#ffbd9a;font-weight:800;margin-top:5px}.counter-track{display:none}.trait-label{font-size:10px;line-height:1.35;color:#ffd79a;margin-top:4px;padding:3px 4px;border-radius:6px;background:#130d20aa}.trait-rage{border-color:#ff704d}.trait-swift{border-color:#70d9ff}.trait-vampire{border-color:#ff4f91}
+.enemy-panel .hp-caption{order:0;width:100%;max-width:360px}.enemy-panel .enemy-health{order:1;width:100%;max-width:360px;margin:4px auto 7px}.enemy-panel .enemyicon{order:2}
+.enemy-panel .enemy-info{order:3}
+.enemy-panel .enemy-health{margin-bottom:7px}
+.stage-intro{position:absolute;z-index:20;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:linear-gradient(90deg,#100b1bef,#3b2547ee,#100b1bef);border-block:1px solid #e6c28d;opacity:0;pointer-events:none;transform:scaleX(.82)}
+.stage-intro.show{animation:introSweep 1.65s ease-in-out}
+.stage-intro b{font-size:clamp(23px,7vw,32px);color:#ffe2a6;letter-spacing:3px;text-shadow:0 2px 12px #ff9e50}
+.stage-intro span{font-size:14px;color:#fff;letter-spacing:2px}
+@keyframes introSweep{0%{opacity:0;transform:scaleX(.72)}15%,78%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1.04)}}
+.enemy-panel.hit .enemyicon{animation:enemyHit .42s ease}
+.enemy-panel.hit{animation:panelHit .42s ease}
+.team-panel.hurt{animation:teamHurt .48s ease}
+.damage-float{position:absolute;z-index:8;left:50%;top:45%;transform:translate(-50%,-50%);font-size:25px;font-weight:1000;color:#fff1a8;text-shadow:0 2px 3px #39101c,0 0 12px #ff704e;pointer-events:none;animation:damageFloat .9s ease-out forwards;white-space:nowrap}
+.damage-float.player-damage{color:#ff8d9b;text-shadow:0 2px 3px #390b24,0 0 12px #ff345f}
+@keyframes enemyHit{0%,100%{transform:translateX(0) scale(1)}20%{transform:translateX(-9px) scale(1.08);filter:brightness(2)}45%{transform:translateX(8px) scale(.96);filter:brightness(1.5)}70%{transform:translateX(-4px)}}
+@keyframes panelHit{0%,100%{box-shadow:0 8px 22px #0005}35%{box-shadow:0 0 0 2px #ff8294,0 0 24px #ff4c75}}
+@keyframes teamHurt{0%,100%{filter:none;transform:translateX(0)}20%{filter:brightness(1.18) sepia(.14);transform:translateX(-5px)}45%{transform:translateX(5px)}70%{transform:translateX(-2px)}}
+@keyframes damageFloat{0%{opacity:0;top:55%;transform:translate(-50%,0) scale(.65)}18%{opacity:1;transform:translate(-50%,-10px) scale(1.18)}100%{opacity:0;top:12%;transform:translate(-50%,-35px) scale(1)}}
+@media(max-width:390px){.app>section:nth-of-type(2){min-height:136px}.app>section:nth-of-type(2) .enemyicon{height:70px;font-size:58px}.app>section:nth-of-type(3) .board{gap:3px;padding:5px}.app>section:nth-of-type(4) .hero .face{font-size:21px}}
+
+@media(prefers-reduced-motion:reduce){.orb.falling,.board.skyfall-board,.combo.skyfall{animation:none!important}}
+.training-nav{display:flex;gap:8px;margin-bottom:10px}.training-nav button{flex:1}.home-screen{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:28px 16px;text-align:center}.app.home-mode{min-height:100svh;justify-content:center}.app.home-mode>header,.app.home-mode .home-hero,.app.home-mode .home-progress{display:none!important}.app.home-mode .home-screen{min-height:100svh;gap:18px;padding:24px 16px}.team-status-wrap{margin:8px 0 10px;padding:8px 9px;border:1px solid #655078;border-radius:10px;background:#130e20}.team-status-title{font-size:11px;font-weight:900;color:var(--gold);margin-bottom:6px}.team-status-bar{display:flex;flex-wrap:wrap;gap:6px;min-height:22px;align-items:center}.status-chip{font-size:11px;font-weight:800;padding:4px 8px;border-radius:7px;border:1px solid #ff8195;background:#59243b;color:#fff0f2}.status-chip.buff{border-color:#7de0a8;background:#174b39;color:#e0ffec}.status-empty{font-size:10px;color:var(--muted)}
+.home-hero{margin-bottom:24px}.home-dragon{font-size:86px;filter:drop-shadow(0 8px 15px #e88c6b66);animation:enemyFloat 3s ease-in-out infinite}
+.home-hero h1{font-size:27px;color:var(--gold);margin:8px 0}.home-hero p,.home-progress{font-size:12px;color:var(--muted)}
+.home-action{width:min(100%,330px);min-height:58px;font-size:17px;letter-spacing:1px}
+.home-progress{margin-top:12px}
+.view-hidden{display:none!important}.app[data-view="home"]>header,.app[data-view="home"]>section,.app[data-view="home"]>footer{display:none!important}.app[data-view="home"] #homeScreen{display:flex!important;min-height:100svh}.app[data-view="home"] .home-hero,.app[data-view="home"] .home-progress{display:none!important}.app[data-view="home"] #homeBattle,.app[data-view="home"] #homeTraining{display:block!important}
+
+.crit-emblem{position:relative;width:74px;height:58px;display:grid;place-items:center;margin-bottom:-3px;filter:drop-shadow(0 0 8px #ff4b18)}.crit-emblem b{font-size:48px;line-height:1;animation:critIconBurst .78s cubic-bezier(.15,.8,.25,1) both}.crit-emblem .crit-sword-icon{display:block;width:76px;height:62px;overflow:visible;animation:critIconBurst .78s cubic-bezier(.15,.8,.25,1) both;filter:drop-shadow(0 2px 3px #2a0716)}.crit-emblem:before,.crit-emblem:after{content:"";position:absolute;inset:7px;border:3px solid #ffe56b;border-radius:50%;animation:critShockwave .72s ease-out both}.crit-emblem:after{animation-delay:.14s;border-color:#ff6b28}.crit-emblem i{position:absolute;color:#fff5a1;font-size:19px;font-style:normal;text-shadow:0 0 9px #ff3b13;animation:critSpark .65s ease-out both}.crit-emblem i:nth-of-type(1){top:0;left:0}.crit-emblem i:nth-of-type(2){top:2px;right:0;animation-delay:.08s}.crit-emblem i:nth-of-type(3){bottom:0;left:28px;animation-delay:.16s}.damage-float.critical-damage{gap:0}.damage-float.critical-damage>span{font-size:30px;font-weight:1000;color:#fff27b;text-shadow:0 0 7px #ff3b16,0 0 16px #ff1700;animation:critNumber .9s ease-out both}@keyframes critIconBurst{0%{opacity:0;transform:scale(.15) rotate(-35deg)}45%{opacity:1;transform:scale(1.35) rotate(12deg)}70%{transform:scale(.9) rotate(-5deg)}100%{opacity:1;transform:scale(1) rotate(0)}}@keyframes critShockwave{0%{opacity:0;transform:scale(.2)}35%{opacity:1}100%{opacity:0;transform:scale(1.8)}}@keyframes critSpark{0%{opacity:0;transform:scale(.1) rotate(0)}40%{opacity:1;transform:scale(1.5) rotate(90deg)}100%{opacity:0;transform:scale(.2) rotate(180deg)}}@keyframes critNumber{0%{opacity:0;transform:scale(.5) translateY(12px)}25%{opacity:1;transform:scale(1.25) translateY(-3px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.enemy-unit.critical-hit{animation:enemyCritical .72s ease!important;border:2px solid #ffdc55!important;box-shadow:0 0 0 3px #ff5a3d88,0 0 28px #ff3929!important}
+.damage-float{z-index:30;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:29px;filter:drop-shadow(0 3px 4px #160713)}
+.damage-float.critical-damage{font-size:32px;color:#fff16b;text-shadow:0 0 5px #ff3c19,0 0 15px #ff1700,0 3px 4px #26000a;animation:criticalDamage 1.2s cubic-bezier(.15,.8,.25,1) forwards}
+.damage-float.critical-damage strong{font-size:17px;letter-spacing:2px;color:#fff;text-shadow:0 0 9px #ff2300}
+.damage-float.player-damage{font-size:32px;color:#ff536d;text-shadow:0 0 8px #ff003c,0 0 18px #ff003c}
+.team-panel.hurt{animation:teamHurt .65s ease,teamDamagePulse .65s ease}
+body.player-hit-flash:after{content:"";position:fixed;z-index:999;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,#ff153b99 100%);animation:playerScreenHit .62s ease-out forwards}
+@keyframes enemyCritical{0%,100%{transform:scale(1)}18%{transform:scale(1.1);filter:brightness(2.5)}45%{transform:scale(.96);filter:brightness(1.6)}70%{transform:scale(1.04)}}
+@keyframes criticalDamage{0%{opacity:0;transform:translate(-50%,15px) scale(.4)}18%{opacity:1;transform:translate(-50%,-8px) scale(1.35)}38%{transform:translate(-50%,-16px) scale(1.05)}100%{opacity:0;transform:translate(-50%,-65px) scale(1.12)}}
+@keyframes teamDamagePulse{0%,100%{box-shadow:0 8px 22px #0005}25%{box-shadow:0 0 0 3px #ff315b,0 0 30px #ff174e}}
+@keyframes playerScreenHit{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+
+.enemy-unit.damage-hit{animation:enemyCardImpact .38s ease!important;border-color:#ff294f!important;box-shadow:0 0 0 4px #ff174e99,0 0 34px 12px #ff174e!important}.enemy-unit.damage-hit:after{content:"";position:absolute;inset:-5px;border-radius:14px;background:radial-gradient(ellipse,#ff173b66,transparent 72%);pointer-events:none;animation:hitBurst .68s ease-out}.enemy-unit.damage-hit .enemy-health{animation:enemyHpImpact .68s ease}
+.enemy-unit.damage-hit .enemy-health i{filter:brightness(1.9);box-shadow:0 0 18px #ff174e}
+.team-panel.hp-damage .team-health{animation:teamHpImpact .78s ease}
+.team-panel.hp-damage .team-health i{filter:brightness(1.8);box-shadow:0 0 18px #ff315b}
+.enemy-unit .enemy-health,.team-panel .team-health{height:15px;border-width:2px}
+.enemy-unit .enemy-health{border-color:#ffb0bf;background:#180813}
+.team-panel .team-health{border-color:#9dffd1;background:#061b16}
+.damage-float{font-size:34px!important;font-weight:1000!important;padding:5px 13px;border-radius:12px;background:#350b20dd;border:2px solid #ff718d;color:#fff!important;text-shadow:0 2px 5px #27000b,0 0 14px #ff174e!important;box-shadow:0 0 18px #ff174e99}
+.damage-float strong{font-size:16px;letter-spacing:2px;color:#ffdce4}.damage-bar-loss{position:absolute;top:0;height:100%;z-index:4;background:linear-gradient(90deg,#fff4a6,#ffbd45,#ff174e);box-shadow:0 0 10px 4px #ff244e;animation:lossFlash 1s ease-out forwards;pointer-events:none}@keyframes lossFlash{0%{opacity:1;filter:brightness(2.5)}35%{opacity:1}100%{opacity:0;filter:brightness(1)}}.enemy-unit .damage-float{top:42%;font-size:clamp(32px,9vw,48px)!important;min-width:110px;justify-content:center;background:#710b27f2;border:3px solid #ffb2c2;box-shadow:0 0 0 5px #ff174e66,0 0 30px #ff174e;animation:criticalDamage 1.35s ease-out forwards}
+.damage-float span{font-size:32px}
+.damage-float.critical-damage{background:#4a1205ee;border-color:#ffe66a;color:#fff36a!important}
+@keyframes hitBurst{0%{opacity:0;transform:scale(.7)}25%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(1.25)}}@keyframes enemyCardImpact{0%,100%{transform:translateX(0)}15%{transform:translateX(-5px) scale(1.025)}35%{transform:translateX(5px)}55%{transform:translateX(-3px)}75%{transform:translateX(1px)}}@keyframes enemyHpImpact{0%,100%{filter:none}20%{filter:brightness(2.2);transform:scaleY(1.45)}45%{transform:scaleY(.82)}70%{filter:brightness(1.5);transform:scaleY(1.15)}}
+@keyframes teamHpImpact{0%,100%{filter:none}18%{filter:brightness(2.4);transform:scaleY(1.55)}45%{transform:scaleY(.78)}75%{filter:brightness(1.5);transform:scaleY(1.12)}}
+
+.enemy-panel .enemy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:stretch}.enemy-unit{display:flex;flex-direction:column;min-height:150px;padding:7px 5px;border-radius:12px;background:linear-gradient(180deg,#38244d,#171126);border:1px solid #76578d}.enemy-unit .hp-caption{order:0;display:flex;flex-direction:column;gap:3px;align-items:center;font-size:10px;line-height:1.25}.enemy-unit .enemy-health{order:1;width:100%;height:7px;margin:6px 0 4px}.enemy-unit .enemyicon{order:2;width:100%;height:64px!important;font-size:49px!important;background:radial-gradient(circle,#68436f,#261632);border:1px solid #9c75a9;border-radius:10px}.enemy-unit .counter-label{order:3;margin-top:5px;font-size:10px}.enemy-unit .counter-label{display:flex;align-items:center;justify-content:center;gap:4px;min-height:24px;padding:3px 2px;border-radius:7px;background:#100a1dcc;border:1px solid #634477;color:#ffe6a6;font-weight:800;line-height:1.15}.enemy-unit .intent-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:17px;line-height:1}.enemy-unit .intent-icon svg{width:21px;height:21px;display:block}.enemy-unit .intent-text{font-size:10px}.enemy-unit .trait-label{display:none}.enemy-unit.boss{grid-column:1/-1;display:grid;grid-template-columns:72px 1fr;grid-template-rows:auto auto auto;column-gap:9px;min-height:100px;text-align:left;padding:9px}.enemy-unit.boss .hp-caption{grid-column:2;align-items:flex-start}.enemy-unit.boss .enemy-health{grid-column:2;grid-row:2}.enemy-unit.boss .enemyicon{grid-column:1;grid-row:1/4;height:100%!important;font-size:58px!important}.enemy-unit.boss .counter-label{grid-column:2;grid-row:3}.enemy-detail-backdrop{display:none;position:fixed;z-index:2000;inset:0;background:#080511d9;align-items:center;justify-content:center;padding:22px}.enemy-detail-backdrop.show{display:flex;animation:detailFade .18s ease}.enemy-detail-card{position:relative;width:min(100%,340px);padding:22px 18px 18px;text-align:center;border:1px solid #d4a7e8;border-radius:18px;background:linear-gradient(155deg,#49305e,#171126);box-shadow:0 15px 55px #000b,0 0 24px #b66be455}.detail-close{position:absolute;right:10px;top:10px;width:32px;height:32px;padding:0;border-radius:50%}.detail-monster-icon{font-size:76px;line-height:1.3}.enemy-detail-card h3{margin:6px 0;color:#ffe0a5;font-size:20px}.detail-hp{font-size:13px;color:#ffb8c8;font-weight:800}.detail-trait{margin:12px 0 7px;padding:10px;border-radius:10px;background:#130d20;border:1px solid #74518a;color:#ffe0a5;font-weight:800}.enemy-detail-card p{font-size:13px;line-height:1.6;color:#eee0f5}.enemy-detail-card small{color:#bca9cc}@keyframes detailFade{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}@media(max-width:380px){.enemy-panel .enemy{grid-template-columns:repeat(2,minmax(0,1fr))}.enemy-unit.boss{grid-column:1/-1}}
+
+/* 測試期間隱藏獎勵與戰鬥日誌面板 */
+#rewardPanel,#logPanel,#homeProgress{display:none!important}
+
+/* 傷害機制武器圖示 */
+.damage-float .attack-icon{font-size:clamp(34px,10vw,48px);line-height:1.05;filter:drop-shadow(0 0 8px #ffd36b);animation:attackIconPop .42s cubic-bezier(.15,.8,.25,1) both}
+.damage-float.attack-combo .attack-icon{letter-spacing:-9px;font-size:clamp(39px,11vw,54px);filter:drop-shadow(0 0 8px #9feaff);transform:rotate(-8deg)}
+.damage-float.attack-combo .attack-icon{ text-shadow:2px 2px 0 #24112e,-2px -2px 0 #24112e }
+.damage-float.attack-critical .attack-icon{font-size:clamp(42px,12vw,56px);filter:drop-shadow(0 0 8px #ff6a2b)}
+.damage-float.attack-followup .attack-icon{filter:drop-shadow(0 0 9px #7deaff)}
+.damage-float.attack-lifesteal .attack-icon{filter:drop-shadow(0 0 10px #ff477d)}
+.damage-float.attack-heavy .attack-icon{filter:drop-shadow(0 0 10px #ffc05c)}
+@keyframes attackIconPop{0%{opacity:0;transform:translateY(12px) scale(.45) rotate(-18deg)}65%{opacity:1;transform:translateY(-3px) scale(1.18) rotate(5deg)}100%{opacity:1;transform:translateY(0) scale(1)}}
+
+/* V2.1 mobile presentation only */
+.app[data-view="battle"]{gap:5px;max-width:560px}
+.app[data-view="battle"]>header{order:0;justify-content:flex-end;padding:2px 4px}
+.app[data-view="battle"] .brand{display:none}
+.app[data-view="battle"] #enemyPanel{order:1;min-height:145px;padding:9px;overflow:visible;background:radial-gradient(ellipse at 50% 0%,#694b77,#211a36 65%,#151021);position:relative}
+.app[data-view="battle"] #teamPanel{order:2;padding:7px 8px;margin-top:0;position:relative}
+.app[data-view="battle"] #battlePanel{order:3;padding:6px;margin-top:0;background:#171020}
+.app[data-view="battle"] #rewardPanel,.app[data-view="battle"] #logPanel,.app[data-view="battle"]>footer{display:none!important}
+.app[data-view="battle"] #enemyPanel h2,.app[data-view="battle"] #teamPanel h2,.app[data-view="battle"] #battlePanel h2{display:none}
+.app[data-view="battle"] #enemyPanel>.row{justify-content:center}
+#enemyPanel .enemy{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:5px;align-items:start}
+#enemyPanel .enemy-unit{padding:5px 3px;min-width:0;background:#20172b88;border-radius:10px}
+#enemyPanel .enemy-unit .enemyicon{height:62px!important;font-size:48px!important}
+#enemyPanel .enemy-unit.boss .enemyicon{height:82px!important;font-size:65px!important}
+#enemyPanel .hp-caption{font-size:10px;line-height:1.3}
+#enemyPanel .hp-caption small{font-size:9px}
+#enemyPanel .counter-label{display:flex;align-items:center;justify-content:center;gap:3px;flex-wrap:wrap;font-size:10px}
+#enemyPanel .enemy-health{height:11px;margin:4px 0}
+#teamPanel .team-health{height:12px;margin:3px 0 5px}
+#teamPanel .team-status-wrap{padding:0;margin:3px 0 5px;border:0;background:transparent}
+#teamPanel .team-status-title,#teamPanel .status-empty{display:none}
+#teamPanel .team-status-bar{min-height:0}
+#teamPanel .status-chip{font-size:12px;padding:4px 9px}
+#teamPanel .hero{padding:4px 2px;border-radius:8px}
+#teamPanel .hero .face{font-size:24px}
+#battlePanel .board{gap:4px;padding:5px;border-radius:9px;touch-action:none}
+#battlePanel .buttons button{min-height:42px;font-size:11px}
+.app[data-view="home"] #homeScreen{gap:14px}
+.app[data-view="home"] .home-action{min-height:64px;border-radius:14px;box-shadow:0 5px 18px #0006}
+.app[data-view="training"] #teamPanel{order:1}
+.app[data-view="training"] #rosterPanel{order:2}
+.app[data-view="training"] #logPanel,.app[data-view="training"] #rewardPanel{display:none!important}
+@media(max-width:390px){body{padding-left:6px;padding-right:6px}.app[data-view="battle"] #enemyPanel{min-height:120px}.app[data-view="battle"] #enemyPanel .enemy-unit .enemyicon{height:52px!important;font-size:42px!important}#battlePanel .board{gap:3px;padding:4px}#teamPanel .hero .face{font-size:21px}}
+
+
+.battle-exit{display:none}
+.app[data-view="battle"]>header{justify-content:space-between}
+.app[data-view="battle"] .battle-exit{display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:10px;color:#ffe2a6;background:#241a36}
+.app[data-view="battle"] #battlePanel .buttons{position:sticky;bottom:env(safe-area-inset-bottom,0px);z-index:9;background:#171020;padding:5px 0;margin-top:4px}
+
+/* V2.2 fantasy art direction */
+body{background:radial-gradient(ellipse at 50% 0%,#493d67 0%,#201a36 38%,#0b0b19 85%);color:#f8eedf}
+.app[data-view="home"] .home-action{border:1px solid #ad8b60;background:linear-gradient(150deg,#423454,#211a34);box-shadow:inset 0 1px #fff2,0 6px 18px #0007;color:#f9e6bf}
+.app[data-view="home"] .home-action.gold{background:linear-gradient(150deg,#ffe4a2,#b78346);color:#332238}
+.app[data-view="home"] .test-action{min-height:46px;font-size:13px;border-color:#77678e;color:#d9cde9}
+.app[data-view="battle"] #enemyPanel{background:radial-gradient(ellipse at 50% 0%,#a99ac333,transparent 55%),linear-gradient(155deg,#37304e,#17172c 65%,#101323);border-color:#9c805c;box-shadow:inset 0 0 24px #08091599,0 4px 14px #0005}
+#enemyPanel .enemy-unit{background:radial-gradient(ellipse at 50% 70%,#8171a333,transparent 70%);border-color:#756582}
+#enemyPanel .enemy-unit.selected{border-color:#e8c587}
+#enemyPanel .enemyicon{filter:drop-shadow(0 5px 3px #000b) drop-shadow(0 0 9px #b7a0e344)}
+#teamPanel .hero{background:linear-gradient(145deg,#403650,#171525);border-color:#89728e}
+#battlePanel .board{background:linear-gradient(145deg,#15162b,#080b18);border-color:#9d825d;box-shadow:inset 0 0 15px #000}
+.orb{position:relative;border:1px solid #ffffff99;box-shadow:inset 0 2px 3px #fff8,inset 0 -6px 9px #0007,0 2px 3px #0008;text-shadow:0 2px 3px #0007}
+.orb:not(.clearing):before{content:"";position:absolute;top:8%;left:18%;width:47%;height:22%;border-radius:50%;background:linear-gradient(#ffffff99,#ffffff00);pointer-events:none;transform:rotate(-22deg)}
+.fire{background:radial-gradient(circle at 32% 23%,#ffdfb0,#ee5844 45%,#7d1837 92%)}
+.water{background:radial-gradient(circle at 32% 23%,#c5f9ff,#328ee8 45%,#18336f 92%)}
+.wood{background:radial-gradient(circle at 32% 23%,#e5ffb3,#4ab775 45%,#18543c 92%)}
+.light{background:radial-gradient(circle at 32% 23%,#fffad0,#e9c34a 45%,#8b5a1f 92%)}
+.dark{background:radial-gradient(circle at 32% 23%,#eed4ff,#9864d5 45%,#38205f 92%)}
+.heart{background:radial-gradient(circle at 32% 23%,#ffe2f3,#e66ca7 45%,#8b285c 92%)}
+</style><link rel="stylesheet" href="art/moon.css?v=arrival1"><link rel="stylesheet" href="art/v3.css?v=skills1"></head><body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+<defs>
+ <linearGradient id="steel" x2=".85" y2=".45"><stop stop-color="#f6ffff"/><stop offset=".47" stop-color="#a9eaff"/><stop offset=".49" stop-color="#588ac6"/><stop offset="1" stop-color="#daecff"/></linearGradient>
+ <linearGradient id="gild" x2=".4" y2="1"><stop stop-color="#fffecc"/><stop offset=".45" stop-color="#ffcd55"/><stop offset="1" stop-color="#ed7413"/></linearGradient>
+ <linearGradient id="pearl" x2=".3" y2="1"><stop stop-color="white"/><stop offset=".7" stop-color="#fff8db"/><stop offset="1" stop-color="#ffeaa6"/></linearGradient>
+ <g id="shortBlade" stroke="#112542" stroke-width="1.6" stroke-linejoin="round">
+  <path d="M21 30V10L25 1L29 10V30Z" fill="url(#steel)"/><path d="M23 31H27V44H23Z" fill="#96eeff"/><path d="M17 29L25 31L33 29L32 35H18ZM21 43H29V47H21Z" fill="url(#gild)"/>
+ </g>
+</defs>
+<symbol id="i-normal" viewBox="0 0 50 50">
+ <g transform="rotate(42 25 25)"><path fill="url(#steel)" stroke="#154578" d="M20 32V10L25 0L30 10V32Z"/><path fill="url(#gild)" d="M13 29L25 31L37 29V35H28V45H30V49H20V45H22V35H13Z"/><path stroke="white" d="M25 4V29"/></g>
+</symbol>
+<symbol id="i-combo" viewBox="0 0 50 50">
+ <use href="#shortBlade" transform="rotate(-48 25 28)"/><use href="#shortBlade" transform="rotate(48 25 28)"/><use href="#shortBlade"/>
+</symbol>
+<symbol id="i-critical" viewBox="0 0 50 50">
+ <path fill="#ff4f1d" stroke="#ffb336" stroke-width="1.4" d="M3 6L19 13L23 1L30 16L47 9L40 22L49 27L35 31L43 47L27 38L18 49L15 35L1 33L10 24Z"/>
+ <path fill="#ffec57" d="M8 13L24 20L36 17L32 26L39 39L23 32L11 37L15 24Z"/>
+ <path stroke="#59212a" stroke-width="1.8" fill="url(#steel)" d="M11 31L35 6L49 1L44 15L19 39Z"/><path stroke="#fff" stroke-width="2" d="M16 34L45 5"/>
+ <path fill="url(#gild)" stroke="#582138" stroke-width="2" d="M4 25L9 22L28 41L25 46L17 39L8 49L1 42L11 33Z"/>
+</symbol>
+<symbol id="i-heavy" viewBox="0 0 50 50">
+ <g transform="rotate(32 25 24)" stroke-linejoin="round">
+ <path fill="#a54920" stroke="#ffcc69" stroke-width="3" d="M21 13H29V46H21Z"/><path stroke="#f6ac52" stroke-width="2" d="M21 32L29 29M21 38L29 35"/>
+ <path fill="url(#gild)" d="M19 43H31V49H19ZM6 8H44V24H6Z"/><path d="M10 11H40V21H10Z" fill="#704521"/>
+ <path fill="url(#steel)" stroke="#fff0ac" stroke-width="2" d="M3 5H11L15 10V22L11 27H3ZM47 5H39L35 10V22L39 27H47Z"/>
+ <path fill="url(#gild)" d="M17 5H33V27H17Z"/><path fill="#802a19" d="M25 7L32 16L25 25L18 16Z"/><path fill="#ff6633" d="M25 10L29 16L25 22L21 16Z"/><path fill="#fffcd6" d="M25 11L26 16L22 17Z"/></g>
+ <path fill="#ffdf56" d="M41 0L43 6L49 8L43 10L41 16L39 10L33 8L39 6ZM4 21L6 26L11 28L6 29L4 35L2 29L0 28L2 26Z"/>
+</symbol>
+<symbol id="i-followup" viewBox="0 0 50 50">
+ <path d="M5 6L13 37L44 45" fill="none" stroke="#d8fcff" stroke-width="2.4"/>
+ <path d="M4 5Q9 12 19 13Q34 16 37 32Q38 40 45 46" stroke="url(#gild)" stroke-width="5" fill="none"/>
+ <path stroke="#76f6ff" stroke-width="3.6" d="M6 44L41 9"/><path fill="#b5ffff" d="M47 3L40 20L35 15L30 10ZM4 37L15 30L13 39L7 46Z"/>
+</symbol>
+<symbol id="i-vampire" viewBox="0 0 50 50">
+ <path fill="#ed1c50" stroke="#ffabb7" stroke-width="2" d="M25 2C22 12 9 20 9 31A16 16 0 0 0 41 31C41 20 28 12 25 2Z"/>
+ <path d="M16 28Q12 38 24 41" stroke="#fffade" stroke-width="4" fill="none" stroke-linecap="round"/><path fill="#fff1d8" d="M35 5H41V12H48V18H41V25H35V18H28V12H35Z"/>
+</symbol>
+<!-- Status emblems have their own high-contrast silhouettes for small touch screens. -->
+<symbol id="i-skill" viewBox="0 0 50 50"><path fill="#fff5ac" d="M26 1L9 28H22L17 49L42 18H28L35 1Z"/></symbol>
+<symbol id="i-seal-flame" viewBox="0 0 50 50"><path fill="#ffe47d" d="M21 48Q-2 41 8 14L13 26Q24 19 19 0Q39 13 32 25L42 12Q50 37 33 46Z"/><path fill="#fff" d="M25 17L39 35L29 31V43H21V31L11 35Z"/></symbol>
+<symbol id="i-seal-tide" viewBox="0 0 50 50"><path fill="#caf9ff" d="M1 35Q12 40 17 19Q23 0 44 12Q29 12 33 24Q37 34 49 30Q44 46 27 44Q12 41 1 35Z"/><path fill="#fff" d="M10 2L13 9L20 12L13 15L10 22L7 15L0 12L7 9Z"/></symbol>
+<symbol id="i-seal-forest" viewBox="0 0 50 50"><path fill="#c8ffa2" fill-rule="evenodd" d="M25 1L46 9Q47 36 25 49Q3 36 4 9ZM25 7L10 13Q9 29 25 42Q41 29 40 13Z"/><path fill="#fffbd0" d="M18 31Q10 14 36 12Q36 34 20 33L16 38L29 19Z"/></symbol>
+<symbol id="i-seal-star" viewBox="0 0 50 50"><path fill="#fff7cf" d="M25 0L31 17L47 10L37 25L47 40L31 33L25 50L19 33L3 40L13 25L3 10L19 17Z"/><path fill="#ef991d" d="M25 12L31 25L25 38L19 25Z"/></symbol>
+<symbol id="i-seal-shade" viewBox="0 0 50 50"><path fill="#fff0ff" d="M4 43Q9 13 42 2L17 25L20 27ZM18 47Q21 25 48 14L30 33L32 35Z"/></symbol>
+<symbol id="i-seal-bloom" viewBox="0 0 50 50"><path fill="#ffd4e4" d="M25 49Q2 43 1 18L15 24Q12 12 25 0Q38 12 35 24L49 18Q48 43 25 49Z"/><path fill="#fff" stroke="#a13064" stroke-width="2" d="M21 15H29V23H37V31H29V39H21V31H13V23H21Z"/></symbol>
+<symbol id="i-seal-stun" viewBox="0 0 50 50">
+ <path fill="#ffeb90" d="M5 33C-1 26 11 16 24 16C45 14 46 31 29 34C19 36 12 30 17 25C21 21 30 21 31 26C26 23 20 26 23 28C27 32 39 25 32 21C24 16 2 25 10 32L16 36Q10 37 5 33Z"/>
+ <path fill="#fffce6" d="M15 0L18 8L27 9L20 14L21 22L14 17L6 22L9 13L2 8L11 8ZM39 4L41 11L48 13L41 16L39 23L36 16L30 13L36 11ZM17 32L20 38L26 40L20 42L17 49L15 42L8 40L15 38Z"/>
+</symbol>
+<symbol id="i-seal-burn" viewBox="0 0 50 50">
+ <path fill="#ffdf68" d="M19 48Q-2 42 7 21L10 29C15 20 18 20 15 10Q21 13 22 17Q29 8 24 0Q39 8 34 24Q42 20 40 13Q51 31 38 40L28 45Z"/>
+ <path fill="#fff8d9" d="M17 43C8 33 27 23 27 10Q33 20 26 30L34 26Q33 39 22 40L24 33Q18 34 17 43Z"/>
+ <path fill="#fff7bc" d="M8 7L11 11L8 16L5 11Z"/>
+</symbol>
+<symbol id="i-seal-poison" viewBox="0 0 50 50">
+ <path fill="#fff3ff" fill-rule="evenodd" d="M5 21C1 8 12 2 23 2C36 2 45 11 41 24L36 31L29 33L25 41L23 36L19 44L16 35L10 33L11 28ZM11 14Q7 25 20 24L19 20ZM25 22Q35 25 35 13L26 18ZM22 25L18 31L24 31Z"/>
+ <path fill="#f2b6ff" d="M7 33Q14 43 7 45Q0 44 7 33ZM43 1Q49 10 43 10Q38 10 43 1Z"/>
+</symbol>
+<symbol id="i-seal-bind" viewBox="0 0 50 50">
+ <g transform="rotate(43 23 24)" fill="none" stroke-linecap="round">
+  <g stroke="#fff4d8" stroke-width="6"><rect x="15" y="0" width="16" height="21" rx="7"/><rect x="15" y="27" width="16" height="21" rx="7"/></g>
+  <path d="M23 14V34" stroke="#ffcc69" stroke-width="5"/>
+ </g>
+ <path fill="#fff4bf" d="M4 3L12 12L4 20L0 12Z"/>
+</symbol>
+<symbol id="i-coin" viewBox="0 0 50 50"><circle cx="25" cy="25" r="22" fill="url(#gild)" stroke="#fff4b5" stroke-width="2"/><circle cx="25" cy="25" r="16" stroke="#99502a" fill="none" stroke-width="3"/><path fill="#fff5ab" d="M25 11L35 25L25 39L15 25Z"/></symbol>
+<symbol id="i-crown" viewBox="0 0 50 50"><path fill="url(#gild)" d="M2 11L15 21L25 4L35 21L48 11L42 36H8ZM9 39H41V44H9Z"/><path fill="#a62329" d="M25 17L31 25L25 33L19 25Z"/></symbol>
+<symbol id="i-aim" viewBox="0 0 50 50"><circle cx="25" cy="25" r="16" stroke="#ffde81" stroke-width="5" fill="none"/><path stroke="#fff7bd" stroke-width="5" d="M25 1V16M25 34V49M1 25H16M34 25H49"/><circle cx="25" cy="25" r="4" fill="#ffe885"/></symbol>
+<symbol id="i-gate" viewBox="0 0 50 50"><path fill="currentColor" fill-rule="evenodd" d="M2 8H8V13H13V8H18V16H32V8H37V13H42V8H48V20L44 25V44H6V25L2 20ZM18 44H32V32A7 7 0 0 0 18 32Z"/></symbol>
+<symbol id="i-star" viewBox="0 0 50 50"><path fill="currentColor" d="M25 1L32 18L49 25L32 32L25 49L18 32L1 25L18 18Z"/><path stroke="currentColor" stroke-width="3" d="M8 8L42 42M42 8L8 42"/></symbol>
+<symbol id="i-book" viewBox="0 0 50 50"><path d="M3 9Q14 6 25 13Q36 6 47 9V41Q36 38 25 45Q14 38 3 41ZM25 13V45" stroke="currentColor" fill="none" stroke-width="3.5"/><path fill="currentColor" d="M14 15L16 22L22 25L16 28L14 35L12 28L6 25L12 22ZM30 19H42V22H30ZM30 28H39V31H30Z"/></symbol>
+<symbol id="i-exit" viewBox="0 0 50 50"><path stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M22 6H7V44H22M19 25H45L34 14M45 25L34 36"/></symbol>
+<symbol id="i-map" viewBox="0 0 50 50"><path stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round" d="M3 12L18 6L32 12L47 6V38L32 44L18 38L3 44ZM18 6V38M32 12V44"/><path fill="currentColor" d="M25 15L28 22L35 25L28 28L25 35L22 28L15 25L22 22Z"/></symbol>
+<symbol id="i-close" viewBox="0 0 50 50"><path stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M11 11L39 39M11 39L39 11"/></symbol>
+<symbol id="i-hp" viewBox="0 0 50 50"><path fill="#4cf6c1" d="M25 45C22 41 3 29 3 17C3 4 17 1 25 12C33 1 47 4 47 17C47 29 28 41 25 45Z"/><path stroke="#125973" stroke-width="4" d="M10 24H20L24 16L28 31L32 24H40" fill="none"/></symbol>
+<symbol id="i-soul" viewBox="0 0 50 50">
+ <path fill="#357acc" stroke="#b5ffff" stroke-width="2.6" d="M29 2C25 15 42 17 42 30A17 17 0 1 1 8 30L15 16L17 24Q24 19 21 9Z"/>
+ <path fill="#68faff" d="M27 16C29 24 36 25 35 33A10 10 0 1 1 15 32L21 25L23 29Z"/>
+ <path fill="white" d="M25 24L28 31L33 33L28 35L25 42L22 35L17 33L22 31Z"/>
+</symbol>
+<symbol id="i-bind" viewBox="0 0 50 50">
+ <g transform="rotate(43 25 25)" fill="none" stroke="#ffdf89" stroke-width="5">
+  <rect x="16" y="1" width="18" height="21" rx="8"/><rect x="16" y="28" width="18" height="21" rx="8"/>
+  <path stroke="white" stroke-linecap="round" d="M25 14V36"/>
+ </g>
+ <path fill="#ffbb45" stroke="#793818" d="M3 4L11 5L16 14L13 17L5 13ZM35 36L39 32L46 36L49 46L39 43Z"/>
+</symbol>
+<symbol id="i-burn" viewBox="0 0 50 50">
+ <path fill="#ff5827" stroke="#ffba45" stroke-width="2" d="M23 2C27 19 6 16 8 33A18 16 0 1 0 42 24L36 14L34 23Q29 19 31 12Z"/>
+ <path fill="#fff594" d="M25 18C27 29 38 35 30 43C23 49 12 39 20 31Z"/>
+</symbol>
+<symbol id="i-poison" viewBox="0 0 50 50">
+ <path fill="#d5a2ff" stroke="#f5eaff" stroke-width="2" fill-rule="evenodd" d="M15 35Q4 33 5 22A20 18 0 1 1 45 22Q46 33 35 35V44H15ZM11 22A6 6 0 1 0 23 22A6 6 0 1 0 11 22M27 22A6 6 0 1 0 39 22A6 6 0 1 0 27 22M25 28L21 34H29Z"/>
+ <path stroke="#491865" stroke-width="3" d="M21 38V46M29 38V46"/>
+</symbol>
+<symbol id="i-seal-silence" viewBox="0 0 50 50">
+ <path d="M3 25Q12 19 17 18L23 20L29 18Q37 19 45 25Q34 42 15 36Q9 34 3 25Z" fill="#fff6ea"/>
+ <path d="M7 26Q20 30 40 25" stroke="#743254" fill="none" stroke-width="3"/>
+ <path d="M6 42L41 4" stroke="#74273d" stroke-width="10"/><path d="M6 42L41 4" stroke="#ffdab9" stroke-width="5"/>
+</symbol>
+<symbol id="i-frost" viewBox="0 0 50 50">
+ <g stroke="white" stroke-linecap="round" fill="none" stroke-width="3.5">
+  <path id="frostRay" d="M25 3V47M17 8L25 15L33 8M17 42L25 35L33 42"/>
+  <use href="#frostRay" transform="rotate(60 25 25)"/><use href="#frostRay" transform="rotate(120 25 25)"/>
+ </g>
+</symbol>
+<symbol id="i-rage" viewBox="0 0 50 50"><path d="M5 27L25 6L45 27M5 43L25 22L45 43" stroke="#ff8646" stroke-width="8" fill="none"/><path d="M5 25L25 4L45 25M5 41L25 20L45 41" stroke="#fff395" stroke-width="3" fill="none"/></symbol>
+</svg>
+<dialog id="defeatDialog" aria-labelledby="fallTitle">
+ <h2 id="fallTitle">隊伍倒下了</h2>
+ <p id="defeatReason"></p>
+ <div class="buttons"><button id="fallBack">返回選關</button><button class="gold" id="retryBattle">重新挑戰</button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <div class="pickHeader"><h2 id="guideTitle">戰鬥機制圖鑑</h2><button id="closeGuide" aria-label="關閉圖鑑">×</button></div>
+ <h3>異常狀態 · 控制</h3><div id="controlRules"></div>
+ <div class="practice"><b>禁言試用</b><span>不影響隊伍</span>
+ <p id="trialResult" role="status"></p><div><button id="toggleSilence"></button><button id="trialSkill" class="gold">施放治癒術</button></div></div>
+ <h3>異常狀態 · 持續傷害</h3><div id="dotRules"></div>
+ <h3>命中特性</h3><div id="traitRules"></div>
+ <h3>主動技能</h3><p>轉珠前點隊員頭像查看並施放。閃電代表冷卻完成，數字代表剩餘回合。同回合可使用不同隊員的技能。空轉也計入冷卻，過關和換階段保留剩餘回合。重試或選關時全部重置。</p>
+ <h3 class="lava-heading">熔岩地形</h3><p id="fieldRules"></p>
+ <h3>回合順序</h3><p>轉珠時先判定中毒與熔岩，再結算消珠、回血和攻擊。若仍在同一階段，結算燒傷與狀態倒數，再由敵方行動，最後生成地形。新施加的狀態從下回合開始倒數，重複命中會更新回合數。</p>
+</dialog>
+<dialog id="bossArrival" aria-label="魔王登場"></dialog>
+<dialog class="v3-card" id="skillDialog" aria-labelledby="skillName">
+ <div id="skillArt"></div>
+ <button class="v3-close" id="closeSkill" aria-label="關閉技能"></button>
+ <div class="skill-copy">
+  <div id="skillOwner"></div>
+  <h2 id="skillName"></h2>
+  <p id="skillDesc"></p>
+  <div id="skillPassive"></div>
+  <p id="skillNote"></p>
+  <button id="castSkill" class="gold">施放技能</button>
+ </div>
+</dialog>
+<dialog class="v3-card" id="finale" aria-labelledby="finishTitle">
+ <div class="final-art"></div>
+ <div class="skill-copy">
+  <small>第 10 關　·　蠍子王</small>
+  <h2 id="finishTitle">十關制霸</h2>
+  <p id="finishText"></p>
+  <div class="finish-options"><button id="finishHome">返回首頁</button><button id="finishReplay" class="gold">再戰蠍子王</button></div>
+ </div>
+</dialog>
+<div id="castScene" aria-hidden="true" hidden></div>
+<dialog id="stagePicker" aria-labelledby="pickTitle">
+ <div class="pickHeader"><h2 id="pickTitle">選關測試</h2><button type="button" id="openGuide">機制圖鑑</button><button type="button" id="closePicker" aria-label="關閉選關"></button></div>
+ <p>沿用目前隊伍。測試進度與獎勵不會寫入存檔。</p>
+ <h3>第 1～9 關</h3>
+ <div id="normalStages"></div>
+ <h3>第 10 關 · 蠍子王</h3>
+ <div id="formPicks"></div>
+ <p class="cycleNote">點選階段即可開戰，所有隊員的技能初始就緒。</p>
+</dialog>
+<main class="app home-mode" data-view="home">
+<header><button id="exitTraining" class="battle-exit" aria-label="保留進度並退出到養成" title="保留進度並退出到養成"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v16h6M10 12h11m-4-4 4 4-4 4"/></svg></button><span id="stageTag">第 1 關</span><div class="brand">幻龍轉珠</div><span class="pill" id="goldDisplay"><span id="coinCount"></span></span></header>
+
+<div class="home-screen" id="homeScreen">
+ <div class="crest" aria-hidden="true">✦</div>
+ <h1>幻龍轉珠</h1>
+ <div class="subtitle">PHANTOM ORB · V3</div>
+ <button id="homeBattle" class="gold home-action">進入關卡</button>
+ <button id="homeTraining" class="home-action">進入養成</button>
+ <button id="chooseStage" class="home-action test-action" aria-haspopup="dialog">選關測試</button><div class="home-progress" id="homeProgress"></div></div><section class="panel enemy-panel" id="enemyPanel"><div class="stage-intro" id="stageIntro"><span id="introStage">第 1 關</span><b id="introEnemy">緋焰幼龍</b></div><div class="enemy"></div><div id="phaseScene" hidden aria-live="polite"></div><div class="enemy-detail-backdrop" id="enemyDetail" aria-hidden="true"><div class="enemy-detail-card"><button class="detail-close" id="closeEnemyDetail" aria-label="關閉詳細資料"></button><div class="detail-monster-icon" id="detailIcon"></div><h3 id="detailName">魔物名稱</h3><div class="detail-hp" id="detailHp"></div><div id="matchups"></div><div class="detail-trait" id="detailTrait"></div><p id="detailDesc"></p><small>點擊其他魔物可切換攻擊目標</small></div></div></section>
+<section class="panel" id="battlePanel"><div class="row"><h2>✦ 轉珠戰鬥</h2></div><div class="board-wrap"><div class="combo" id="combo"></div><div class="board" id="board"></div><div class="terrain" id="terrain"></div></div><div class="leader-bar" id="battleLeader"></div></section>
+<section class="panel team-panel" id="teamPanel"><div class="training-nav hidden" id="trainingNav"><button id="trainingHome">返回主畫面</button><button class="gold" id="trainingBattle">繼續關卡</button></div><h2>✧ 我的五人隊伍</h2><div class="hp-caption"><b>隊伍生命</b><small class="hint" id="teamHpBarText">0 / 0</small></div><div class="bar team-health"><i id="teamHpBar"></i></div><div class="team-status-wrap"><div class="team-status-title">隊伍狀態</div><div class="team-status-bar" id="teamStatusBar" role="group" aria-label="隊伍狀態" aria-live="polite"></div></div><div class="team" id="team"></div><span id="hazardDamage" hidden></span>
+<div class="leader-bar" id="trainingLeader"></div>
+<details id="elementGuide"><summary>屬性相剋與隊長技</summary>
+<p>火剋木、木剋水、水剋火。順向 ×1.2，逆向 ×0.9。光與暗互剋 ×1.1，其餘配對 ×1。無屬性只限魔王，攻擊 ×1.2、受擊 ×0.8。</p>
+<p>消除屬性珠後，只有同屬性的隊員會依序攻擊。隊長技常駐生效，隊伍受擊時只看隊長屬性。</p>
+<p>心珠只用來回血，每顆回復 18 點生命。花靈祭司為木屬性，擔任隊長時心珠回復量增加 20%。</p></details></section>
+<section class="panel" id="rosterPanel"><h2>✦ 英雄養成</h2><div class="roster" id="roster"></div></section>
+<section class="panel" id="rewardPanel"><h2>🎁 關卡獎勵與進度</h2><div class="hint">第 10 關為最終關。</div></section>
+<section class="panel" id="logPanel"><div class="row"><h2>📜 戰鬥紀錄</h2><button id="reset">重置存檔</button></div><div class="log" id="log">V3 冒險開始！編成隊伍並挑戰魔物吧。</div></section>
+<footer>幻龍轉珠 RPG V3 · 進度儲存在此裝置</footer></main>
+<aside id="effectInfo" role="status" hidden>
+ <div><strong id="effectName"></strong><span id="effectTime"></span></div>
+ <span id="effectDescription"></span>
+</aside>
+<script>
+(()=>{const $=id=>document.getElementById(id), types=["fire","water","wood","light","dark","heart"],icons={
+ fire:"M20 1C22 11 11 12 14 21Q9 19 9 13C-2 27 8 38 18 39C11 31 21 26 21 20C29 26 23 32 24 38C37 35 39 20 30 12Q31 18 27 19Q30 9 20 1Z",
+ water:"M20 1C16 9 6 18 6 25A14 14 0 0 0 34 25C34 18 24 9 20 1ZM10 22Q10 36 24 33Q14 31 10 22ZM20 8L24 17L20 14L17 17Z",
+ wood:"M36 3C27 9 4 3 6 29L2 36L5 38C12 24 23 23 30 12C27 22 16 26 12 32C32 39 37 17 36 3ZM12 25Q11 13 26 12Q15 16 12 25Z",
+ light:"M20 0L24 13L34 6L27 16L40 20L27 24L34 34L24 27L20 40L16 27L6 34L13 24L0 20L13 16L6 6L16 13ZM20 11L26 20L20 29L14 20Z",
+ dark:"M23 3A17.5 17.5 0 1 0 36 28C16 33 9 12 23 3ZM30 5L32 12L39 14L32 16L30 23L28 16L21 14L28 12ZM13 9Q1 23 18 33Q7 23 13 9Z",
+ heart:"M20 37C16 33 2 24 2 14C2 3 15 1 20 10C25 1 38 3 38 14C38 24 24 33 20 37ZM6 18H13L16 12L21 24L24 18H34L32 21H26L21 30L16 19L15 21H8Z"
+};
+const orbNames={fire:"火",water:"水",wood:"木",light:"光",dark:"暗",heart:"回復"};
+const elements={
+ fire: {name:"火",strong:"wood"},
+ water:{name:"水",strong:"fire"},
+ wood: {name:"木",strong:"water"},
+ light:{name:"光",strong:"dark"},
+ dark: {name:"暗",strong:"light"}
+};
+const rates={strong:1.2,weak:0.9,dual:1.1,neutral:1,leader:1.2};
+function affinity(source,target){
+ if(source==="none"&&elements[target])return 1.2;
+ if(target==="none"&&elements[source])return .8;
+ if(!elements[source]||!elements[target])return rates.neutral;
+ if(elements[source].strong===target)return elements[target].strong===source?rates.dual:rates.strong;
+ return elements[target].strong===source?rates.weak:rates.neutral;
+}
+function elementIcon(type){
+ if(type==="none")return '<span class="element-mark none" aria-label="無屬性">無</span>';
+ return '<span class="element-mark '+type+'" role="img" aria-label="'+elements[type].name+'屬性"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill-rule="evenodd" d="'+icons[type]+'"/></svg></span>';
+}
+const heroes=[
+ {id:"flame",name:"炎刃龍",type:"fire",atk:42,hp:160,skill:"炎龍號令"},
+ {id:"tide",name:"潮汐姬",type:"water",atk:35,hp:210,skill:"潮汐共鳴"},
+ {id:"forest",name:"森語使",type:"wood",atk:38,hp:190,skill:"森林祝福"},
+ {id:"star",name:"星光騎士",type:"light",atk:48,hp:180,skill:"星輝誓約"},
+ {id:"shade",name:"夜影魔導",type:"dark",atk:52,hp:145,skill:"暗影契約"},
+ {id:"bloom",name:"花靈祭司",type:"wood",healingLeader:true,atk:25,hp:230,skill:"花之祈禱"}
+];
+const FINAL_STAGE=10;
+const activeSkills={
+ flame:{name:"龍焰灼天",cd:3,turns:1,desc:"將橫向相鄰的 3 顆珠子轉為火珠，避開凍珠。本回合火屬性攻擊 ×2。",buff:"火屬性攻擊 ×2。",color:"#ff8751",
+  run(){
+   const groups=[];
+   for(let i=0;i<30;i++){
+    if(i%6>3)continue;
+    const row=[i,i+1,i+2];
+    if(!row.some(frozen)&&row.some(n=>state.board[n]!=="fire"))groups.push(row);
+   }
+   const safe=groups.filter(g=>!g.some(n=>state.board[n]==="heart"));
+   const row=sampleOne(safe.length?safe:groups)||[];
+   for(const n of row)state.board[n]="fire";
+   return row;
+  }},
+ tide:{name:"潮汐淨界",cd:5,desc:"清除所有熔岩地形、解凍全部凍珠，並回復隊伍最大生命的 20%。",color:"#64dcff",
+  run(){
+   const field=state.scorpion;
+   const cells=field?[...field.fires,...field.frozen]:[];
+   if(field){field.fires=[];field.frozen=[]}
+   skillHeal(.2);return cells;
+  }},
+ forest:{name:"森靈守護",cd:4,turns:2,desc:"2 回合內，敵方攻擊傷害減少 50%。不影響持續傷害與熔岩地形。",buff:"敵方攻擊傷害減少 50%，包含連擊與追打。",color:"#91ec96"},
+ star:{name:"破曉聖印",cd:5,turns:1,desc:"解除全隊眩暈、束縛與禁言。本回合全隊攻擊 ×1.5。自身被禁言時無法施放。",buff:"全隊攻擊 ×1.5，可與火屬性加成相乘。",color:"#ffdb6e",
+  run(){state.db.stun=0;state.db.bind={};state.db.silence={}}},
+ shade:{name:"幻影雙刃",cd:3,turns:1,desc:"本回合消除暗珠且自身能攻擊時，額外追打 2 次，每次為自身本次攻擊的 100%。",buff:"消除暗珠後，夜影魔導追加 2 次等威力追打。",color:"#daa0ff"},
+ bloom:{name:"百花回春",cd:4,desc:"解除全隊中毒與燒傷，並回復隊伍最大生命的 45%。",color:"#ffadc8",
+  run(){state.db.poison=0;state.db.burn=0;skillHeal(.45)}}
+};
+function resetSkills(){state.cooldowns={};state.buffs={}}
+function tickSkills(){
+ for(const timers of [state.cooldowns,state.buffs]){
+  for(const id of Object.keys(timers))if(--timers[id]<=0)delete timers[id];
+ }
+}
+function skillHeal(rate){
+ const amount=Math.min(maxHp()-state.playerHp,Math.round(maxHp()*rate));
+ state.playerHp+=amount;
+ if(amount>0)showRecovery(amount);
+}
+function skillBlock(id){
+ if(!canAct(id,"active"))return "禁言中 · 剩 "+state.db.silence[id]+" 回合";
+ if(state.cooldowns[id])return "冷卻中 · 剩 "+state.cooldowns[id]+" 回合";
+ const field=state.scorpion;
+ if(id==="tide"&&state.playerHp===maxHp()&&!field?.fires.length&&!field?.frozen.length)return "生命已滿，場上沒有熔岩或凍珠";
+ if(id==="bloom"&&state.playerHp===maxHp()&&!state.db.poison&&!state.db.burn)return "生命已滿，沒有中毒或燒傷";
+ return "";
+}
+function skillButton(h){
+ const n=state.cooldowns[h.id],muted=!!state.db.silence[h.id];
+ const label=muted?"禁言":n?"冷卻 "+n+" 回合":"技能就緒";
+ return '<button type="button" class="hero-action '+(muted?'muted':n?'waiting':'ready')+'" data-cast="'+h.id+'" aria-haspopup="dialog" aria-label="'+h.name+' · '+activeSkills[h.id].name+' · '+label+'"><span>'+(muted?'封':n||icon("skill"))+'</span></button>';
+}
+let selectedSkill=null;
+const skillDialog=$("skillDialog");
+function showSkill(id){
+ if(resolving||dragging||stageAdvancing||state.defeated||!activeSkills[id]||arrival.open||$("enemyDetail").classList.contains("show"))return;
+ closeEffect();hideCombo();
+ const h=hero(id),spec=activeSkills[id],block=skillBlock(id);
+ const playing=battleActive&&state.team.includes(id);
+ selectedSkill=id;
+ skillDialog.style.setProperty("--skill",spec.color);
+ $("skillArt").innerHTML=portrait(heroes.indexOf(h))+'<span>'+icon("seal-"+id)+'</span>';
+ $("skillOwner").innerHTML=elementIcon(h.type)+h.name+'<small>冷卻 '+spec.cd+' 回合</small>';
+ $("skillName").textContent=spec.name;
+ $("skillDesc").textContent=spec.desc;
+ $("skillPassive").innerHTML=icon("crown")+'隊長技 · '+h.skill+'<b>'+passiveText(h)+'</b>';
+ $("skillNote").textContent=playing?(block||"施放後仍可轉珠，本回合開始計算冷卻。"):"戰鬥時點擊已上陣的隊員即可施放。";
+ $("castSkill").hidden=!playing;
+ $("castSkill").disabled=!!block;
+ $("castSkill").textContent=block?"無法施放":"施放技能";
+ skillDialog.showModal();
+}
+$("team").addEventListener("click",e=>{
+ const btn=e.target.closest("[data-cast]");
+ if(btn)showSkill(btn.dataset.cast);
+});
+$("roster").addEventListener("click",e=>{
+ const btn=e.target.closest("[data-skill]");
+ if(btn)showSkill(btn.dataset.skill);
+});
+$("closeSkill").innerHTML=icon("close");
+$("closeSkill").onclick=()=>skillDialog.close();
+skillDialog.onclick=e=>{if(e.target===skillDialog)skillDialog.close()};
+$("castSkill").onclick=async()=>{
+ const id=selectedSkill;
+ if(!skillDialog.open||!battleActive||resolving||dragging||state.defeated||!state.team.includes(id)||skillBlock(id))return;
+ const spec=activeSkills[id],scene=$("castScene");
+ resolving=true;$("exitTraining").disabled=true;
+ skillDialog.close();closeArrival();
+ try{
+  let changed=[];
+  if(!useActiveSkill(id,()=>{
+   changed=spec.run?.()||[];
+   state.cooldowns[id]=spec.cd;
+   if(spec.turns)state.buffs[id]=spec.turns;
+  }))return;
+  renderAll();save();
+  const h=hero(id);
+  scene.style.setProperty("--skill",spec.color);
+  scene.innerHTML=portrait(heroes.indexOf(h))+'<div><small>'+h.name+'</small><strong>'+spec.name+'</strong></div>'+icon("seal-"+id);
+  scene.hidden=false;
+  if(!reducedMotion.matches){
+   for(const n of changed)$("board").children[n]?.animate?.([{filter:"brightness(1.7)",transform:"scale(.75)"},{filter:"none",transform:"none"}],{duration:620});
+   pulse($("team").querySelector('[data-hero="'+id+'"] .face'),spec.color);
+  }
+  await wait(reducedMotion.matches?240:780);
+ }finally{
+  scene.hidden=true;scene.replaceChildren();resolving=false;$("exitTraining").disabled=false;
+ }
+};
+function leader(){return hero(state.team[0])}
+// Coordinates are CSS pixels. The overlay never takes pointer input.
+const magicColors={none:["#70739b","#fff9e1"],
+ fire:["#ff3e10","#ffcf54"], water:["#1376ff","#74efff"],
+ wood:["#00c875","#c1ff7c"],light:["#ffa01c","#ffff9a"],dark:["#9531ff","#ffc0fc"]
+};
+const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
+function centerOf(node){
+ const box=node.getBoundingClientRect();
+ return [box.left+box.width/2,box.top+box.height/2];
+}
+function enemyCard(i){return $("enemyPanel").querySelector('[data-target="'+i+'"]')}
+function pulse(node,glow){
+ if(!node||reducedMotion.matches||!node.animate)return;
+ node.animate([
+  {filter:"brightness(1)",transform:"translateY(0)"},
+  {filter:"brightness(1.28) drop-shadow(0 0 7px "+glow+")",transform:"translateY(-5px) scale(1.08)",offset:.32},
+  {filter:"brightness(1)",transform:"translateY(0)"}
+ ],{duration:330,easing:"ease-out"});
+}
+function animateBolt(from,to,type,duration,critical=false){
+ if(!from||!to||!duration||document.hidden||reducedMotion.matches)return;
+ const [ax,ay]=centerOf(from),[bx,by]=centerOf(to);
+ const [color,light]=magicColors[type];
+ const factor=Math.min(2,devicePixelRatio||1),size=critical?15:12;
+ const bendX=Math.abs(bx-ax)<58?(ax<innerWidth/2?28:-28):0;
+ const bendY=Math.abs(by-ay)<50?-36:-17;
+ const left=Math.min(ax,bx)-74,top=Math.min(ay,by)-74;
+ const w=Math.abs(ax-bx)+148,h=Math.abs(ay-by)+148;
+ const canvas=document.createElement("canvas");
+ canvas.className="attack-path";canvas.setAttribute("aria-hidden","true");
+ Object.assign(canvas.style,{width:w+"px",height:h+"px",left:left+"px",top:top+"px"});
+ canvas.width=w*factor;canvas.height=h*factor;
+ const ctx=canvas.getContext("2d");
+ if(!ctx)return;
+ const mark=new Path2D(icons[type]||"M20 1L39 20L20 39L1 20ZM20 11L11 20L20 29L29 20Z");
+ const sample=t=>[ax+(bx-ax)*t+Math.sin(Math.PI*t)*bendX,ay+(by-ay)*t+Math.sin(Math.PI*t)*bendY];
+ const start=performance.now();
+ ctx.scale(factor,factor);ctx.translate(-left,-top);
+ document.body.appendChild(canvas);
+ function disk(x,y,r,fill,alpha=1){
+  ctx.globalAlpha=alpha;ctx.fillStyle=fill;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill();
+ }
+ function frame(){
+  const time=performance.now()-start;
+  if(time>=duration+290||document.hidden||reducedMotion.matches){canvas.remove();return}
+  ctx.clearRect(left,top,w+1,h+1);
+  if(time<duration){
+   // Different widths and a delayed tail give each shot a tapered arc.
+   const t=time/duration,p=t*(.7+.3*t),[x,y]=sample(p);
+   for(let i=22;i>0;i--){
+    const k=1-i/23,u=p-i*.025;
+    if(u<0)continue;
+    const [tx,ty]=sample(u);
+    disk(tx,ty,size*k,color,k*.6);
+    disk(tx,ty,size*k*.48,light,k);
+    if(i%3===0)disk(tx+Math.cos(i*4)*12,ty+Math.sin(i*7)*10,k*2.7,light,k);
+   }
+   ctx.shadowBlur=13;ctx.shadowColor=color;
+   disk(x,y,size+2,light);ctx.shadowBlur=0;disk(x,y,size,color);
+   ctx.save();ctx.translate(x,y);ctx.scale(size/23,size/23);ctx.translate(-20,-20);
+   ctx.fillStyle="#fff";ctx.fill(mark,"evenodd");ctx.restore();
+  }else{
+   const u=(time-duration)/290,r=1-(1-u)**3;
+   disk(bx,by,18*(1-u)+2,light,.85*(1-u));
+   ctx.globalAlpha=1-u;ctx.beginPath();ctx.arc(bx,by,5+r*(critical?49:35),0,2*Math.PI);
+   ctx.strokeStyle=color;ctx.lineWidth=4*(1-u);ctx.stroke();
+   for(let j=0;j<10;j++){
+    const angle=j*Math.PI/5+.24,dist=8+(j%2?31:46)*r;
+    ctx.save();ctx.translate(bx+dist*Math.cos(angle),by+dist*Math.sin(angle));ctx.rotate(angle);
+    ctx.fillStyle=j%2?"white":light;ctx.scale(1-u,1-u);
+    ctx.beginPath();ctx.moveTo(-9,0);ctx.lineTo(2,-3);ctx.lineTo(12,0);ctx.lineTo(2,3);ctx.closePath();ctx.fill();ctx.restore();
+   }
+  }
+  requestAnimationFrame(frame);
+ }
+ frame();
+}
+async function flight(from,to,type,ms,critical=false,launch=true){
+ if(!from||!to||document.hidden)return;
+ if(reducedMotion.matches){await wait(Math.min(ms,145));return}
+ // Combat runs on its own clock, even if a device cannot render the effect.
+ try{
+  if(launch)pulse(from,magicColors[type][1]);
+  animateBolt(from,to,type,ms,critical);
+ }catch(error){console.warn("攻擊動畫無法顯示",error)}
+ await wait(ms);
+}
+function showRecovery(gain){
+ if(gain<=0)return;
+ const note=document.createElement("span");
+ note.className="recovery-pop";
+ note.textContent="+"+gain;
+ $("teamPanel").append(note);
+ setTimeout(()=>note.remove(),960);
+}
+function leaderRate(type){
+ const h=leader();
+ return h&&!h.healingLeader&&h.type===type?rates.leader:1;
+}
+function passiveText(h){
+ return (h.healingLeader?"心珠回復":elements[h.type].name+"屬性攻擊")+" ×"+rates.leader;
+}
+function attackOf(h){return h.atk+(lv(h.id)-1)*8}
+function recover(count){return Math.round(count*18*(leader()?.healingLeader?rates.leader:1))}
+function attackParts(cleared,combos){
+ if(state.db.stun)return [];
+ const bonus=1+Math.max(0,combos-1)*.3;
+ const parts=[];
+ for(const h of team()){
+  if(!canAct(h.id)||!elements[h.type]||!cleared[h.type])continue;
+  const boost=(state.buffs.star?1.5:1)*(state.buffs.flame&&h.type==="fire"?2:1);
+  const part={id:h.id,type:h.type,base:attackOf(h)*cleared[h.type]/3*bonus*leaderRate(h.type)*boost};
+  parts.push(part);
+  if(h.id==="shade"&&state.buffs.shade&&canAct(h.id,"followup")){
+   for(let i=0;i<2;i++)parts.push({...part,followup:true});
+  }
+ }
+ return parts;
+}
+function livingTarget(start){
+ const party=state.enemyParty;
+ for(let step=0;step<party.length;step++){
+  const i=(Math.max(0,start)+step)%party.length;
+  if(party[i].hp>0)return i;
+ }
+ return -1;
+}
+// Spend each hero's pre-affinity power separately, including overflow.
+async function resolveAttacks(parts,critical){
+ const hits=[];
+ if(state.db.stun||!parts.length)return hits;
+ const party=state.enemyParty;
+ let target=livingTarget(state.targetEnemy);
+ for(const part of parts){
+  if(target<0)break;
+  if(!canAct(part.id,part.followup?"followup":"attack"))continue;
+  let power=part.base*(critical?3:1);
+  let source=$("team").querySelector('[data-hero="'+part.id+'"] .face');
+  let overflow=false;
+  while(target>=0&&power>0){
+   const enemy=party[target],multiplier=affinity(part.type,enemy.type);
+   const amount=Math.round(power*multiplier+1e-9);
+   if(amount<=0)break;
+   const card=enemyCard(target);
+   await flight(source,card?.querySelector(".enemyicon"),part.type,overflow?205:365,critical,!overflow);
+   const damage=Math.min(enemy.hp,amount);
+   enemy.hp-=damage;
+   if(enemy.scorpion&&state.scorpion.phase===3&&enemy.hp>0)enemy.rage=Math.min(6,enemy.rage+1);
+   hits.push({id:part.id,type:part.type,index:target,damage,multiplier,followup:!!part.followup});
+   power=amount>damage?Math.max(0,power-damage/multiplier):0;
+   const struck=target;
+   if(enemy.hp===0)target=livingTarget(target+1);
+   state.targetEnemy=target;
+   state.enemyHp=party[target]?.hp||0;
+   renderEnemy();
+   showEnemyDamage(struck,damage,critical,part.type,multiplier);
+   if(phasePending())return hits;
+   source=enemyCard(struck)?.querySelector(".enemyicon");
+   overflow=true;
+   if(!reducedMotion.matches)await wait(105);
+  }
+ }
+ return hits;
+}
+function comboHits(e){if(e.scorpion)return e.rage;return e.boss?bossFor(state.stage).hits||2:2}
+function intentLabel(e){return labels[e.attackIntent]+(e.attackIntent==="combo"?"×"+comboHits(e):"")}
+let state={owned:heroes.map(h=>h.id),team:["flame","tide","forest","star","shade"],levels:{},gold:100,stage:1,wins:0,playerHp:0,enemyHp:800,stageEnemyTotal:0,stageEnemyNo:1,board:[],lastClearStats:null,targetEnemy:0};
+heroes.forEach(h=>state.levels[h.id]=1);
+function icon(id){
+ return '<svg class="sigil sigil-'+id+'" aria-hidden="true" viewBox="0 0 50 50"><use href="#i-'+id+'"/></svg>';
+}
+const labels={normal:"普攻",combo:"連擊",critical:"爆擊",heavy:"重擊",followup:"追打",vampire:"吸血"};
+const battleIconMap=Object.fromEntries(Object.entries(labels).map(([key,label])=>[key,{icon:icon(key),label}]));
+// A phase owns its own enemy party and timers. Only the burning square crosses into ice.
+const scorpion={
+ name:"蠍子王",art:16,type:"wood",moves:["normal","heavy"],trait:"normal",
+ forms:[
+  {name:"翠棘蠍王",type:"wood",art:16,hp:1800,testHp:2400,atk:76,moves:["normal","heavy"]},
+  {name:"熔火蠍王",type:"fire",art:17,hp:2100,testHp:2800,atk:84,moves:["critical"]},
+  {name:"冰晶蠍王",type:"water",art:18,hp:2400,testHp:3200,atk:42,moves:["combo"]}
+ ]
+};
+const hazard={burn:40,poison:3,fire:120,fireLimit:5,duration:2,bind:2};
+const statusEffects={
+ bind:{name:"束縛",group:"control",target:"member",description:"此隊員無法攻擊或追打。"},
+ stun:{name:"眩暈",group:"control",target:"team",description:"全隊無法攻擊，仍可消珠回血。"},
+ silence:{name:"禁言",group:"control",target:"member",description:"此隊員無法發動主動技能。普攻、追打與被動隊長技照常生效。"},
+ poison:{name:"中毒",group:"dot",target:"team",description:"每移動一格扣 "+hazard.poison+" HP，最低保留 1 HP。"},
+ burn:{name:"燒傷",group:"dot",target:"team",description:"每回合結束固定扣 "+hazard.burn+" HP，可致死。"}
+};
+const hitTraits={
+ toxin:{name:"毒素",icon:"poison",effect:"poison"},
+ kindle:{name:"引燃",icon:"burn",effect:"burn"}
+};
+function emptyDb(){return {bind:{},silence:{},stun:0,burn:0,poison:0}}
+function applyDb(id,turns,member,db=state.db){
+ const spec=statusEffects[id];
+ if(!spec||!Number.isInteger(turns)||turns<1)return;
+ if(spec.target==="member"){
+  if(member)db[id][member]=Math.max(db[id][member]||0,turns);
+ }else db[id]=Math.max(db[id],turns);
+}
+function canAct(id,action="attack",db=state.db){
+ if(action==="active")return !db.silence[id];
+ if(action==="attack"||action==="followup")return !db.stun&&!db.bind[id];
+ return true;
+}
+function useActiveSkill(id,cast,db=state.db){
+ if(!canAct(id,"active",db))return false;
+ cast();return true;
+}
+function applyHitTraits(enemy,damage){
+ if(damage<=0||state.defeated)return;
+ for(const key of enemy.hitTraits||[]){
+  const trait=hitTraits[key];
+  if(trait)applyDb(trait.effect,hazard.duration);
+ }
+}
+function countDown(db){
+ for(const [key,spec] of Object.entries(statusEffects)){
+  if(spec.target==="team"){
+   if(db[key]>0)db[key]--;
+  }else{
+   for(const id of Object.keys(db[key]))if(--db[key][id]<=0)delete db[key][id];
+  }
+ }
+}
+function tickHazardTimers(){
+ if(state.db.burn)hurtByHazard("burn",hazard.burn);
+ countDown(state.db);
+}
+function traitMarks(enemy){
+ return (enemy.hitTraits||[]).filter(k=>hitTraits[k]).map(k=>{
+  const trait=hitTraits[k];
+  return '<span class="trait-icon '+k+'" aria-label="'+trait.name+'">'+icon(trait.icon)+'</span>';
+ }).join("");
+}
+function sampleOne(items){return items[Math.floor(Math.random()*items.length)]}
+function stageBoss(){return state.enemyParty.find(e=>e.boss)}
+function newScorpion(phase=1){
+ const form=scorpion.forms[phase-1];
+ const carry=phase===3?sampleOne(state.scorpion?.fires||[]):undefined;
+ state.scorpion={phase,souls:scorpion.forms.length-phase,fires:carry===undefined?[]:[carry],frozen:[]};
+ state.db=emptyDb();
+ const hp=regularState?form.testHp:form.hp;
+ const boss={name:form.name,type:form.type,art:form.art,hp,max:hp,baseAtk:form.atk,boss:true,
+  scorpion:true,hitTraits:["toxin","kindle"],trait:"normal",moveIndex:0,attackIntent:form.moves[0],counter:2,counterMax:2,rage:2};
+ const party=[boss];
+ if(phase===3){
+  if(!state.scorpion.fires.length)ignite();
+  const guard=()=>({name:"幽晶幼蠍",type:"dark",art:19,baseAtk:32,hp:310,max:310,boss:false,
+   minion:true,trait:"normal",attackIntent:"normal",counter:3,counterMax:3});
+  party.unshift(guard());party.push({...guard(),counter:4});
+ }
+ state.enemyParty=party;state.stageEnemyTotal=party.length;state.stageEnemyNo=1;
+ state.targetEnemy=party.indexOf(boss);state.enemyHp=hp;
+}
+function phasePending(){
+ return state.scorpion?.souls>0&&stageBoss()?.hp===0;
+}
+async function nextSoul(){
+ const phase=state.scorpion.phase+1,panel=$("enemyPanel");
+ hideCombo();closeArrival();closeEffect();
+ if(!reducedMotion.matches){
+  panel.classList.add("soul-break");
+  await wait(540);
+  panel.classList.remove("soul-break");
+ }
+ newScorpion(phase);
+ renderAll();
+ // A refresh during the transformation resumes the new phase at full health.
+ save();
+ const scene=$("phaseScene"),boss=stageBoss(),card=panel.querySelector(".boss");
+ const hpText=card.querySelector(".hp-caption small"),bar=card.querySelector("[data-hp-target]");
+ const duration=reducedMotion.matches?400:2400;
+ scene.style.setProperty("--aura",bossAccents[boss.type]);
+ scene.innerHTML=portrait(boss.art)+'<div><small>'+icon("soul")+' 第 '+phase+' 階段</small><b>'+boss.name+'</b><span>'+(phase===2?"爆擊 · 熔岩":"暴走 · 凍結")+'</span></div>';
+ scene.hidden=false;
+ panel.classList.add("soul-rise");
+ function update(fraction){
+  boss.hp=state.enemyHp=Math.round(boss.max*fraction);
+  hpText.textContent="HP "+boss.hp+" / "+boss.max;
+  bar.dataset.hpTarget=String(fraction*100);
+  bar.style.width=bar.dataset.hpTarget+"%";
+ }
+ try{
+  update(0);
+  await wait(reducedMotion.matches?80:1100);
+  scene.hidden=true;
+  const start=performance.now();
+  while(!document.hidden){
+   const t=Math.min(1,(performance.now()-start)/duration);
+   update(t*t*(3-2*t));
+   if(t===1)break;
+   await wait(20);
+  }
+ }finally{
+  update(1);
+  panel.classList.remove("soul-rise");
+  scene.hidden=true;scene.replaceChildren();
+ }
+}
+function soulDisplay(){
+ const s=state.scorpion;
+ if(!s)return "";
+ return '<span class="soul-count" aria-label="剩餘 '+s.souls+' 枚額外魂">'+[1,2].map(n=>
+  '<span class="'+(s.souls>=n?'charged':'spent')+'">'+icon("soul")+'</span>').join("")+'</span>';
+}
+function describePhase(e){
+ const s=state.scorpion;
+ if(!s||!e.scorpion)return;
+ $("detailName").append(" · "+s.phase+"/3");
+ $("detailTrait").innerHTML=e.hitTraits.map(k=>{
+  const trait=hitTraits[k];
+  return '<div>'+icon(trait.icon)+trait.name+' · 造成傷害後'+statusEffects[trait.effect].name+' '+hazard.duration+' 回合</div>';
+ }).join("");
+ const desc=[
+  "普攻和重擊交替。普攻隨機束縛一名隊員 2 回合，禁止攻擊與追打。重擊眩暈 1 回合。",
+  "攻擊必定爆擊，造成 2 倍傷害。",
+  "暴走從連擊 ×2 開始，每次受傷增加 1 擊，上限 6。開場保留一格熔岩，每輪連擊凍結一顆珠子。凍珠無法消除，移入熔岩會安全解凍。"
+ ][s.phase-1];
+ const terrain=s.phase>1?"<br>每回合結束新增 1 格熔岩地形（"+s.fires.length+" / "+hazard.fireLimit+"），經過扣 "+hazard.fire+" HP，可致死。":"";
+ $("detailDesc").innerHTML=icon(e.attackIntent)+intentLabel(e)+" · "+e.counter+" 回合後<br>"+desc+terrain+"<br>中毒每移動一格扣 "+hazard.poison+" HP，最低留 1 HP。燒傷每回合固定扣 "+hazard.burn+" HP，可致死。";
+ $("detailHp").textContent="生命 "+e.hp+" / "+e.max+"　額外魂 "+s.souls;
+}
+function availableCells(){
+ const s=state.scorpion;
+ return Array.from({length:30},(_,i)=>i).filter(i=>!s.fires.includes(i)&&!s.frozen.includes(i));
+}
+function ignite(){
+ const s=state.scorpion;
+ if(!s||s.phase<2||s.fires.length>=hazard.fireLimit)return;
+ const cell=sampleOne(availableCells());
+ if(cell!==undefined)s.fires.push(cell);
+}
+function scorpionAttack(move){
+ const s=state.scorpion;
+ if(move==="normal"){
+  const free=state.team.filter(id=>canAct(id));
+  const id=sampleOne(free.length?free:state.team);
+  applyDb("bind",hazard.bind,id);
+ }else if(move==="combo"){
+  const i=sampleOne(availableCells());
+  if(i!==undefined)s.frozen.push(i);
+ }
+}
+let damageTimer;
+function hurtByHazard(kind,amount){
+ if(state.defeated)return;
+ const before=state.playerHp;
+ state.playerHp=Math.max(kind==="poison"?1:0,before-amount);
+ if(state.playerHp===0)state.defeated=true;
+ stats();
+ const lost=before-state.playerHp;
+ if(lost){
+  const flash=$("hazardDamage");
+  clearTimeout(damageTimer);flash.hidden=false;
+  flash.className="hazard-damage "+(kind==="poison"?"toxin":"heat");
+  flash.innerHTML=icon(kind==="poison"?"poison":"burn")+"−"+lost;
+  damageTimer=setTimeout(()=>flash.hidden=true,720);
+ }
+ if(state.defeated)showDefeat(kind==="burn"?"燒傷造成 "+hazard.burn+" 點傷害，隊伍倒下了。":"熔岩地形耗盡了隊伍生命。");
+}
+// A tap that ends a turn can generate a click after the defeat dialog opens.
+let defeatPress=null;
+$("defeatDialog").addEventListener("pointerdown",e=>{defeatPress=e.target.closest("button")});
+$("defeatDialog").addEventListener("click",e=>{
+ if(e.detail>0&&e.target.closest("button")!==defeatPress)e.stopPropagation();
+ defeatPress=null;
+},true);
+function showDefeat(reason){
+ defeatPress=null;
+ cancelDrag();hideCombo();
+ $("exitTraining").disabled=true;
+ $("defeatReason").textContent=reason;
+ $("fallBack").textContent=regularState?"返回選關":"返回首頁";
+ $("retryBattle").textContent=regularState&&testPhase>1&&state.stage===10?"重試第 "+testPhase+" 階段":"重新挑戰";
+ $("defeatDialog").showModal();
+ save();
+}
+function restartBattle(retry){
+ $("defeatDialog").close();$("exitTraining").disabled=false;
+ clearDamageEffects();
+ if(!retry&&regularState){leaveTest();return}
+ state.db=emptyDb();state.playerStatuses=[];state.playerHp=maxHp();
+ resetSkills();makeStageEnemies(regularState?testPhase:1);newBoard();renderAll();save();
+ if(retry)showStageIntro();else setView("home");
+}
+function clearDamageEffects(){
+ clearTimeout(damageTimer);clearTimeout(impactTimer);
+ $("hazardDamage").hidden=true;
+ $("teamPanel").classList.remove("hurt","hp-damage");
+ $("teamPanel").querySelectorAll(".damage-float,.recovery-pop,.enemy-impact").forEach(node=>node.remove());
+}
+function statusBadge(id,turns){
+ const effect=statusEffects[id]||activeSkills[id];
+ return '<button type="button" class="effect-badge fx-'+id+'" data-effect="'+id+'" data-turns="'+turns+
+  '" aria-label="'+effect.name+'，剩 '+turns+' 回合" aria-expanded="false" aria-controls="effectInfo">'+
+  '<span class="seal">'+icon("seal-"+id)+'</span><span class="turn-count" aria-hidden="true">'+turns+'</span></button>';
+}
+function chains(h){
+ const badges=["bind","silence"].map(id=>state.db[id][h.id]?statusBadge(id,state.db[id][h.id]):"").join("");
+ return badges?'<span class="bound">'+badges+'</span>':"";
+}
+const info=$("effectInfo");
+let activeBadge=null;
+function closeEffect(){
+ if(!activeBadge)return;
+ activeBadge.setAttribute("aria-expanded","false");
+ activeBadge=null;info.hidden=true;
+}
+function openEffect(button){
+ if(button===activeBadge){closeEffect();return}
+ closeEffect();
+ const {effect,turns}=button.dataset;
+ const {name,description,buff}=statusEffects[effect]||activeSkills[effect];
+ const member=button.closest("[data-hero]");
+ const owner=member?hero(member.dataset.hero).name+" · ":"";
+ info.className="fx-"+effect;
+ $("effectName").textContent=owner+name;
+ $("effectTime").textContent="剩 "+turns+" 回合";
+ $("effectDescription").textContent=description||buff;
+ activeBadge=button;
+ button.setAttribute("aria-expanded","true");
+ info.hidden=false;
+ const r=button.getBoundingClientRect();
+ const left=Math.max(8,Math.min(innerWidth-info.offsetWidth-8,r.left+r.width/2-info.offsetWidth/2));
+ const above=r.top>=info.offsetHeight+14;
+ info.style.left=left+"px";
+ info.style.top=(above?r.top-info.offsetHeight-8:r.bottom+8)+"px";
+ info.style.setProperty("--point",r.left+r.width/2-left+"px");
+ info.classList.toggle("below",!above);
+}
+$("teamPanel").addEventListener("click",event=>{
+ const button=event.target.closest(".effect-badge");
+ if(button&&!dragging&&!resolving&&!state.defeated)openEffect(button);
+});
+document.addEventListener("pointerdown",event=>{
+ if(activeBadge&&!activeBadge.contains(event.target))closeEffect();
+},true);
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeEffect()});
+document.addEventListener("focusin",event=>{if(activeBadge&&activeBadge!==event.target)closeEffect()});
+window.addEventListener("resize",closeEffect);
+window.addEventListener("scroll",closeEffect,{passive:true});
+function renderTeamStatuses(){
+ closeEffect();
+ const bar=$("teamStatusBar"),s=state.db;
+ bar.innerHTML=(s.stun?statusBadge("stun",s.stun):"")+
+  (s?.burn?statusBadge("burn",s.burn):"")+(s?.poison?statusBadge("poison",s.poison):"");
+ for(const [id,turns] of Object.entries(state.buffs)){
+  if(activeSkills[id]?.buff&&turns>0)bar.insertAdjacentHTML("beforeend",statusBadge(id,turns));
+ }
+ for(const x of Array.isArray(state.playerStatuses)?state.playerStatuses:[]){
+  if(!x?.text)continue;
+  const tag=document.createElement("span");
+  tag.className="status-chip"+(x.kind==="buff"?" buff":"");
+  tag.textContent=x.text;
+  bar.append(tag);
+ }
+}
+function frozen(i){return !!state.scorpion?.frozen.includes(i)}
+function drawFireTiles(){
+ const grid=$("terrain"), fires=state.scorpion?.fires||[];
+ // Keep the same tiles mounted while the beads move underneath them.
+ for(const tile of [...grid.children])if(!fires.includes(+tile.dataset.cell))tile.remove();
+ for(const i of fires){
+  if(grid.querySelector('[data-cell="'+i+'"]'))continue;
+  const tile=document.createElement("div");
+  tile.className="fire-tile";tile.dataset.cell=i;
+  tile.setAttribute("aria-label","熔岩地形，本階段持續，每次經過扣 "+hazard.fire+" 點生命");
+  tile.style.gridColumn=i%6+1;tile.style.gridRow=Math.floor(i/6)+1;
+  tile.innerHTML=icon("burn");
+  grid.append(tile);
+ }
+}
+function touchCell(from,to){
+ const s=state.scorpion;if(state.defeated)return;
+ if(!s){if(state.db.poison)hurtByHazard("poison",hazard.poison);return}
+ const enterFire=s.fires.includes(to),leaveFire=s.fires.includes(from);
+ const thaw=enterFire&&frozen(from)?to:leaveFire&&frozen(to)?from:null;
+ s.frozen=s.frozen.map(i=>i===from?to:i===to?from:i).filter(i=>!s.fires.includes(i));
+ if(thaw!==null){
+  if(!reducedMotion.matches)$("terrain").querySelector('[data-cell="'+thaw+'"]')?.animate?.([{filter:"brightness(2) hue-rotate(180deg)"},{filter:"none"}],{duration:500});
+  return;
+ }
+ if(state.db.poison)hurtByHazard("poison",hazard.poison);
+ if(enterFire)hurtByHazard("fire",hazard.fire);
+}
+function dropFrozen(origins){
+ const s=state.scorpion;if(!s?.frozen.length)return;
+ const next=[];
+ origins.forEach((from,i)=>{
+  const column=i%6;
+  if(from===undefined||!frozen(from*6+column))return;
+  const passed=s.fires.some(cell=>cell%6===column&&from*6+column<=cell&&cell<=i);
+  if(!passed)next.push(i);
+ });
+ s.frozen=next;
+}
+
+const bossRoster=[
+ {name:"虛無鬼王",art:11,type:"none",trait:"normal",moves:["heavy"]},
+ {name:"滄海女王",art:12,type:"water",hits:2,trait:"vampire",moves:["combo"]},
+ {name:"雷霆獅王",art:13,type:"light",trait:"followup",moves:["critical"]},
+ {name:"荊棘巨像",art:14,type:"wood",trait:"vampire",moves:["heavy"]},
+ {name:"蝕日帝君",art:15,type:"dark",hits:3,trait:"normal",moves:["heavy","combo","critical"]}
+];
+function bossFor(stage){if(stage===10)return scorpion;return bossRoster[(stage/10-1)%bossRoster.length]}
+function bossPlan(boss){
+ const moves=boss.moves.map(key=>labels[key]+(key==="combo"?"×"+boss.hits:"")).join(" → ");
+ return moves+(boss.trait==="normal"?"":" ＋ "+labels[boss.trait]);
+}
+function createBoss(stage){
+ const spec=bossFor(stage),hp=Math.max(1,Math.round((5000+stage*650)*(regularState ? .15 : .1)));
+ return applyEnemyTrait({name:spec.name,type:spec.type,hp,max:hp,boss:true,trait:spec.trait,moveIndex:0,
+  attackIntent:spec.moves[0],counter:randomCounter(),counterMax:4});
+}
+function advanceBossMove(enemy){
+ const moves=enemy.scorpion?scorpion.forms[state.scorpion.phase-1].moves:bossFor(state.stage).moves;
+ enemy.moveIndex=(enemy.moveIndex+1)%moves.length;
+ enemy.attackIntent=moves[enemy.moveIndex];
+}
+let regularState=null,testPhase=1;
+let introTimer;
+const enemyList=[["緋焰幼龍","fire",800],["蒼潮巨鯊","water",1100],["翠森巨獸","wood",1450],["星輝守望者","light",1800],["暗月魔龍","dark",2300]];
+const enemyTraits=[{id:"followup",label:"追打",desc:"任意魔物發動攻擊後，追加一次自身攻擊力 0.5 倍的追打"},{id:"vampire",label:"吸血",desc:"每次攻擊吸收傷害的 30% 恢復生命"}];
+const enemyIntents=[{id:"critical",label:"爆擊",desc:"本次攻擊造成 2 倍傷害。"},{id:"combo",label:"連擊",desc:"依標示次數連續攻擊。"},{id:"heavy",label:"重擊",desc:"倒數歸零立即打暈隊伍。下一回合攻擊無效，仍可回血。"}];
+function rollEnemyTrait(){return Math.random()<.75?enemyTraits[Math.floor(Math.random()*enemyTraits.length)]:null}
+function rollEnemyIntent(){return enemyIntents[Math.floor(Math.random()*enemyIntents.length)].id}
+function applyEnemyTrait(e){
+ if(e.scorpion||e.minion){
+  e.intentDesc=e.attackIntent==="normal"?"發動一次普通攻擊。":enemyIntents.find(x=>x.id===e.attackIntent)?.desc;
+  return e;
+ }if(e.attackIntent==="charge")e.attackIntent="heavy";const legacy={rage:"critical",swift:"combo",charge:"heavy"};if(legacy[e.trait]){e.attackIntent=e.attackIntent||legacy[e.trait];e.trait="normal"}if(!e.trait){const t=rollEnemyTrait();e.trait=t?.id||"normal"}else if(e.trait!=="normal"&&!["followup","vampire"].includes(e.trait))e.trait="normal";if(!e.attackIntent||!enemyIntents.some(x=>x.id===e.attackIntent))e.attackIntent=rollEnemyIntent();const t=enemyTraits.find(x=>x.id===e.trait);["暴怒的","迅捷的","嗜血的","追打的","蓄力的"].forEach(prefix=>{if(e.name.startsWith(prefix))e.name=e.name.slice(prefix.length)});e.traitName=t?.label||"無特殊狀態";e.traitDesc=t?.desc||"沒有附加特殊狀態";e.intentName=enemyIntents.find(x=>x.id===e.attackIntent)?.label||"攻擊";e.intentDesc=enemyIntents.find(x=>x.id===e.attackIntent)?.desc||"一般攻擊";if(e.attackIntent==="combo")e.intentDesc="倒數歸零時連續攻擊 "+comboHits(e)+" 次。";
+ return e
+}
+let dragging=false,resolving=false,last=-1,path=[];
+let comboTimer;
+function hideCombo(){
+ clearTimeout(comboTimer);
+ $("combo").textContent="";
+}
+const hero=id=>heroes.find(h=>h.id===id),lv=id=>state.levels[id]||1,team=()=>state.team.map(hero).filter(Boolean),maxHp=()=>team().reduce((n,h)=>n+h.hp+(lv(h.id)-1)*25,0),atk=()=>team().reduce((n,h)=>n+h.atk+(lv(h.id)-1)*8,0);
+function log(s){$("log").textContent=s+"　"+$("log").textContent;$("log").textContent=$("log").textContent.slice(0,700)}
+const saveKey="phantom-orb-v3";
+function save(){
+ if(regularState)return;
+ try{localStorage.setItem(saveKey,JSON.stringify(state))}catch(e){}
+}
+function load(){
+ try{
+  const saved=localStorage.getItem(saveKey);
+  const x=JSON.parse(saved??localStorage.getItem("phantom-orb-v2"));
+  if(x?.team&&x.levels){
+   state={...state,...x};
+   if(!saved&&x.stage>FINAL_STAGE){
+    state.scorpion=null;state.playerHp=0;state.enemyParty=[];state.defeated=false;
+   }
+  }
+ }catch(e){}
+ state.stage=Math.max(1,Math.min(FINAL_STAGE,parseInt(state.stage,10)||1));
+ state.cooldowns??={};state.buffs??={};
+}
+function stats(){let hp=maxHp();if(state.defeated)state.playerHp=0;else if(!state.playerHp||state.playerHp>hp)state.playerHp=hp;$("teamHpBarText").textContent=state.playerHp+" / "+hp;$("teamHpBar").style.width=Math.max(0,Math.min(100,state.playerHp/hp*100))+"%";$("coinCount").textContent=state.gold.toLocaleString("zh-TW")}
+function currentEnemyIndex(){return (state.stage-1)%enemyList.length}function enemyMaxHp(){let base=enemyList[currentEnemyIndex()][2]+Math.max(0,state.stage-5)*400;return Math.round(base)}
+function makeStageEnemies(startPhase=1){
+ state.stage=Math.min(FINAL_STAGE,Math.max(1,state.stage));
+ state.scorpion=null;state.defeated=false;state.db=emptyDb();
+ if(state.stage===10){newScorpion(startPhase);return}
+ let testMechanics=state.stage<=5,count=testMechanics?3:1+Math.floor(Math.random()*3),arr=[];for(let i=0;i<count;i++){let e=enemyList[(state.stage+i-1)%enemyList.length],hp=Math.max(1,Math.round((e[2]+Math.max(0,state.stage-5)*400)*(1+i*.12)*0.1)),trait=testMechanics?enemyTraits[(state.stage+i-1)%enemyTraits.length].id:undefined,intent=enemyIntents[(state.stage+i-1)%enemyIntents.length].id;arr.push(applyEnemyTrait({name:e[0],type:e[1],hp,max:hp,boss:false,trait,attackIntent:intent,counter:randomCounter(),counterMax:4}))}
+if(state.stage%10===0)arr.push(createBoss(state.stage));
+state.enemyParty=arr;state.stageEnemyTotal=arr.length;state.stageEnemyNo=1;state.targetEnemy=0;state.enemyHp=arr[0].hp}
+function ensureStageEnemies(){if(!state.stageEnemyTotal)makeStageEnemies();if(!state.stageEnemyNo)state.stageEnemyNo=1;if(!Array.isArray(state.enemyParty)||!state.enemyParty.length){makeStageEnemies()}if(state.stage<=5&&state.enemyParty.length!==3)makeStageEnemies();state.enemyParty.forEach((e,i)=>{if(typeof e.counter!=="number")e.counter=randomCounter();if(typeof e.counterMax!=="number")e.counterMax=4;if(state.stage<=5&&!e.boss){e.trait=enemyTraits[(state.stage+i-1)%enemyTraits.length].id;e.attackIntent=enemyIntents[(state.stage+i-1)%enemyIntents.length].id}applyEnemyTrait(e)});if(!Number.isInteger(state.targetEnemy)||!state.enemyParty[state.targetEnemy]||state.enemyParty[state.targetEnemy].hp<=0)state.targetEnemy=Math.max(0,state.enemyParty.findIndex(e=>e.hp>0))}
+// A skippable entrance for any living boss. Only the regular stage banner is used for other encounters.
+const arrival=$("bossArrival");
+const bossAccents={wood:"#6afdaa",fire:"#ff774b",water:"#71e5ff",light:"#ffe485",dark:"#ba88ff",none:"#dfddff"};
+const arcMarks=Array.from({length:36},(_,n)=>'<path transform="rotate('+n*10+' 200 200)" d="'+(n%3?'M200 9v9':'M200 5l4 11-4 10-4-10Z')+'"/>').join("");
+const halo='<svg class="arrival-ring" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.25"><circle cx="200" cy="200" r="198"/><circle cx="200" cy="200" r="172"/><circle cx="200" cy="200" r="166" stroke-dasharray="2 5"/>'+arcMarks+'</g></svg>';
+function closeArrival(){
+ clearTimeout(introTimer);
+ if(arrival.open)arrival.close();
+ arrival.replaceChildren();
+ $("stageIntro").classList.remove("show");
+}
+arrival.onclick=closeArrival;
+arrival.oncancel=e=>{e.preventDefault();closeArrival()};
+function showStageIntro(){
+ closeArrival();
+ const boss=stageBoss();
+ if(!boss||boss.hp<=0){
+  const el=$("stageIntro");
+  $("introStage").textContent="第 "+state.stage+" 關 · "+state.enemyParty.filter(e=>e.hp>0).length+" 隻魔物";
+  $("introEnemy").textContent="魔物來襲！";
+  void el.offsetWidth;el.classList.add("show");
+  introTimer=setTimeout(closeArrival,1750);
+  return;
+ }
+ const label=boss.name;
+ const line=boss.scorpion?["束縛　重擊","爆擊　熔岩","暴走　凍結"][state.scorpion.phase-1]:bossPlan(bossFor(state.stage));
+ const sparks=Array.from({length:28},(_,i)=>'<i style="--x:'+((i*37+7)%100)+'%;--delay:-'+(i%11)*.17+'s;--drift:'+((i*47)%96-48)+'px"></i>').join("");
+ arrival.style.setProperty("--aura",bossAccents[boss.type]);
+ arrival.innerHTML='<div class="arrival-cover">'+
+  '<div class="arrival-image">'+monsterPortrait(boss)+'</div>'+halo+
+  '<div class="arrival-motes">'+sparks+'</div>'+
+  '<div class="arrival-heading">'+icon("crown")+'<span>第 '+state.stage+' 關</span><b>魔王降臨</b></div>'+
+  '<div class="arrival-title"><small>'+elementIcon(boss.type)+(boss.scorpion?"蠍子王 · 第 "+state.scorpion.phase+" 階段":(elements[boss.type]?.name||"無")+"屬性")+'</small>'+
+  '<strong>'+label+'</strong><div class="arrival-rule"><i></i></div><p>'+line+'</p></div>'+
+  '<button type="button" aria-label="略過魔王登場">略過  》</button></div>';
+ arrival.showModal();
+ introTimer=setTimeout(closeArrival,reducedMotion.matches?1150:2850);
+}
+// Artwork is indexed separately from the saved game state.
+function portrait(slot){
+ return '<span class="portrait art-'+slot+'" aria-hidden="true"></span>';
+}
+function monsterPortrait(e){
+ if(e.art!==undefined)return portrait(e.art);
+ const index=enemyList.findIndex(([name])=>e.name===name);
+ return portrait(e.boss?bossFor(state.stage).art:6+Math.max(0,index));
+}
+function renderTeam(){
+ const first=leader();
+ $("team").innerHTML=team().map((h,i)=>
+  '<div class="hero active" data-hero="'+h.id+'"><div class="face">'+portrait(heroes.indexOf(h))+elementIcon(h.type)+(i===0?icon("crown"):"")+chains(h)+'</div>'+skillButton(h)+'<b>'+h.name+'</b><small>Lv.'+lv(h.id)+' · '+(attackOf(h)+" 攻")+'</small></div>'
+ ).join("");
+ const bar=icon("crown")+'<strong>隊長技</strong><span>'+first.skill+'</span><b>'+passiveText(first)+'</b>';
+ $("battleLeader").innerHTML=bar;
+ $("trainingLeader").innerHTML=bar;
+}
+function renderRoster(){
+ $("roster").innerHTML=heroes.map((h,i)=>{
+  const selected=leader()===h,inTeam=state.team.includes(h.id),cost=lv(h.id)*45;
+  const action=selected?'disabled':(inTeam?'data-lead="'+h.id+'"':'data-add="'+h.id+'"');
+  const hp=h.hp+(lv(h.id)-1)*25;
+  return '<div class="unit"><div class="face">'+portrait(i)+elementIcon(h.type)+'</div><b>'+h.name+' · Lv.'+lv(h.id)+'</b><p>'+
+   ("攻擊 "+attackOf(h))+'　生命 '+hp+'</p><p>隊長技 · '+h.skill+'<br>'+passiveText(h)+'</p><button class="skill-link" data-skill="'+h.id+'">'+icon("seal-"+h.id)+activeSkills[h.id].name+'<span>'+activeSkills[h.id].cd+' 回</span></button><div class="buttons"><button '+action+'>'+(selected?"現任隊長":inTeam?"設為隊長":"編入隊伍")+'</button><button class="gold" data-up="'+h.id+'" '+(state.gold<cost?'disabled':'')+'>升級 '+cost+' 金</button></div></div>';
+ }).join("");
+ $("roster").querySelectorAll("[data-lead]").forEach(b=>b.onclick=()=>{
+  const i=state.team.indexOf(b.dataset.lead);
+  if(i<=0)return;
+  [state.team[0],state.team[i]]=[state.team[i],state.team[0]];
+  renderAll();save();
+ });
+$("roster").querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{let id=b.dataset.add;if(state.team.length>=5)state.team.pop();state.team.push(id);state.playerHp=maxHp();renderAll();log(hero(id).name+" 已加入隊伍。");save()});
+$("roster").querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>{let id=b.dataset.up,cost=lv(id)*45;if(state.gold<cost)return;state.gold-=cost;state.levels[id]++;state.playerHp=Math.min(maxHp(),state.playerHp+25);renderAll();log(hero(id).name+" 升級至 Lv."+lv(id)+"！");save()})}
+function renderAll(){stats();renderTeam();renderRoster();renderBoard();renderEnemy();renderTeamStatuses()}
+function newBoard(){state.board=Array.from({length:30},()=>types[Math.floor(Math.random()*types.length)]);renderBoard()}
+function renderBoard(falling=false,origins=null){let el=$("board");el.classList.toggle("skyfall-board",falling);el.innerHTML=state.board.map((t,i)=>'<div class="orb '+t+(frozen(i)?' frozen':'')+(falling?' falling':'')+'" data-i="'+i+'" aria-label="'+orbNames[t]+(frozen(i)?' 凍結':'')+'"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill-rule="evenodd" d="'+icons[t]+'"/></svg>'+(frozen(i)?'<span class="ice-shell">'+icon("frost")+'</span>':'')+'</div>').join("");drawFireTiles();el.onpointerdown=e=>{let d=e.target.closest(".orb");if(!d||dragging||state.defeated||resolving||stageAdvancing||checkStageClear())return;e.preventDefault();hideCombo();dragging=true;last=+d.dataset.i;path=[last];d.classList.add("sel");try{el.setPointerCapture(e.pointerId)}catch(err){}};el.onpointerup=e=>{if(dragging)endDrag()};el.onpointercancel=e=>{if(dragging)cancelDrag()};if(falling){let cells=[...el.querySelectorAll(".orb")],pitch=cells[6]?cells[6].getBoundingClientRect().top-cells[0].getBoundingClientRect().top:cells[0]?.getBoundingClientRect().height||50;cells.forEach((cell,i)=>{let row=Math.floor(i/6),from=origins?.[i];let offset=(from===undefined?-1-row:from-row)*pitch;cell.style.transition="none";cell.style.transform="translateY("+offset+"px)";cell.style.opacity=from===undefined?".25":".72"});el.offsetHeight;cells.forEach((cell,i)=>{let row=Math.floor(i/6);setTimeout(()=>{cell.style.transition="transform .68s cubic-bezier(.18,.72,.22,1),opacity .42s ease";cell.style.transform="translateY(0)";cell.style.opacity="1"},row*55)});cells.forEach(cell=>cell.addEventListener("transitionend",e=>{if(e.propertyName==="transform"){cell.classList.remove("falling");cell.classList.add("landing");setTimeout(()=>cell.classList.remove("landing"),210)}},{once:true}));setTimeout(()=>el.classList.remove("skyfall-board"),850)}}function cancelDrag(){dragging=false;last=-1;path=[];document.querySelectorAll(".orb.sel").forEach(x=>x.classList.remove("sel"))}function enter(i){
+ if(!dragging||resolving||i===last||state.defeated)return;
+ const start=last,dx=i%6-start%6,dy=Math.floor(i/6)-Math.floor(start/6);
+ const steps=state.scorpion?Math.max(Math.abs(dx),Math.abs(dy)):1;
+ // Sample intervening squares when a fast swipe skips a pointer event.
+ for(let n=1;n<=steps;n++){
+  const next=start+Math.round(dx*n/steps)+6*Math.round(dy*n/steps);
+  touchCell(last,next);
+  if(state.defeated)return;
+  [state.board[last],state.board[next]]=[state.board[next],state.board[last]];
+  last=next;path.push(next);
+ }
+ renderBoard();
+ $("board").children[i]?.classList.add("sel");
+}
+document.addEventListener("pointermove",e=>{if(!dragging)return;let d=document.elementFromPoint(e.clientX,e.clientY)?.closest?.(".orb");if(d)enter(+d.dataset.i)});
+function matchGroups(){const cells=state.board.map((t,i)=>frozen(i)?null:t);let lines=[];for(let r=0;r<5;r++)for(let c=0;c<6;c++){let t=cells[r*6+c],n=1;while(c+n<6&&cells[r*6+c+n]===t)n++;if(t&&n>=3)lines.push(new Set(Array.from({length:n},(_,k)=>r*6+c+k)))}for(let c=0;c<6;c++)for(let r=0;r<5;r++){let t=cells[r*6+c],n=1;while(r+n<5&&cells[(r+n)*6+c]===t)n++;if(t&&n>=3)lines.push(new Set(Array.from({length:n},(_,k)=>(r+k)*6+c)))}let groups=[];for(let line of lines){let joined=[];for(let i=0;i<groups.length;i++)if([...line].some(v=>groups[i].has(v)))joined.push(i);if(!joined.length)groups.push(line);else{let merged=new Set(line);joined.reverse().forEach(i=>{groups[i].forEach(v=>merged.add(v));groups.splice(i,1)});groups.push(merged)}}let all=new Set();groups.forEach(g=>g.forEach(v=>all.add(v)));return{all,groups}}
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function endDrag(){
+ if(!dragging)return;
+ dragging=false;last=-1;
+ document.querySelectorAll(".orb.sel").forEach(x=>x.classList.remove("sel"));
+ if(resolving)return;
+ resolving=true;
+ $("exitTraining").disabled=true;
+ const cleared=Object.fromEntries(types.map(t=>[t,0]));
+ let loops=0,chain=0,comboCount=0,skyfall=0,clearGroupCount=0,clearedOrbCount=0,groupBreakdown=[];
+ state.lastClearStats={groups:0,orbs:0,chains:0,combos:0,byChain:[]};
+ const comboEl=$("combo");comboEl.classList.remove("skyfall");
+ try{
+  while(loops<12){
+   const found=matchGroups(),m=found.all,groups=found.groups;
+   if(!m.size)break;
+   loops++;chain++;comboCount+=groups.length;clearGroupCount+=groups.length;clearedOrbCount+=m.size;
+   groupBreakdown.push({chain,groups:groups.length,orbs:m.size,groupSizes:groups.map(g=>g.size)});
+   state.lastClearStats={groups:clearGroupCount,orbs:clearedOrbCount,chains:chain,combos:comboCount,byChain:groupBreakdown};
+   if(chain>1){skyfall++;comboEl.classList.add("skyfall");comboEl.innerHTML=icon("star")+" 天降追加！ "+comboCount+" Combo"}
+   else comboEl.textContent=comboCount+" Combo";
+   groups.forEach((group,groupIndex)=>group.forEach(i=>{
+    cleared[state.board[i]]++;
+    const cell=$("board").querySelector('[data-i="'+i+'"]');
+    if(cell){cell.classList.add("clearing");cell.style.animationDelay=(groupIndex*.58)+"s"}
+   }));
+   await wait(730+(groups.length-1)*580);
+   m.forEach(i=>state.board[i]=null);
+   const fallOrigins=Array(30);
+   for(let c=0;c<6;c++){
+    const vals=[];
+    for(let r=4;r>=0;r--){const v=state.board[r*6+c];if(v)vals.push({type:v,from:r})}
+    for(let r=4;r>=0;r--){
+     const target=r*6+c,item=vals[4-r];
+     if(item){state.board[target]=item.type;fallOrigins[target]=item.from}
+     else{state.board[target]=types[Math.floor(Math.random()*types.length)];fallOrigins[target]=undefined}
+    }
+   }
+   dropFrozen(fallOrigins);
+   renderBoard(true,fallOrigins);
+   await wait(chain>1?820:680);
+  }
+  state.lastClearStats={groups:clearGroupCount,orbs:clearedOrbCount,chains:chain,combos:comboCount,byChain:groupBreakdown};
+  comboEl.classList.remove("skyfall");
+  const parts=attackParts(cleared,comboCount);
+  const heal=recover(cleared.heart);
+  const isCritical=parts.length>0&&Math.random()<playerCritChance(comboCount);
+  state.lastClearStats.elements=cleared;
+  const restored=Math.min(heal,maxHp()-state.playerHp);
+  state.playerHp+=restored;
+  stats();
+  showRecovery(restored);
+  comboEl.innerHTML=!chain?"":comboCount+" Combo！"+(isCritical?icon("critical")+"爆擊！":"");
+  const hits=await resolveAttacks(parts,isCritical);
+  state.lastClearStats.hits=hits;
+  if(chain)log(comboCount+" Combo，造成 "+hits.reduce((sum,h)=>sum+h.damage,0)+" 傷害，回復 "+restored+" 生命。");
+
+  if(hits.length&&!reducedMotion.matches)await wait(140);
+  if(phasePending()){
+   tickSkills();await nextSoul();
+  }else if(checkStageClear()){
+   tickSkills();comboEl.append("　魔物倒下！");
+   await wait(490);if(checkStageClear())win();
+  }else{
+   tickHazardTimers();
+   if(state.defeated)return;
+   renderTeamStatuses();
+   await advanceEnemyTurns();
+   if(state.defeated)return;
+   ignite();tickSkills();
+   renderAll();save();
+  }
+ }catch(err){
+  console.error("消除流程錯誤",err);
+  comboEl.classList.remove("skyfall");
+  try{renderAll()}catch(renderErr){console.error(renderErr)}
+ }finally{
+  clearTimeout(comboTimer);
+  comboTimer=setTimeout(hideCombo,1450);
+  resolving=false;
+  $("exitTraining").disabled=!!state.defeated;
+  if(checkStageClear()&&!stageAdvancing){setTimeout(()=>{if(checkStageClear())win()},120)}
+ }
+}
+document.addEventListener("pointerup",()=>{if(dragging)endDrag()});document.addEventListener("pointercancel",()=>{if(dragging)cancelDrag()});document.addEventListener("visibilitychange",()=>{if(document.hidden&&dragging)cancelDrag()});
+
+function openEnemyDetail(i){
+ const e=state.enemyParty[i];
+ if(!e)return;
+ $("detailIcon").innerHTML=monsterPortrait(e);
+ $("detailName").textContent=e.name;
+ $("detailName").insertAdjacentHTML("afterbegin",elementIcon(e.type));
+ const incoming=affinity(e.type,leader().type);
+ $("matchups").innerHTML='<div class="match-row">'+Object.keys(elements).map(t=>
+  '<span>'+elementIcon(t)+'×'+affinity(t,e.type)+'</span>').join("")+'</div>'+
+  '<small>屬性倍率（未含隊長技） · '+elementIcon(leader().type)+' 受擊 ×'+incoming+'</small>';
+ if(e.boss)$("detailName").insertAdjacentHTML("afterbegin",icon("crown"));
+ $("detailHp").textContent="生命值　"+Math.max(0,e.hp)+" / "+e.max;
+ const trait=$("detailTrait");
+ trait.textContent=e.trait==="normal"?"無特殊狀態":labels[e.trait]+"　"+e.traitDesc;
+ if(e.trait!=="normal")trait.insertAdjacentHTML("afterbegin",icon(e.trait));
+ const desc=$("detailDesc");
+ desc.textContent=e.hp<=0?"此魔物已被擊敗。":intentLabel(e)+" · "+e.counter+" 回合後\n"+e.intentDesc;
+ if(e.hp>0){
+  desc.insertAdjacentHTML("afterbegin",icon(e.attackIntent));
+  if(e.boss&&!e.scorpion&&bossFor(state.stage).moves.length>1)desc.append("\n循環順序　"+bossPlan(bossFor(state.stage)));
+ }
+ if(e.scorpion&&e.hp>0)describePhase(e);
+ if(e.boss&&e.type==="none")desc.append("\n無屬性 · 攻擊 ×1.2，受擊 ×0.8");
+ $("enemyDetail").classList.add("show");
+ $("enemyDetail").setAttribute("aria-hidden","false");
+}
+function closeEnemyDetail(){$("enemyDetail").classList.remove("show");$("enemyDetail").setAttribute("aria-hidden","true")}
+function renderEnemy(){
+ensureStageEnemies();let alive=(state.enemyParty||[]).filter(e=>e.hp>0);$("stageTag").textContent=regularState?"測試 · 第 "+state.stage+" 關":"第 "+state.stage+" 關 · "+alive.length+" 隻魔物";let wrap=$("enemyPanel").querySelector(".enemy");
+wrap.classList.toggle("scorpion-party",!!state.scorpion);
+ if(state.scorpion)$("stageTag").innerHTML=(regularState?"測試":"第 10 關")+" · "+state.scorpion.phase+"/3 "+soulDisplay();
+ const oldCards=wrap.party===state.enemyParty?[...wrap.children]:[];
+wrap.party=state.enemyParty;
+wrap.innerHTML=(state.enemyParty||[]).map((e,i)=>{let pct=Math.max(0,e.hp/e.max*100),selected=i===state.targetEnemy;return '<div class="enemy-unit trait-'+(e.trait||"normal")+' '+(e.boss?"boss":"")+(e.hp<=0?" defeated":"")+(selected?" selected":"")+'" data-target="'+i+'"><div class="hp-caption"><b>'+(e.boss?icon("crown"):"")+e.name+(selected?'<span class="aim" aria-label="鎖定">'+icon("aim")+'</span>':"")+'</b><small>HP '+e.hp+' / '+e.max+'</small></div><div class="bar enemy-health"><i data-hp-target="'+pct+'" style="width:100%"></i></div><div class="enemyicon">'+monsterPortrait(e)+elementIcon(e.type)+traitMarks(e)+(e.scorpion?(state.scorpion.phase===3?'<span class="trait-icon rage">'+icon("rage")+'</span>':""):"")+(e.trait==="normal"?"":'<span class="trait-icon" aria-label="'+labels[e.trait]+'">'+icon(e.trait)+'</span>')+'</div><div class="counter-label'+(e.counter===1&&e.hp>0?' imminent':'')+'">'+(e.hp>0?'<span class="intent-icon">'+battleIconMap[e.attackIntent].icon+'</span><span class="intent-text">'+intentLabel(e)+'</span><span class="turns" aria-label="'+e.counter+' 回合">'+e.counter+'回</span>':"已被擊敗")+'</div></div>'}).join("");
+// Retain damage indicators when a counterattack refreshes the same enemies.
+oldCards.forEach((old,i)=>{
+ const card=wrap.children[i];
+ if(!card)return;
+ const bar=card.querySelector(".enemy-health");
+ const oldFill=old.querySelector("[data-hp-target]");
+ const fill=bar.querySelector("[data-hp-target]");
+ oldFill.dataset.hpTarget=fill.dataset.hpTarget;
+ fill.replaceWith(oldFill);
+ old.querySelectorAll(".damage-float").forEach(node=>card.append(node));
+ old.querySelectorAll(".damage-bar-loss").forEach(node=>bar.append(node));
+});
+requestAnimationFrame(()=>{wrap.querySelectorAll("[data-hp-target]").forEach(bar=>{bar.style.width=bar.dataset.hpTarget+"%"})});wrap.querySelectorAll("[data-target]").forEach(card=>card.onclick=()=>{if(resolving||dragging)return;let i=+card.dataset.target;if(state.enemyParty[i]?.hp>0){state.targetEnemy=i;state.enemyHp=state.enemyParty[i].hp;renderEnemy();save()}openEnemyDetail(i)});}$("closeEnemyDetail").onclick=closeEnemyDetail;$("enemyDetail").onclick=e=>{if(e.target===$("enemyDetail"))closeEnemyDetail()};document.addEventListener("keydown",e=>{if(e.key==="Escape")closeEnemyDetail()});
+let battleActive=false,stageAdvancing=false;function randomCounter(){return 2+Math.floor(Math.random()*3)}
+function enemyDamage(enemy,scale){
+ const base=enemy.baseAtk??Math.round((90+state.stage*8)*(enemy.boss?1.7:1));
+ return Math.max(1,Math.round(base*scale*affinity(enemy.type,leader().type)*(state.buffs.forest ? .5 : 1)));
+}
+// The wind-up and hit are paced separately so a combo still reads as individual strikes.
+async function monsterStrike(source,{enemy,move,n,hits},duration){
+ const target=$("teamPanel").querySelector(".team-health");
+ const visible=source&&!document.hidden&&!reducedMotion.matches;
+ const heavy=move==="heavy",crit=move==="critical";
+ const rush=hits>1?Math.min(105,duration*.42):heavy?270:crit?230:160;
+ const [color,light]=magicColors[enemy.type];
+ if(visible){
+  const dx=Math.max(-15,Math.min(15,(centerOf(target)[0]-centerOf(source)[0])*.15));
+  const tilt=move==="combo"?(n%2?5:-5):0;
+  source.animate?.([
+   {transform:"none"},
+   {transform:"translateY(-7px) scale(.95) rotate("+tilt+"deg)",filter:"brightness(1.4) drop-shadow(0 0 8px "+light+")",offset:.48},
+   {transform:"translate("+dx+"px,"+(heavy||crit?17:11)+"px) scale(1.09) rotate("+(-tilt)+"deg)",filter:"brightness(1.15) drop-shadow(0 0 9px "+color+")",offset:.67},
+   {transform:"none"}
+  ],{duration:rush*2,easing:"ease-in-out"});
+  await wait(rush);
+ }
+ await flight(source,target,enemy.type,duration,crit,false);
+ if(!visible||document.hidden||reducedMotion.matches)return;
+ const impact=document.createElement("span");
+ impact.className="enemy-impact "+move+(n%2===0?" reverse":"");
+ impact.setAttribute("aria-hidden","true");
+ impact.style.setProperty("--impact",color);
+ impact.style.setProperty("--edge",light);
+ const cut='<path d="M7 104Q66 33 181 8Q83 43 7 104Z"/>';
+ const forms={
+  normal:cut+'<path d="M40 108Q96 54 163 41Q100 65 40 108Z"/>',
+  critical:cut+'<path d="M9 13Q111 34 185 105Q97 45 9 13ZM94 0L101 40L127 25L110 53L153 61L109 65L118 95L97 72L80 117L83 73L44 87L73 62L44 49L80 49Z"/>',
+  heavy:'<path d="M85 2L100 52L121 10L112 58L163 35L124 73L184 82L103 83L82 110L88 83L6 79L70 72L27 37L79 57Z"/>',
+  combo:cut,followup:'<path d="M96 113L52 48L89 70L93 3L102 70L139 48Z"/>'
+ };
+ impact.innerHTML='<svg viewBox="0 0 190 115">'+(forms[move]||cut)+'</svg>';
+ $("teamPanel").append(impact);
+ setTimeout(()=>impact.remove(),hits>1?265:440);
+}
+async function advanceEnemyTurns(){
+ if(state.defeated)return [];
+ const events=[],alive=state.enemyParty.filter(e=>e.hp>0);
+ for(const enemy of alive){
+  enemy.counter=Math.max(0,enemy.counter-1);
+  if(enemy.counter>0)continue;
+  const move=enemy.attackIntent,hits=move==="combo"?comboHits(enemy):1;
+  for(let n=1;n<=hits;n++){
+   events.push({enemy,move,hit:enemyDamage(enemy,move==="critical"?2:1),n,hits});
+  }
+  if(enemy.boss)advanceBossMove(enemy);
+  enemy.counter=enemy.scorpion?2:enemy.minion?3:randomCounter();
+  enemy.counterMax=enemy.scorpion?2:enemy.minion?3:4;
+ }
+ const followers=alive.filter(e=>e.trait==="followup");
+ // Each direct hit triggers follow-ups. Added hits cannot trigger more follow-ups.
+ for(let i=0,count=events.length;i<count;i++){
+  for(const enemy of followers)events.push({enemy,move:"followup",hit:enemyDamage(enemy,.5),n:1,hits:1});
+ }
+ const duration=Math.min(340,2650/Math.max(1,events.length));
+ const executed=[];
+ for(const event of events){
+  const {enemy,hit,move,n,hits}=event;
+  const source=enemyCard(state.enemyParty.indexOf(enemy))?.querySelector(".enemyicon");
+  await monsterStrike(source,event,duration);
+  executed.push(event);
+  state.playerHp=Math.max(0,state.playerHp-hit);
+  if(state.playerHp===0)state.defeated=true;
+  if(enemy.trait==="vampire"){
+   enemy.hp=Math.min(enemy.max,enemy.hp+Math.max(1,Math.round(hit*.3)));
+  }
+  if(!state.defeated&&move==="heavy"){
+   applyDb("stun",1);
+   renderTeamStatuses();
+  }
+  applyHitTraits(enemy,hit);
+  if(!state.defeated&&enemy.scorpion&&n===hits)scorpionAttack(move);
+  stats();
+  battleEffect(event);
+  log(enemy.name+" "+labels[move]+(hits>1?" "+n+"/"+hits:"")+"，造成 "+hit+" 傷害。");
+  if(state.defeated){
+   save();
+   await wait(reducedMotion.matches?100:540);
+   showDefeat(enemy.name+"的"+labels[move]+(hits>1?"第 "+n+" 擊":"")+"造成 "+hit+" 點傷害。");
+   break;
+  }
+  if(events.length>1)await wait(reducedMotion.matches?110:45);
+ }
+ return executed;
+}
+function playerCritChance(comboCount){return Math.min(0.5,Math.max(0,comboCount)*0.05)}
+function showEnemyDamage(index,amount,critical,type,multiplier){
+ const card=enemyCard(index);
+ if(!card||amount<=0)return;
+ card.classList.add("damage-hit");
+ if(critical)card.classList.add("critical-hit");
+ setTimeout(()=>card.classList.remove("damage-hit","critical-hit"),740);
+ const bar=card.querySelector(".enemy-health"),enemy=state.enemyParty[index];
+ const loss=document.createElement("i");
+ loss.className="damage-bar-loss";
+ loss.style.left=enemy.hp/enemy.max*100+"%";
+ loss.style.width=amount/enemy.max*100+"%";
+ bar.appendChild(loss);setTimeout(()=>loss.remove(),1200);
+ card.querySelector(".damage-float")?.remove();
+ const pop=document.createElement("div");
+ pop.className="damage-float elemental-damage"+(critical?" critical-damage":"");
+ pop.innerHTML='<div class="strike-attribute">'+elementIcon(type)+(critical?icon("critical"):"")+
+  (multiplier!==1?'<b>×'+multiplier+'</b>':"")+'</div><span>−'+amount+'</span>';
+ card.appendChild(pop);
+ setTimeout(()=>pop.remove(),950);
+}
+let impactTimer;
+function battleEffect({move,n,hits,hit}){
+ const panel=$("teamPanel");
+ panel.classList.remove("hurt","hp-damage");
+ panel.querySelector(".player-damage")?.remove();
+ void panel.offsetWidth;
+ panel.classList.add("hurt","hp-damage");
+ const pop=document.createElement("div");
+ pop.className="damage-float player-damage";
+ pop.innerHTML=icon(move)+(hits>1?"<small>"+n+"/"+hits+"</small>":"")+"−"+hit;
+ panel.appendChild(pop);
+ clearTimeout(impactTimer);
+ impactTimer=setTimeout(()=>{pop.remove();panel.classList.remove("hurt","hp-damage")},950);
+}
+function win(){
+ if(stageAdvancing||state.defeated||!checkStageClear())return;
+ stageAdvancing=true;
+ try{
+  const clearedStage=state.stage,reward=70+clearedStage*25;
+  state.wins=(state.wins||0)+1;
+  state.gold+=reward;
+  team().forEach(h=>{if(Math.random()<.2)state.levels[h.id]++});
+  state.playerHp=maxHp();hideCombo();clearDamageEffects();
+  if(clearedStage>=FINAL_STAGE){
+   state.stage=FINAL_STAGE;state.completed=true;
+   resetSkills();makeStageEnemies();newBoard();renderAll();save();
+   $("finishTitle").textContent=regularState?"蠍子王討伐成功":"十關制霸";
+   $("finishText").textContent=regularState?"測試完成，正式存檔不受影響。":"擊破三階蠍子王與幼蠍，獲得 "+reward+" 金幣。";
+   $("finishHome").textContent=regularState?"返回選關":"返回首頁";
+   $("finale").showModal();return;
+  }
+  state.stage=clearedStage+1;
+  makeStageEnemies();newBoard();renderAll();save();showStageIntro();
+ }finally{stageAdvancing=false}
+}
+function finishGame(replay){
+ $("finale").close();
+ if(replay){testPhase=1;showStageIntro()}
+ else if(regularState)leaveTest();else setView("home");
+}
+$("finishHome").onclick=()=>finishGame(false);
+$("finishReplay").onclick=()=>finishGame(true);
+$("finale").oncancel=e=>{e.preventDefault();finishGame(false)};
+function checkStageClear(){return !phasePending()&&Array.isArray(state.enemyParty)&&state.enemyParty.length>0&&state.enemyParty.every(e=>Number(e.hp)<=0)}
+
+function setView(view){closeArrival();closeEffect();hideCombo();window.scrollTo(0,0);battleActive=view==="battle";document.querySelector(".app").dataset.view=view;document.querySelector(".app").classList.toggle("home-mode",view==="home");const home=$("homeScreen"),battleIds=["enemyPanel","battlePanel","rewardPanel","logPanel"];home.classList.toggle("view-hidden",view!=="home");battleIds.forEach(id=>$(id).classList.toggle("view-hidden",view!=="battle"));$("teamPanel").classList.toggle("view-hidden",view==="home");$("rosterPanel").classList.toggle("view-hidden",view!=="training");if(view==="training"){$("teamPanel").classList.remove("view-hidden");$("rosterPanel").classList.remove("view-hidden")}if(view==="battle"){renderAll()}$("trainingNav").classList.toggle("hidden",view!=="training");if(view==="home"){$("homeProgress").textContent="目前進度：第 "+state.stage+" 關 · 金幣 "+state.gold}}
+// Test battles run on a copy. Leaving restores the party, board and pending turn.
+// The guide uses the same rules and cast gate as combat, on a separate training target.
+const guide=$("guide");
+function guideRow(id){
+ const {name,description}=statusEffects[id];
+ return '<div class="guide-row fx-'+id+'"><span class="seal">'+icon("seal-"+id)+'</span><div><b>'+name+'</b><p>'+description+'</p></div></div>';
+}
+for(const group of ["control","dot"]){
+ $(group+"Rules").innerHTML=Object.keys(statusEffects).filter(k=>statusEffects[k].group===group).map(guideRow).join("");
+}
+$("traitRules").innerHTML=Object.values(hitTraits).map(trait=>'<div class="guide-row">'+icon(trait.icon)+'<div><b>'+trait.name+'</b><p>造成傷害後施加'+statusEffects[trait.effect].name+' '+hazard.duration+' 回合。</p></div></div>').join("");
+$("fieldRules").textContent="火蠍與冰蠍每回合結束隨機生成 1 格熔岩，最多 "+hazard.fireLimit+" 格。熔岩位置固定，不隨珠子移動。每次移入扣 "+hazard.fire+" HP，可致死。冰蠍開場保留一格熔岩。凍珠無法消除，移入熔岩可安全解凍，地形仍保留。潮汐姬能清除全盤熔岩。";
+const practice=emptyDb();
+function setPractice(muted){
+ practice.silence={};
+ if(muted)applyDb("silence",1,"trial",practice);
+ $("toggleSilence").textContent=muted?"解除禁言":"施加禁言";
+ $("trialResult").textContent=muted?"試用隊員已被禁言。":"試用隊員可以施法。";
+}
+$("toggleSilence").onclick=()=>setPractice(!practice.silence.trial);
+$("trialSkill").onclick=()=>{
+ const ok=useActiveSkill("trial",()=>{$("trialResult").textContent="治癒術發動成功。"},practice);
+ if(!ok)$("trialResult").textContent="禁言生效，無法發動治癒術。";
+};
+$("openGuide").onclick=()=>{
+ setPractice(true);guide.showModal();guide.scrollTop=0;
+};
+$("closeGuide").onclick=()=>guide.close();
+const picker=$("stagePicker");
+$("closePicker").innerHTML=$("closeEnemyDetail").innerHTML=icon("close");
+$("exitTraining").innerHTML=icon("exit");
+for(const [id,symbol] of Object.entries({homeBattle:"gate",homeTraining:"book",chooseStage:"map",trainingHome:"gate",trainingBattle:"normal",pickTitle:"map"})){
+ $(id).insertAdjacentHTML("afterbegin",icon(symbol));
+}
+$("formPicks").innerHTML=scorpion.forms.map((form,i)=>
+ '<button type="button" data-stage="10" data-phase="'+(i+1)+'"><span class="boss-face">'+portrait(form.art)+elementIcon(form.type)+'</span><b>'+(i+1)+' · '+["木蠍","火蠍","冰蠍"][i]+'</b></button>'
+).join("");
+$("normalStages").innerHTML=Array.from({length:FINAL_STAGE-1},(_,i)=>
+ '<button type="button" data-stage="'+(i+1)+'">'+portrait(6+i%5)+'<b>第 '+(i+1)+' 關</b></button>'
+).join("");
+function openPicker(stage){
+ for(const button of picker.querySelectorAll("[data-stage]")){
+  button.classList.toggle("current",+button.dataset.stage===stage&&(!button.dataset.phase||+button.dataset.phase===(state.scorpion?.phase||1)));
+ }
+ picker.showModal();
+}
+function enterTest(stage,phase=1){
+ if(regularState||resolving||stageAdvancing||dragging||!Number.isInteger(stage)||stage<1||stage>FINAL_STAGE||![1,2,3].includes(phase))return;
+ picker.close();
+ regularState=state;testPhase=phase;
+ state=structuredClone(regularState);
+ Object.assign(state,{stage,stageCleared:false,playerStatuses:[],lastClearStats:null,playerHp:maxHp()});
+ resetSkills();makeStageEnemies(phase);
+ newBoard();
+ $("exitTraining").title="結束測試並返回選關";
+ $("exitTraining").setAttribute("aria-label",$("exitTraining").title);
+ $("exitTraining").innerHTML=icon("map");
+ setView("battle");
+ showStageIntro();
+}
+function leaveTest(){
+ const stage=state.stage;
+ closeEnemyDetail();
+ clearDamageEffects();
+ state=regularState;
+ regularState=null;testPhase=1;
+ $("exitTraining").title="保留進度並退出到養成";
+ $("exitTraining").setAttribute("aria-label",$("exitTraining").title);
+ $("exitTraining").innerHTML=icon("exit");
+ setView("home");
+ renderAll();
+ openPicker(stage);
+}
+$("chooseStage").onclick=()=>openPicker(state.stage);
+$("closePicker").onclick=()=>picker.close();
+$("retryBattle").onclick=()=>restartBattle(true);
+$("fallBack").onclick=()=>restartBattle(false);
+$("defeatDialog").oncancel=e=>e.preventDefault();
+$("formPicks").onclick=$("normalStages").onclick=event=>{
+ const button=event.target.closest("[data-stage]");
+ if(button)enterTest(Number(button.dataset.stage),Number(button.dataset.phase)||1);
+};
+
+$("goldDisplay").insertAdjacentHTML("afterbegin",icon("coin"));
+
+$("teamPanel").querySelector(".hp-caption b").insertAdjacentHTML("afterbegin",icon("hp"));
+$("rosterPanel").querySelector("h2").innerHTML=icon("book")+"英雄養成";
+$("teamPanel").querySelector("h2").innerHTML=icon("crown")+"我的五人隊伍";
+$("homeBattle").onclick=()=>{setView("battle");showStageIntro()};$("homeTraining").onclick=()=>setView("training");$("exitTraining").onclick=()=>{if(regularState){if(!resolving&&!dragging&&!stageAdvancing)leaveTest();return}save();setView("training")};$("trainingHome").onclick=()=>{save();setView("home")};$("trainingBattle").onclick=()=>{setView("battle");showStageIntro()};$("reset").onclick=()=>{if(confirm("確定重置 V3 進度？V2 存檔會保留。")){localStorage.setItem(saveKey,"{}");location.reload()}};
+load();delete state.skillReady;$("rewardPanel").hidden=true;$("homeProgress").hidden=true;state.stageCleared=false;state.team=state.team.filter(id=>hero(id));if(!state.team.length)state.team=["flame","tide","forest","star","shade"];
+const resumeBattle=state.enemyParty?.some(e=>e.hp>0)&&!state.defeated&&state.board?.length===30&&
+ (state.stage===FINAL_STAGE?state.scorpion&&state.enemyParty.some(e=>e.scorpion)&&!phasePending():!state.scorpion&&!stageBoss());
+if(!resumeBattle){
+ if(state.defeated){state.playerHp=maxHp();state.playerStatuses=[];resetSkills()}
+ makeStageEnemies();newBoard()
+}else if(state.scorpion){
+ // Migrate the single-tile format without losing the current phase or board.
+ const s=state.scorpion;
+ if(!Array.isArray(s.fires))s.fires=Number.isInteger(s.fire)?[s.fire]:[];
+ s.fires=[...new Set(s.fires)].filter(i=>Number.isInteger(i)&&i>=0&&i<30).slice(0,hazard.fireLimit);
+ state.db={...emptyDb(),stun:state.playerStunned?1:0,burn:s.burn||0,poison:s.poison||0,bind:s.bound||{},...state.db};
+ stageBoss().hitTraits??=["toxin","kindle"];
+ delete s.fire;delete s.burn;delete s.poison;delete s.bound;
+}
+state.db??=emptyDb();
+delete state.playerStunned;
+ensureStageEnemies();
+renderAll();setView("home");save();})();
+</script></body></html>

@@ -119,7 +119,7 @@ body.player-hit-flash:after{content:"";position:fixed;z-index:999;inset:0;pointe
 .damage-float.attack-critical .attack-icon{font-size:clamp(42px,12vw,56px);filter:drop-shadow(0 0 8px #ff6a2b)}
 .damage-float.attack-followup .attack-icon{filter:drop-shadow(0 0 9px #7deaff)}
 .damage-float.attack-lifesteal .attack-icon{filter:drop-shadow(0 0 10px #ff477d)}
-.damage-float.attack-charge .attack-icon{filter:drop-shadow(0 0 10px #ffc05c)}
+.damage-float.attack-heavy .attack-icon{filter:drop-shadow(0 0 10px #ffc05c)}
 @keyframes attackIconPop{0%{opacity:0;transform:translateY(12px) scale(.45) rotate(-18deg)}65%{opacity:1;transform:translateY(-3px) scale(1.18) rotate(5deg)}100%{opacity:1;transform:translateY(0) scale(1)}}
 
 /* V2.1 mobile presentation only */
@@ -183,8 +183,78 @@ body{background:radial-gradient(ellipse at 50% 0%,#493d67 0%,#201a36 38%,#0b0b19
 .light{background:radial-gradient(circle at 32% 23%,#fffad0,#e9c34a 45%,#8b5a1f 92%)}
 .dark{background:radial-gradient(circle at 32% 23%,#eed4ff,#9864d5 45%,#38205f 92%)}
 .heart{background:radial-gradient(circle at 32% 23%,#ffe2f3,#e66ca7 45%,#8b285c 92%)}
-</style><link rel="stylesheet" href="art/moon.css"></head><body><main class="app home-mode" data-view="home">
-<header><button id="exitTraining" class="battle-exit" aria-label="保留進度並退出到養成" title="保留進度並退出到養成"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v16h6M10 12h11m-4-4 4 4-4 4"/></svg></button><span id="stageTag">第 1 關</span><div class="brand">幻龍轉珠</div><span class="pill" id="goldDisplay">🪙 100 金幣</span></header>
+</style><link rel="stylesheet" href="art/moon.css?v=strike1"></head><body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+<defs>
+ <linearGradient id="steel" x2=".85" y2=".45"><stop stop-color="#f6ffff"/><stop offset=".47" stop-color="#a9eaff"/><stop offset=".49" stop-color="#588ac6"/><stop offset="1" stop-color="#daecff"/></linearGradient>
+ <linearGradient id="gild" x2=".4" y2="1"><stop stop-color="#fffecc"/><stop offset=".45" stop-color="#ffcd55"/><stop offset="1" stop-color="#ed7413"/></linearGradient>
+ <linearGradient id="pearl" x2=".3" y2="1"><stop stop-color="white"/><stop offset=".7" stop-color="#fff8db"/><stop offset="1" stop-color="#ffeaa6"/></linearGradient>
+ <g id="shortBlade" stroke="#112542" stroke-width="1.6" stroke-linejoin="round">
+  <path d="M21 30V10L25 1L29 10V30Z" fill="url(#steel)"/><path d="M23 31H27V44H23Z" fill="#96eeff"/><path d="M17 29L25 31L33 29L32 35H18ZM21 43H29V47H21Z" fill="url(#gild)"/>
+ </g>
+</defs>
+<symbol id="i-normal" viewBox="0 0 50 50">
+ <g transform="rotate(42 25 25)"><path fill="url(#steel)" stroke="#154578" d="M20 32V10L25 0L30 10V32Z"/><path fill="url(#gild)" d="M13 29L25 31L37 29V35H28V45H30V49H20V45H22V35H13Z"/><path stroke="white" d="M25 4V29"/></g>
+</symbol>
+<symbol id="i-combo" viewBox="0 0 50 50">
+ <use href="#shortBlade" transform="rotate(-48 25 28)"/><use href="#shortBlade" transform="rotate(48 25 28)"/><use href="#shortBlade"/>
+</symbol>
+<symbol id="i-critical" viewBox="0 0 50 50">
+ <path fill="#ff4f1d" stroke="#ffb336" stroke-width="1.4" d="M3 6L19 13L23 1L30 16L47 9L40 22L49 27L35 31L43 47L27 38L18 49L15 35L1 33L10 24Z"/>
+ <path fill="#ffec57" d="M8 13L24 20L36 17L32 26L39 39L23 32L11 37L15 24Z"/>
+ <path stroke="#59212a" stroke-width="1.8" fill="url(#steel)" d="M11 31L35 6L49 1L44 15L19 39Z"/><path stroke="#fff" stroke-width="2" d="M16 34L45 5"/>
+ <path fill="url(#gild)" stroke="#582138" stroke-width="2" d="M4 25L9 22L28 41L25 46L17 39L8 49L1 42L11 33Z"/>
+</symbol>
+<symbol id="i-heavy" viewBox="0 0 50 50">
+ <g transform="rotate(32 25 24)" stroke-linejoin="round">
+ <path fill="#a54920" stroke="#ffcc69" stroke-width="3" d="M21 13H29V46H21Z"/><path stroke="#f6ac52" stroke-width="2" d="M21 32L29 29M21 38L29 35"/>
+ <path fill="url(#gild)" d="M19 43H31V49H19ZM6 8H44V24H6Z"/><path d="M10 11H40V21H10Z" fill="#704521"/>
+ <path fill="url(#steel)" stroke="#fff0ac" stroke-width="2" d="M3 5H11L15 10V22L11 27H3ZM47 5H39L35 10V22L39 27H47Z"/>
+ <path fill="url(#gild)" d="M17 5H33V27H17Z"/><path fill="#802a19" d="M25 7L32 16L25 25L18 16Z"/><path fill="#ff6633" d="M25 10L29 16L25 22L21 16Z"/><path fill="#fffcd6" d="M25 11L26 16L22 17Z"/></g>
+ <path fill="#ffdf56" d="M41 0L43 6L49 8L43 10L41 16L39 10L33 8L39 6ZM4 21L6 26L11 28L6 29L4 35L2 29L0 28L2 26Z"/>
+</symbol>
+<symbol id="i-followup" viewBox="0 0 50 50">
+ <path d="M5 6L13 37L44 45" fill="none" stroke="#d8fcff" stroke-width="2.4"/>
+ <path d="M4 5Q9 12 19 13Q34 16 37 32Q38 40 45 46" stroke="url(#gild)" stroke-width="5" fill="none"/>
+ <path stroke="#76f6ff" stroke-width="3.6" d="M6 44L41 9"/><path fill="#b5ffff" d="M47 3L40 20L35 15L30 10ZM4 37L15 30L13 39L7 46Z"/>
+</symbol>
+<symbol id="i-vampire" viewBox="0 0 50 50">
+ <path fill="#ed1c50" stroke="#ffabb7" stroke-width="2" d="M25 2C22 12 9 20 9 31A16 16 0 0 0 41 31C41 20 28 12 25 2Z"/>
+ <path d="M16 28Q12 38 24 41" stroke="#fffade" stroke-width="4" fill="none" stroke-linecap="round"/><path fill="#fff1d8" d="M35 5H41V12H48V18H41V25H35V18H28V12H35Z"/>
+</symbol>
+<symbol id="i-stun" viewBox="0 0 50 50">
+ <ellipse cx="25" cy="26" rx="23" ry="10" fill="none" stroke="#ffa23b" stroke-width="3" transform="rotate(-17 25 26)"/>
+ <path fill="#ffe970" d="M15 2L19 10L28 11L21 18L23 27L15 22L7 27L9 18L2 11L11 10ZM35 21L39 29L48 30L41 37L43 46L35 41L27 46L29 37L22 30L31 29Z"/>
+</symbol>
+<symbol id="i-coin" viewBox="0 0 50 50"><circle cx="25" cy="25" r="22" fill="url(#gild)" stroke="#fff4b5" stroke-width="2"/><circle cx="25" cy="25" r="16" stroke="#99502a" fill="none" stroke-width="3"/><path fill="#fff5ab" d="M25 11L35 25L25 39L15 25Z"/></symbol>
+<symbol id="i-crown" viewBox="0 0 50 50"><path fill="url(#gild)" d="M2 11L15 21L25 4L35 21L48 11L42 36H8ZM9 39H41V44H9Z"/><path fill="#a62329" d="M25 17L31 25L25 33L19 25Z"/></symbol>
+<symbol id="i-aim" viewBox="0 0 50 50"><circle cx="25" cy="25" r="16" stroke="#ffde81" stroke-width="5" fill="none"/><path stroke="#fff7bd" stroke-width="5" d="M25 1V16M25 34V49M1 25H16M34 25H49"/><circle cx="25" cy="25" r="4" fill="#ffe885"/></symbol>
+<symbol id="i-gate" viewBox="0 0 50 50"><path fill="currentColor" fill-rule="evenodd" d="M2 8H8V13H13V8H18V16H32V8H37V13H42V8H48V20L44 25V44H6V25L2 20ZM18 44H32V32A7 7 0 0 0 18 32Z"/></symbol>
+<symbol id="i-star" viewBox="0 0 50 50"><path fill="currentColor" d="M25 1L32 18L49 25L32 32L25 49L18 32L1 25L18 18Z"/><path stroke="currentColor" stroke-width="3" d="M8 8L42 42M42 8L8 42"/></symbol>
+<symbol id="i-book" viewBox="0 0 50 50"><path d="M3 9Q14 6 25 13Q36 6 47 9V41Q36 38 25 45Q14 38 3 41ZM25 13V45" stroke="currentColor" fill="none" stroke-width="3.5"/><path fill="currentColor" d="M14 15L16 22L22 25L16 28L14 35L12 28L6 25L12 22ZM30 19H42V22H30ZM30 28H39V31H30Z"/></symbol>
+<symbol id="i-exit" viewBox="0 0 50 50"><path stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M22 6H7V44H22M19 25H45L34 14M45 25L34 36"/></symbol>
+<symbol id="i-map" viewBox="0 0 50 50"><path stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round" d="M3 12L18 6L32 12L47 6V38L32 44L18 38L3 44ZM18 6V38M32 12V44"/><path fill="currentColor" d="M25 15L28 22L35 25L28 28L25 35L22 28L15 25L22 22Z"/></symbol>
+<symbol id="i-close" viewBox="0 0 50 50"><path stroke="currentColor" stroke-width="5" stroke-linecap="round" d="M11 11L39 39M11 39L39 11"/></symbol>
+<symbol id="i-hp" viewBox="0 0 50 50"><path fill="#4cf6c1" d="M25 45C22 41 3 29 3 17C3 4 17 1 25 12C33 1 47 4 47 17C47 29 28 41 25 45Z"/><path stroke="#125973" stroke-width="4" d="M10 24H20L24 16L28 31L32 24H40" fill="none"/></symbol>
+</svg>
+<dialog id="stagePicker" aria-labelledby="pickTitle">
+ <div class="pickHeader"><h2 id="pickTitle">選關測試</h2><button type="button" id="closePicker" aria-label="關閉選關"></button></div>
+ <p>沿用目前隊伍。測試進度與獎勵不會寫入存檔。</p>
+ <form id="pickForm" novalidate>
+  <label for="stageNumber">指定關卡</label>
+  <div class="pickRow">
+   <button type="button" id="minusStage" aria-label="上一關">−</button>
+   <input id="stageNumber" type="text" inputmode="numeric" enterkeyhint="go" autocomplete="off" required>
+   <button type="button" id="plusStage" aria-label="下一關">＋</button>
+   <button type="submit" class="gold">進入</button>
+  </div>
+  <small role="alert" id="pickError"></small>
+ </form>
+ <h3>魔王關卡</h3>
+ <div id="bossPicks"></div>
+ <p class="cycleNote">每 10 關一位魔王，第 60 關起依序輪替。</p>
+</dialog>
+<main class="app home-mode" data-view="home">
+<header><button id="exitTraining" class="battle-exit" aria-label="保留進度並退出到養成" title="保留進度並退出到養成"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H4v16h6M10 12h11m-4-4 4 4-4 4"/></svg></button><span id="stageTag">第 1 關</span><div class="brand">幻龍轉珠</div><span class="pill" id="goldDisplay"><span id="coinCount"></span></span></header>
 
 <div class="home-screen" id="homeScreen">
  <div class="crest" aria-hidden="true">✦</div>
@@ -192,27 +262,61 @@ body{background:radial-gradient(ellipse at 50% 0%,#493d67 0%,#201a36 38%,#0b0b19
  <div class="subtitle">PHANTOM ORB RPG</div>
  <button id="homeBattle" class="gold home-action">進入關卡</button>
  <button id="homeTraining" class="home-action">進入養成</button>
- <button id="restartStage" class="home-action test-action">↻ 從第一關開始（測試）</button><div class="home-progress" id="homeProgress"></div></div><section class="panel enemy-panel" id="enemyPanel"><div class="stage-intro" id="stageIntro"><span id="introStage">第 1 關</span><b id="introEnemy">緋焰幼龍</b></div><div class="enemy"></div><div class="enemy-detail-backdrop" id="enemyDetail" aria-hidden="true"><div class="enemy-detail-card"><button class="detail-close" id="closeEnemyDetail">✕</button><div class="detail-monster-icon" id="detailIcon">🐉</div><h3 id="detailName">魔物名稱</h3><div class="detail-hp" id="detailHp"></div><div class="detail-trait" id="detailTrait"></div><p id="detailDesc"></p><small>點擊其他魔物可切換攻擊目標</small></div></div></section>
-<section class="panel" id="battlePanel"><div class="row"><h2>✦ 轉珠戰鬥</h2></div><div id="stunStatus" class="stun-status hidden" role="status">🔨 暈眩中！本回合無法造成攻擊傷害，消除仍可補血。</div><div class="board-wrap"><div class="combo" id="combo"></div><div class="board" id="board"></div></div><div class="buttons"><button id="skill" class="gold">隊長技能：烈焰爆發</button></div></section>
-<section class="panel team-panel" id="teamPanel"><div class="training-nav hidden" id="trainingNav"><button id="trainingHome">返回主畫面</button><button class="gold" id="trainingBattle">繼續關卡</button></div><h2>✧ 我的五人隊伍</h2><div class="hp-caption"><b>隊伍生命</b><small class="hint" id="teamHpBarText">0 / 0</small></div><div class="bar team-health"><i id="teamHpBar"></i></div><div class="team-status-wrap"><div class="team-status-title">隊伍狀態</div><div class="team-status-bar" id="teamStatusBar"><span class="status-empty">目前沒有狀態</span></div></div><div class="team" id="team"></div></section>
+ <button id="chooseStage" class="home-action test-action" aria-haspopup="dialog">選關測試</button><div class="home-progress" id="homeProgress"></div></div><section class="panel enemy-panel" id="enemyPanel"><div class="stage-intro" id="stageIntro"><span id="introStage">第 1 關</span><b id="introEnemy">緋焰幼龍</b></div><div class="enemy"></div><div class="enemy-detail-backdrop" id="enemyDetail" aria-hidden="true"><div class="enemy-detail-card"><button class="detail-close" id="closeEnemyDetail" aria-label="關閉詳細資料"></button><div class="detail-monster-icon" id="detailIcon"></div><h3 id="detailName">魔物名稱</h3><div class="detail-hp" id="detailHp"></div><div class="detail-trait" id="detailTrait"></div><p id="detailDesc"></p><small>點擊其他魔物可切換攻擊目標</small></div></div></section>
+<section class="panel" id="battlePanel"><div class="row"><h2>✦ 轉珠戰鬥</h2></div><div id="stunStatus" class="stun-status hidden" role="status">暈眩中！本回合無法造成攻擊傷害，消除仍可補血。</div><div class="board-wrap"><div class="combo" id="combo"></div><div class="board" id="board"></div></div><div class="buttons"><button id="skill" class="gold"><span id="skillLabel"></span></button></div></section>
+<section class="panel team-panel" id="teamPanel"><div class="training-nav hidden" id="trainingNav"><button id="trainingHome">返回主畫面</button><button class="gold" id="trainingBattle">繼續關卡</button></div><h2>✧ 我的五人隊伍</h2><div class="hp-caption"><b>隊伍生命</b><small class="hint" id="teamHpBarText">0 / 0</small></div><div class="bar team-health"><i id="teamHpBar"></i></div><div class="team-status-wrap"><div class="team-status-title">隊伍狀態</div><div class="team-status-bar" id="teamStatusBar" role="status"><span class="status-empty">目前沒有狀態</span></div></div><div class="team" id="team"></div></section>
 <section class="panel" id="rosterPanel"><h2>✦ 英雄養成</h2><div class="roster" id="roster"></div></section>
 <section class="panel" id="rewardPanel"><h2>🎁 關卡獎勵與進度</h2><div class="hint">擊敗本關所有魔物後，自動結算獎勵並進入下一關。</div></section>
 <section class="panel" id="logPanel"><div class="row"><h2>📜 戰鬥紀錄</h2><button id="reset">重置存檔</button></div><div class="log" id="log">V2 冒險開始！編成隊伍並挑戰魔物吧。</div></section>
 <footer>幻龍轉珠 RPG V2 · 進度儲存在此裝置</footer></main>
 <script>
 (()=>{const $=id=>document.getElementById(id), types=["fire","water","wood","light","dark","heart"],icons={
- fire:"M22 2c2 10-10 11-8 20-3-2-4-5-4-7C-1 30 12 39 20 38c-7-4-5-10 2-16-1 6 6 7 2 15 16-6 14-24-2-35Z",
- water:"M20 2C16 10 6 19 6 25a14 14 0 0 0 28 0C34 19 24 10 20 2Zm-9 21c2 5 4 7 10 9-7 3-12-2-10-9Z",
- wood:"M36 4C26 11 3 4 6 30l-4 6 3 2C15 22 23 22 29 13c-3 9-13 14-17 19C33 39 36 18 36 4Z",
- light:"M20 0l4 14 12-6-7 11 11 2-13 4 5 10-9-6-3 11-4-12-10 6 6-10L0 20l13-4L7 6l10 7Z",
- dark:"M23 3A17.5 17.5 0 1 0 36 28C16 33 9 12 23 3ZM30 6l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z",
- heart:"M20 36C16 32 2 23 2 14 2 3 15 1 20 10 25 1 38 3 38 14 38 23 24 32 20 36Z"
+ fire:"M20 1C22 11 11 12 14 21Q9 19 9 13C-2 27 8 38 18 39C11 31 21 26 21 20C29 26 23 32 24 38C37 35 39 20 30 12Q31 18 27 19Q30 9 20 1Z",
+ water:"M20 1C16 9 6 18 6 25A14 14 0 0 0 34 25C34 18 24 9 20 1ZM10 22Q10 36 24 33Q14 31 10 22ZM20 8L24 17L20 14L17 17Z",
+ wood:"M36 3C27 9 4 3 6 29L2 36L5 38C12 24 23 23 30 12C27 22 16 26 12 32C32 39 37 17 36 3ZM12 25Q11 13 26 12Q15 16 12 25Z",
+ light:"M20 0L24 13L34 6L27 16L40 20L27 24L34 34L24 27L20 40L16 27L6 34L13 24L0 20L13 16L6 6L16 13ZM20 11L26 20L20 29L14 20Z",
+ dark:"M23 3A17.5 17.5 0 1 0 36 28C16 33 9 12 23 3ZM30 5L32 12L39 14L32 16L30 23L28 16L21 14L28 12ZM13 9Q1 23 18 33Q7 23 13 9Z",
+ heart:"M20 37C16 33 2 24 2 14C2 3 15 1 20 10C25 1 38 3 38 14C38 24 24 33 20 37ZM6 18H13L16 12L21 24L24 18H34L32 21H26L21 30L16 19L15 21H8Z"
 };
 const orbNames={fire:"火",water:"水",wood:"木",light:"光",dark:"暗",heart:"回復"};
 const heroes=[{id:"flame",name:"炎刃龍",face:"🐲",type:"fire",atk:42,hp:160,skill:"炎龍爆發",desc:"造成 220 點火屬性傷害",power:220},{id:"tide",name:"潮汐姬",face:"🧜‍♀️",type:"water",atk:35,hp:210,skill:"潮汐治癒",desc:"恢復隊伍 180 點生命",power:180},{id:"forest",name:"森語使",face:"🧝‍♀️",type:"wood",atk:38,hp:190,skill:"森林祝福",desc:"造成 150 傷害並恢復 80 生命",power:150},{id:"star",name:"星光騎士",face:"🛡️",type:"light",atk:48,hp:180,skill:"星光斬",desc:"造成 260 點光屬性傷害",power:260},{id:"shade",name:"夜影魔導",face:"🧙",type:"dark",atk:52,hp:145,skill:"暗影侵蝕",desc:"造成 300 點暗屬性傷害",power:300},{id:"bloom",name:"花靈祭司",face:"🌸",type:"heart",atk:25,hp:230,skill:"花之祈禱",desc:"恢復隊伍 260 點生命",power:260}];
 let state={owned:heroes.map(h=>h.id),team:["flame","tide","forest","star","shade"],levels:{},gold:100,stage:1,wins:0,playerHp:0,enemyHp:800,stageEnemyTotal:0,stageEnemyNo:1,board:[],skillReady:true,lastClearStats:null,targetEnemy:0};
 heroes.forEach(h=>state.levels[h.id]=1);
-const enemyList=[["緋焰幼龍","🐉",800],["蒼潮巨鯊","🦈",1100],["翠森巨獸","🦖",1450],["星輝守望者","🪽",1800],["暗月魔龍","🐲",2300]];const enemyTraits=[{id:"followup",label:"🏹 追打",desc:"任意魔物發動攻擊後，追加一次自身攻擊力 0.5 倍的追打"},{id:"vampire",label:"🩸 吸血",desc:"每次攻擊吸收傷害的 30% 恢復生命"}];const enemyIntents=[{id:"critical",label:"💥 爆擊",desc:"本次攻擊必定暴擊，傷害提升 2 倍"},{id:"combo",label:"⚔️ 連擊",desc:"每第 3 次反擊必定連擊 2 下"},{id:"charge",label:"🔨 蓄力",desc:"反擊倒數額外增加 1 回合；攻擊後使我方暈眩 1 回合"}];function rollEnemyTrait(){return Math.random()<.75?enemyTraits[Math.floor(Math.random()*enemyTraits.length)]:null}function rollEnemyIntent(){return enemyIntents[Math.floor(Math.random()*enemyIntents.length)].id}function applyEnemyTrait(e){const legacy={rage:"critical",swift:"combo",charge:"charge"};if(legacy[e.trait]){e.attackIntent=e.attackIntent||legacy[e.trait];e.trait="normal"}if(!e.trait){const t=rollEnemyTrait();e.trait=t?.id||"normal"}else if(e.trait!=="normal"&&!["followup","vampire"].includes(e.trait))e.trait="normal";if(!e.attackIntent||!enemyIntents.some(x=>x.id===e.attackIntent))e.attackIntent=rollEnemyIntent();const t=enemyTraits.find(x=>x.id===e.trait);["暴怒的","迅捷的","嗜血的","追打的","蓄力的"].forEach(prefix=>{if(e.name.startsWith(prefix))e.name=e.name.slice(prefix.length)});e.traitName=t?.label||"無特殊狀態";e.traitDesc=t?.desc||"沒有附加特殊狀態";e.intentName=enemyIntents.find(x=>x.id===e.attackIntent)?.label||"攻擊";e.intentDesc=enemyIntents.find(x=>x.id===e.attackIntent)?.desc||"一般攻擊";if(!e.swiftCount)e.swiftCount=0;return e}
+function icon(id){
+ return '<svg class="sigil sigil-'+id+'" aria-hidden="true" viewBox="0 0 50 50"><use href="#i-'+id+'"/></svg>';
+}
+const labels={normal:"普攻",combo:"連擊",critical:"爆擊",heavy:"重擊",followup:"追打",vampire:"吸血"};
+const battleIconMap=Object.fromEntries(Object.entries(labels).map(([key,label])=>[key,{icon:icon(key),label}]));
+const bossRoster=[
+ {name:"獄炎鬼王",art:11,trait:"normal",moves:["heavy"]},
+ {name:"滄海女王",art:12,trait:"vampire",moves:["combo"]},
+ {name:"雷霆獅王",art:13,trait:"followup",moves:["critical"]},
+ {name:"荊棘巨像",art:14,trait:"vampire",moves:["heavy"]},
+ {name:"蝕日帝君",art:15,trait:"normal",moves:["heavy","combo","critical"]}
+];
+function bossFor(stage){return bossRoster[(stage/10-1)%bossRoster.length]}
+function bossPlan(boss){
+ const moves=boss.moves.map(key=>labels[key]).join(" → ");
+ return moves+(boss.trait==="normal"?"":" ＋ "+labels[boss.trait]);
+}
+function createBoss(stage){
+ const spec=bossFor(stage),hp=Math.max(1,Math.round((5000+stage*650)*0.1));
+ return applyEnemyTrait({name:spec.name,hp,max:hp,boss:true,trait:spec.trait,moveIndex:0,
+  attackIntent:spec.moves[0],counter:randomCounter(),counterMax:4});
+}
+function advanceBossMove(enemy){
+ const moves=bossFor(state.stage).moves;
+ enemy.moveIndex=(enemy.moveIndex+1)%moves.length;
+ enemy.attackIntent=moves[enemy.moveIndex];
+}
+let regularState=null;
+let introTimer;
+const enemyList=[["緋焰幼龍","🐉",800],["蒼潮巨鯊","🦈",1100],["翠森巨獸","🦖",1450],["星輝守望者","🪽",1800],["暗月魔龍","🐲",2300]];
+const enemyTraits=[{id:"followup",label:"追打",desc:"任意魔物發動攻擊後，追加一次自身攻擊力 0.5 倍的追打"},{id:"vampire",label:"吸血",desc:"每次攻擊吸收傷害的 30% 恢復生命"}];
+const enemyIntents=[{id:"critical",label:"爆擊",desc:"本次攻擊造成 2 倍傷害。"},{id:"combo",label:"連擊",desc:"每第 3 次反擊必定連擊 2 下"},{id:"heavy",label:"重擊",desc:"倒數歸零立即打暈隊伍。下一回合攻擊無效，仍可回血。"}];
+function rollEnemyTrait(){return Math.random()<.75?enemyTraits[Math.floor(Math.random()*enemyTraits.length)]:null}
+function rollEnemyIntent(){return enemyIntents[Math.floor(Math.random()*enemyIntents.length)].id}
+function applyEnemyTrait(e){if(e.attackIntent==="charge")e.attackIntent="heavy";const legacy={rage:"critical",swift:"combo",charge:"heavy"};if(legacy[e.trait]){e.attackIntent=e.attackIntent||legacy[e.trait];e.trait="normal"}if(!e.trait){const t=rollEnemyTrait();e.trait=t?.id||"normal"}else if(e.trait!=="normal"&&!["followup","vampire"].includes(e.trait))e.trait="normal";if(!e.attackIntent||!enemyIntents.some(x=>x.id===e.attackIntent))e.attackIntent=rollEnemyIntent();const t=enemyTraits.find(x=>x.id===e.trait);["暴怒的","迅捷的","嗜血的","追打的","蓄力的"].forEach(prefix=>{if(e.name.startsWith(prefix))e.name=e.name.slice(prefix.length)});e.traitName=t?.label||"無特殊狀態";e.traitDesc=t?.desc||"沒有附加特殊狀態";e.intentName=enemyIntents.find(x=>x.id===e.attackIntent)?.label||"攻擊";e.intentDesc=enemyIntents.find(x=>x.id===e.attackIntent)?.desc||"一般攻擊";if(e.boss&&e.attackIntent==="combo")e.intentDesc="連續攻擊 2 次。";if(!e.swiftCount)e.swiftCount=0;return e}
 let dragging=false,resolving=false,last=-1,path=[];
 let comboTimer;
 function hideCombo(){
@@ -221,25 +325,32 @@ function hideCombo(){
 }
 const hero=id=>heroes.find(h=>h.id===id),lv=id=>state.levels[id]||1,team=()=>state.team.map(hero).filter(Boolean),maxHp=()=>team().reduce((n,h)=>n+h.hp+(lv(h.id)-1)*25,0),atk=()=>team().reduce((n,h)=>n+h.atk+(lv(h.id)-1)*8,0);
 function log(s){$("log").textContent=s+"　"+$("log").textContent;$("log").textContent=$("log").textContent.slice(0,700)}
-function save(){try{localStorage.setItem("phantom-orb-v2",JSON.stringify(state))}catch(e){}}
+function save(){if(regularState)return;try{localStorage.setItem("phantom-orb-v2",JSON.stringify(state))}catch(e){}}
 function load(){try{let x=JSON.parse(localStorage.getItem("phantom-orb-v2"));if(x&&x.team&&x.levels)state={...state,...x}}catch(e){}}
-function stats(){let hp=maxHp();if(!state.playerHp||state.playerHp>hp)state.playerHp=hp;$("teamHpBarText").textContent=state.playerHp+" / "+hp;$("teamHpBar").style.width=Math.max(0,Math.min(100,state.playerHp/hp*100))+"%";$("stageTag").textContent="第 "+state.stage+" 關";$("goldDisplay").textContent=state.gold+" 金幣"}
-function currentEnemyIndex(){return (state.stage-1)%enemyList.length}function enemyMaxHp(){let base=enemyList[currentEnemyIndex()][2]+Math.max(0,state.stage-5)*400;return Math.round(base)}function makeStageEnemies(){let testMechanics=state.stage<=5,count=testMechanics?3:1+Math.floor(Math.random()*3),arr=[];for(let i=0;i<count;i++){let e=enemyList[(state.stage+i-1)%enemyList.length],hp=Math.max(1,Math.round((e[2]+Math.max(0,state.stage-5)*400)*(1+i*.12)*0.1)),trait=testMechanics?enemyTraits[(state.stage+i-1)%enemyTraits.length].id:undefined,intent=enemyIntents[(state.stage+i-1)%enemyIntents.length].id;arr.push(applyEnemyTrait({name:e[0],icon:e[1],hp,max:hp,boss:false,trait,attackIntent:intent,counter:randomCounter(),counterMax:4}))}if(state.stage%10===0){let hp=Math.max(1,Math.round((5000+state.stage*650)*0.1));arr.push(applyEnemyTrait({name:"第 "+state.stage+" 關守關魔王",icon:"👹",hp,max:hp,boss:true,counter:randomCounter(),counterMax:4}))}arr.forEach(e=>{if(e.trait==="charge")e.counter++});state.enemyParty=arr;state.stageEnemyTotal=arr.length;state.stageEnemyNo=1;state.targetEnemy=0;state.enemyHp=arr[0].hp}function ensureStageEnemies(){if(!state.stageEnemyTotal)makeStageEnemies();if(!state.stageEnemyNo)state.stageEnemyNo=1;if(!Array.isArray(state.enemyParty)||!state.enemyParty.length){makeStageEnemies()}if(state.stage<=5&&state.enemyParty.length!==3)makeStageEnemies();state.enemyParty.forEach((e,i)=>{if(typeof e.counter!=="number")e.counter=randomCounter();if(typeof e.counterMax!=="number")e.counterMax=4;if(state.stage<=5&&!e.boss){e.trait=enemyTraits[(state.stage+i-1)%enemyTraits.length].id;e.attackIntent=enemyIntents[(state.stage+i-1)%enemyIntents.length].id}applyEnemyTrait(e)});if(!Number.isInteger(state.targetEnemy)||!state.enemyParty[state.targetEnemy]||state.enemyParty[state.targetEnemy].hp<=0)state.targetEnemy=Math.max(0,state.enemyParty.findIndex(e=>e.hp>0))}function applyDamageToEnemies(startIndex,amount){if(state.playerStunned)return{hits:[],remaining:Math.max(0,Math.round(amount)),applied:0};let remaining=Math.max(0,Math.round(amount)),hits=[];for(let i=Math.max(0,startIndex);i<(state.enemyParty||[]).length&&remaining>0;i++){const enemy=state.enemyParty[i];if(!enemy||enemy.hp<=0)continue;const dealt=Math.min(enemy.hp,remaining);enemy.hp=Math.max(0,enemy.hp-dealt);remaining-=dealt;hits.push({index:i,damage:dealt,enemy})}state.targetEnemy=state.enemyParty.findIndex(e=>e.hp>0);state.enemyHp=state.enemyParty[state.targetEnemy]?.hp||0;return{hits,remaining,applied:hits.reduce((n,h)=>n+h.damage,0)}}function showStageIntro(){let alive=(state.enemyParty||[]).filter(e=>e.hp>0);$("introStage").textContent="第 "+state.stage+" 關 · "+alive.length+" 隻魔物";$("introEnemy").textContent=state.stage%10===0?"Boss 出現！":"魔物來襲！";let el=$("stageIntro");el.classList.remove("show");void el.offsetWidth;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1750)}
+function stats(){let hp=maxHp();if(!state.playerHp||state.playerHp>hp)state.playerHp=hp;$("teamHpBarText").textContent=state.playerHp+" / "+hp;$("teamHpBar").style.width=Math.max(0,Math.min(100,state.playerHp/hp*100))+"%";$("stageTag").textContent="第 "+state.stage+" 關";$("coinCount").textContent=state.gold.toLocaleString("zh-TW")}
+function currentEnemyIndex(){return (state.stage-1)%enemyList.length}function enemyMaxHp(){let base=enemyList[currentEnemyIndex()][2]+Math.max(0,state.stage-5)*400;return Math.round(base)}
+function makeStageEnemies(){let testMechanics=state.stage<=5,count=testMechanics?3:1+Math.floor(Math.random()*3),arr=[];for(let i=0;i<count;i++){let e=enemyList[(state.stage+i-1)%enemyList.length],hp=Math.max(1,Math.round((e[2]+Math.max(0,state.stage-5)*400)*(1+i*.12)*0.1)),trait=testMechanics?enemyTraits[(state.stage+i-1)%enemyTraits.length].id:undefined,intent=enemyIntents[(state.stage+i-1)%enemyIntents.length].id;arr.push(applyEnemyTrait({name:e[0],icon:e[1],hp,max:hp,boss:false,trait,attackIntent:intent,counter:randomCounter(),counterMax:4}))}
+if(state.stage%10===0)arr.push(createBoss(state.stage));
+state.enemyParty=arr;state.stageEnemyTotal=arr.length;state.stageEnemyNo=1;state.targetEnemy=0;state.enemyHp=arr[0].hp}
+function ensureStageEnemies(){if(!state.stageEnemyTotal)makeStageEnemies();if(!state.stageEnemyNo)state.stageEnemyNo=1;if(!Array.isArray(state.enemyParty)||!state.enemyParty.length){makeStageEnemies()}if(state.stage<=5&&state.enemyParty.length!==3)makeStageEnemies();state.enemyParty.forEach((e,i)=>{if(typeof e.counter!=="number")e.counter=randomCounter();if(typeof e.counterMax!=="number")e.counterMax=4;if(state.stage<=5&&!e.boss){e.trait=enemyTraits[(state.stage+i-1)%enemyTraits.length].id;e.attackIntent=enemyIntents[(state.stage+i-1)%enemyIntents.length].id}applyEnemyTrait(e)});if(!Number.isInteger(state.targetEnemy)||!state.enemyParty[state.targetEnemy]||state.enemyParty[state.targetEnemy].hp<=0)state.targetEnemy=Math.max(0,state.enemyParty.findIndex(e=>e.hp>0))}function applyDamageToEnemies(startIndex,amount){if(state.playerStunned)return{hits:[],remaining:Math.max(0,Math.round(amount)),applied:0};let remaining=Math.max(0,Math.round(amount)),hits=[];for(let i=Math.max(0,startIndex);i<(state.enemyParty||[]).length&&remaining>0;i++){const enemy=state.enemyParty[i];if(!enemy||enemy.hp<=0)continue;const dealt=Math.min(enemy.hp,remaining);enemy.hp=Math.max(0,enemy.hp-dealt);remaining-=dealt;hits.push({index:i,damage:dealt,enemy})}state.targetEnemy=state.enemyParty.findIndex(e=>e.hp>0);state.enemyHp=state.enemyParty[state.targetEnemy]?.hp||0;return{hits,remaining,applied:hits.reduce((n,h)=>n+h.damage,0)}}
+function showStageIntro(){let alive=(state.enemyParty||[]).filter(e=>e.hp>0);$("introStage").textContent="第 "+state.stage+" 關 · "+alive.length+" 隻魔物";$("introEnemy").textContent=state.stage%10===0?bossFor(state.stage).name+" 現身！":"魔物來襲！";let el=$("stageIntro");el.classList.remove("show");void el.offsetWidth;el.classList.add("show");clearTimeout(introTimer);introTimer=setTimeout(()=>el.classList.remove("show"),1750)}
 // Artwork is indexed separately from the saved game state.
 function portrait(slot){
  return '<span class="portrait art-'+slot+'" aria-hidden="true"></span>';
 }
 function monsterPortrait(e){
  const index=enemyList.findIndex(([name])=>e.name===name);
- return portrait(e.boss?11:6+Math.max(0,index));
+ return portrait(e.boss?bossFor(state.stage).art:6+Math.max(0,index));
 }
 function renderTeam(){$("team").innerHTML=state.team.map(id=>{let h=hero(id);return h?'<div class="hero active"><div class="face">'+portrait(heroes.indexOf(h))+'</div><b>'+h.name+'</b><small>Lv.'+lv(id)+' · '+h.atk+' 攻</small></div>':'<div class="hero">空位</div>'}).join("")}
 function renderRoster(){$("roster").innerHTML=heroes.map(h=>{let inTeam=state.team.includes(h.id),cost=lv(h.id)*45;return '<div class="unit">'+portrait(heroes.indexOf(h))+'<b>'+h.name+' · Lv.'+lv(h.id)+'</b><p>攻擊 '+(h.atk+(lv(h.id)-1)*8)+'　生命 '+(h.hp+(lv(h.id)-1)*25)+'</p><p>技能：'+h.skill+'<br>'+h.desc+'</p><div class="buttons"><button data-add="'+h.id+'" '+(inTeam?'disabled':'')+'>'+(inTeam?'已在隊伍':'編入隊伍')+'</button><button class="gold" data-up="'+h.id+'" '+(state.gold<cost?'disabled':'')+'>升級 '+cost+' 金</button></div></div>'}).join("");
 $("roster").querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{let id=b.dataset.add;if(state.team.length>=5)state.team.shift();state.team.push(id);state.playerHp=maxHp();renderAll();log(hero(id).name+" 已加入隊伍。");save()});
 $("roster").querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>{let id=b.dataset.up,cost=lv(id)*45;if(state.gold<cost)return;state.gold-=cost;state.levels[id]++;state.playerHp=Math.min(maxHp(),state.playerHp+25);renderAll();log(hero(id).name+" 升級至 Lv."+lv(id)+"！");save()})}
-function renderAll(){stats();renderTeam();renderRoster();renderBoard();renderEnemy();renderStunStatus();renderTeamStatuses()}function renderTeamStatuses(){const el=$("teamStatusBar");if(!el)return;const items=[];if(state.playerStunned)items.push({text:"🔨 暈眩 · 攻擊無效，仍可回血",kind:"debuff"});(Array.isArray(state.playerStatuses)?state.playerStatuses:[]).forEach(x=>{if(x&&x.text)items.push({text:String(x.text),kind:x.kind==="buff"?"buff":"debuff"})});el.innerHTML=items.length?items.map(x=>'<span class="status-chip '+(x.kind==="buff"?"buff":"")+'">'+x.text.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"' :"&quot;"}[c]))+'</span>').join(""):'<span class="status-empty">目前沒有狀態</span>'}function renderStunStatus(){let active=!!state.playerStunned,status=$("stunStatus"),wrap=$("battlePanel").querySelector(".board-wrap");if(status){status.classList.toggle("hidden",!active);status.textContent=active?"🔨 暈眩中！本回合攻擊傷害歸零；仍可消除回血。":" "}if(wrap)wrap.classList.toggle("stunned",active);let h=team()[0];$("skill").disabled=active&&!!h&&h.type!=="heart";if(active&&h&&h.type!=="heart")$("skill").textContent="🔒 暈眩中：攻擊技能封鎖";else if(h)$("skill").textContent="隊長技能："+(state.skillReady?h.skill:h.skill+"（已使用）")}
+function renderAll(){stats();renderTeam();renderRoster();renderBoard();renderEnemy();renderStunStatus();renderTeamStatuses()}
+function renderTeamStatuses(){const el=$("teamStatusBar");if(!el)return;const items=[];if(state.playerStunned)items.push({text:"暈眩 · 攻擊無效，仍可回血",kind:"debuff",stun:true});(Array.isArray(state.playerStatuses)?state.playerStatuses:[]).forEach(x=>{if(x&&x.text)items.push({text:String(x.text),kind:x.kind==="buff"?"buff":"debuff"})});el.innerHTML=items.length?items.map(x=>'<span class="status-chip '+(x.kind==="buff"?"buff":"")+'">'+(x.stun?icon("stun"):"")+x.text.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"' :"&quot;"}[c]))+'</span>').join(""):'<span class="status-empty">目前沒有狀態</span>'}
+function renderStunStatus(){let active=!!state.playerStunned,status=$("stunStatus"),wrap=$("battlePanel").querySelector(".board-wrap");if(status){status.classList.toggle("hidden",!active);status.textContent=active?"暈眩中！本回合攻擊傷害歸零；仍可消除回血。":" "}if(wrap)wrap.classList.toggle("stunned",active);let h=team()[0];$("skill").disabled=active&&!!h&&h.type!=="heart";if(active&&h&&h.type!=="heart")$("skillLabel").textContent="暈眩中 · 攻擊技能封鎖";else if(h)$("skillLabel").textContent="隊長技能："+(state.skillReady?h.skill:h.skill+"（已使用）")}
 function newBoard(){state.board=Array.from({length:30},()=>types[Math.floor(Math.random()*types.length)]);renderBoard()}
-function renderBoard(falling=false,origins=null){let el=$("board");el.classList.toggle("skyfall-board",falling);el.innerHTML=state.board.map((t,i)=>'<div class="orb '+t+(falling?' falling':'')+'" data-i="'+i+'" aria-label="'+orbNames[t]+'"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill-rule="evenodd" d="'+icons[t]+'"/></svg></div>').join("");el.onpointerdown=e=>{let d=e.target.closest(".orb");if(!d||resolving)return;e.preventDefault();hideCombo();dragging=true;last=+d.dataset.i;path=[last];d.classList.add("sel");try{el.setPointerCapture(e.pointerId)}catch(err){}};el.onpointerup=e=>{if(dragging)endDrag()};el.onpointercancel=e=>{if(dragging)cancelDrag()};if(falling){let cells=[...el.querySelectorAll(".orb")],pitch=cells[6]?cells[6].getBoundingClientRect().top-cells[0].getBoundingClientRect().top:cells[0]?.getBoundingClientRect().height||50;cells.forEach((cell,i)=>{let row=Math.floor(i/6),from=origins?.[i];let offset=(from===undefined?-1-row:from-row)*pitch;cell.style.transition="none";cell.style.transform="translateY("+offset+"px)";cell.style.opacity=from===undefined?".25":".72"});el.offsetHeight;cells.forEach((cell,i)=>{let row=Math.floor(i/6);setTimeout(()=>{cell.style.transition="transform .68s cubic-bezier(.18,.72,.22,1),opacity .42s ease";cell.style.transform="translateY(0)";cell.style.opacity="1"},row*55)});cells.forEach(cell=>cell.addEventListener("transitionend",e=>{if(e.propertyName==="transform"){cell.classList.remove("falling");cell.classList.add("landing");setTimeout(()=>cell.classList.remove("landing"),210)}},{once:true}));setTimeout(()=>el.classList.remove("skyfall-board"),850)}}function cancelDrag(){dragging=false;last=-1;path=[];document.querySelectorAll(".orb.sel").forEach(x=>x.classList.remove("sel"))}function enter(i){if(!dragging||resolving||i===last)return;[state.board[last],state.board[i]]=[state.board[i],state.board[last]];last=i;path.push(i);renderBoard();let el=$("board").querySelector('[data-i="'+i+'"]');if(el)el.classList.add("sel")}
+function renderBoard(falling=false,origins=null){let el=$("board");el.classList.toggle("skyfall-board",falling);el.innerHTML=state.board.map((t,i)=>'<div class="orb '+t+(falling?' falling':'')+'" data-i="'+i+'" aria-label="'+orbNames[t]+'"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill-rule="evenodd" d="'+icons[t]+'"/></svg></div>').join("");el.onpointerdown=e=>{let d=e.target.closest(".orb");if(!d||resolving||stageAdvancing||checkStageClear())return;e.preventDefault();hideCombo();dragging=true;last=+d.dataset.i;path=[last];d.classList.add("sel");try{el.setPointerCapture(e.pointerId)}catch(err){}};el.onpointerup=e=>{if(dragging)endDrag()};el.onpointercancel=e=>{if(dragging)cancelDrag()};if(falling){let cells=[...el.querySelectorAll(".orb")],pitch=cells[6]?cells[6].getBoundingClientRect().top-cells[0].getBoundingClientRect().top:cells[0]?.getBoundingClientRect().height||50;cells.forEach((cell,i)=>{let row=Math.floor(i/6),from=origins?.[i];let offset=(from===undefined?-1-row:from-row)*pitch;cell.style.transition="none";cell.style.transform="translateY("+offset+"px)";cell.style.opacity=from===undefined?".25":".72"});el.offsetHeight;cells.forEach((cell,i)=>{let row=Math.floor(i/6);setTimeout(()=>{cell.style.transition="transform .68s cubic-bezier(.18,.72,.22,1),opacity .42s ease";cell.style.transform="translateY(0)";cell.style.opacity="1"},row*55)});cells.forEach(cell=>cell.addEventListener("transitionend",e=>{if(e.propertyName==="transform"){cell.classList.remove("falling");cell.classList.add("landing");setTimeout(()=>cell.classList.remove("landing"),210)}},{once:true}));setTimeout(()=>el.classList.remove("skyfall-board"),850)}}function cancelDrag(){dragging=false;last=-1;path=[];document.querySelectorAll(".orb.sel").forEach(x=>x.classList.remove("sel"))}function enter(i){if(!dragging||resolving||i===last)return;[state.board[last],state.board[i]]=[state.board[i],state.board[last]];last=i;path.push(i);renderBoard();let el=$("board").querySelector('[data-i="'+i+'"]');if(el)el.classList.add("sel")}
 document.addEventListener("pointermove",e=>{if(!dragging)return;let d=document.elementFromPoint(e.clientX,e.clientY)?.closest?.(".orb");if(d)enter(+d.dataset.i)});
 function matchGroups(){let lines=[];for(let r=0;r<5;r++)for(let c=0;c<6;c++){let t=state.board[r*6+c],n=1;while(c+n<6&&state.board[r*6+c+n]===t)n++;if(t&&n>=3)lines.push(new Set(Array.from({length:n},(_,k)=>r*6+c+k)))}for(let c=0;c<6;c++)for(let r=0;r<5;r++){let t=state.board[r*6+c],n=1;while(r+n<5&&state.board[(r+n)*6+c]===t)n++;if(t&&n>=3)lines.push(new Set(Array.from({length:n},(_,k)=>(r+k)*6+c)))}let groups=[];for(let line of lines){let joined=[];for(let i=0;i<groups.length;i++)if([...line].some(v=>groups[i].has(v)))joined.push(i);if(!joined.length)groups.push(line);else{let merged=new Set(line);joined.reverse().forEach(i=>{groups[i].forEach(v=>merged.add(v));groups.splice(i,1)});groups.push(merged)}}let all=new Set();groups.forEach(g=>g.forEach(v=>all.add(v)));return{all,groups}}
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -249,6 +360,7 @@ async function endDrag(){
  document.querySelectorAll(".orb.sel").forEach(x=>x.classList.remove("sel"));
  if(resolving)return;
  resolving=true;
+ $("exitTraining").disabled=true;
  let loops=0,chain=0,comboCount=0,damage=0,heal=0,skyfall=0,clearGroupCount=0,clearedOrbCount=0,groupBreakdown=[];
  state.lastClearStats={groups:0,orbs:0,chains:0,combos:0,byChain:[]};
  const comboEl=$("combo");comboEl.classList.remove("skyfall");
@@ -259,7 +371,7 @@ async function endDrag(){
    loops++;chain++;comboCount+=groups.length;clearGroupCount+=groups.length;clearedOrbCount+=m.size;
    groupBreakdown.push({chain,groups:groups.length,orbs:m.size,groupSizes:groups.map(g=>g.size)});
    state.lastClearStats={groups:clearGroupCount,orbs:clearedOrbCount,chains:chain,combos:comboCount,byChain:groupBreakdown};
-   if(chain>1){skyfall++;comboEl.classList.add("skyfall");comboEl.textContent="✨ 天降追加！ "+comboCount+" Combo"}
+   if(chain>1){skyfall++;comboEl.classList.add("skyfall");comboEl.innerHTML=icon("star")+" 天降追加！ "+comboCount+" Combo"}
    else comboEl.textContent=comboCount+" Combo";
    groups.forEach((group,groupIndex)=>group.forEach(i=>{
     const t=state.board[i];
@@ -293,11 +405,11 @@ async function endDrag(){
   let target=state.enemyParty?.[state.targetEnemy];if(!target||target.hp<=0){state.targetEnemy=state.enemyParty.findIndex(e=>e.hp>0);target=state.enemyParty[state.targetEnemy]}const attackedIndex=state.targetEnemy;const damageResult=applyDamageToEnemies(attackedIndex,damage);
   if(stunnedTurn){log("🔨 暈眩效果已消耗：本回合攻擊已完全封鎖。");state.playerStunned=false;renderStunStatus();renderTeamStatuses()}
   state.playerHp=Math.min(maxHp(),state.playerHp+heal);
-  comboEl.textContent=comboCount+" Combo！"+(stunnedTurn?"　🔨暈眩：攻擊無效":(isCritical?"　💥暴擊！":""));
+  comboEl.innerHTML=comboCount+" Combo！"+(stunnedTurn?icon("stun")+"攻擊無效":(isCritical?icon("critical")+"爆擊！":""));
   log(comboCount+" Combo"+(stunnedTurn?"，🔨暈眩使攻擊完全失效":(isCritical?"，💥暴擊 3 倍傷害":"，造成 "+damage+" 傷害"))+(heal?"，恢復 "+heal+" 生命。":"。"));
   renderEnemy();damageResult.hits.forEach(hit=>showEnemyDamage(hit.index,hit.damage,isCritical,comboCount>=2?"combo":"normal"));if(damageResult.remaining>0)log("剩餘傷害 "+damageResult.remaining+" 點，已無其他存活魔物可承受。");
   if(checkStageClear()){
-   comboEl.textContent+="　魔物倒下！";save();
+   comboEl.append("　魔物倒下！");save();
    await wait(300);if(checkStageClear())win();
   }else{
    state.targetEnemy=state.enemyParty.findIndex(enemy=>enemy.hp>0);
@@ -313,16 +425,37 @@ async function endDrag(){
   clearTimeout(comboTimer);
   comboTimer=setTimeout(hideCombo,1450);
   resolving=false;
+  $("exitTraining").disabled=false;
   if(checkStageClear()&&!stageAdvancing){setTimeout(()=>{if(checkStageClear())win()},120)}
  }
 }
 document.addEventListener("pointerup",()=>{if(dragging)endDrag()});document.addEventListener("pointercancel",()=>{if(dragging)cancelDrag()});document.addEventListener("visibilitychange",()=>{if(document.hidden&&dragging)cancelDrag()});
-function openEnemyDetail(i){let e=state.enemyParty[i];if(!e)return;$("detailIcon").innerHTML=monsterPortrait(e);$("detailName").textContent=(e.boss?"👑 BOSS · ":"")+e.name;$("detailHp").textContent="生命值："+Math.max(0,e.hp)+" / "+e.max;$("detailTrait").textContent="特殊狀態："+(e.traitName||"無特殊狀態")+"｜"+(e.traitDesc||"沒有附加特殊狀態");$("detailDesc").textContent=e.hp<=0?"此魔物已被擊敗。":"攻擊意圖："+(e.intentName||"攻擊")+"｜"+(e.intentDesc||"一般攻擊")+"。反擊倒數："+e.counter+" 回合。"+(e.attackIntent==="combo"?" 已觸發連擊次數："+(e.swiftCount||0)+"。":"");$("enemyDetail").classList.add("show");$("enemyDetail").setAttribute("aria-hidden","false")}function closeEnemyDetail(){$("enemyDetail").classList.remove("show");$("enemyDetail").setAttribute("aria-hidden","true")}
+
+function openEnemyDetail(i){
+ const e=state.enemyParty[i];
+ if(!e)return;
+ $("detailIcon").innerHTML=monsterPortrait(e);
+ $("detailName").textContent=e.name;
+ if(e.boss)$("detailName").insertAdjacentHTML("afterbegin",icon("crown"));
+ $("detailHp").textContent="生命值　"+Math.max(0,e.hp)+" / "+e.max;
+ const trait=$("detailTrait");
+ trait.textContent=e.trait==="normal"?"無特殊狀態":labels[e.trait]+"　"+e.traitDesc;
+ if(e.trait!=="normal")trait.insertAdjacentHTML("afterbegin",icon(e.trait));
+ const desc=$("detailDesc");
+ desc.textContent=e.hp<=0?"此魔物已被擊敗。":labels[e.attackIntent]+" · "+e.counter+" 回合後\n"+e.intentDesc;
+ if(e.hp>0){
+  desc.insertAdjacentHTML("afterbegin",icon(e.attackIntent));
+  if(e.boss&&bossFor(state.stage).moves.length>1)desc.append("\n循環順序　"+bossPlan(bossFor(state.stage)));
+ }
+ $("enemyDetail").classList.add("show");
+ $("enemyDetail").setAttribute("aria-hidden","false");
+}
+function closeEnemyDetail(){$("enemyDetail").classList.remove("show");$("enemyDetail").setAttribute("aria-hidden","true")}
 function renderEnemy(){
-ensureStageEnemies();let alive=(state.enemyParty||[]).filter(e=>e.hp>0);$("stageTag").textContent="第 "+state.stage+" 關 · "+alive.length+" 隻魔物";let wrap=$("enemyPanel").querySelector(".enemy");
+ensureStageEnemies();let alive=(state.enemyParty||[]).filter(e=>e.hp>0);$("stageTag").textContent=regularState?"測試 · 第 "+state.stage+" 關":"第 "+state.stage+" 關 · "+alive.length+" 隻魔物";let wrap=$("enemyPanel").querySelector(".enemy");
 const oldCards=wrap.party===state.enemyParty?[...wrap.children]:[];
 wrap.party=state.enemyParty;
-wrap.innerHTML=(state.enemyParty||[]).map((e,i)=>{let pct=Math.max(0,e.hp/e.max*100),selected=i===state.targetEnemy;return '<div class="enemy-unit trait-'+(e.trait||"normal")+' '+(e.boss?"boss":"")+(e.hp<=0?" defeated":"")+(selected?" selected":"")+'" data-target="'+i+'"><div class="hp-caption"><b>'+(e.boss?"守關魔王":e.name)+(selected?'<span class="aim" aria-label="鎖定">◆</span>':"")+'</b><small>HP '+e.hp+' / '+e.max+'</small></div><div class="bar enemy-health"><i data-hp-target="'+pct+'" style="width:100%"></i></div><div class="enemyicon">'+monsterPortrait(e)+'</div><div class="counter-label">'+(e.hp>0?'<span class="intent-icon">'+(({critical:battleIconMap.critical.icon,combo:battleIconMap.combo.icon,charge:battleIconMap.charge.icon}[e.attackIntent]||"🗡️"))+'</span><span class="intent-text">'+(({critical:"爆擊",combo:"連擊",charge:"蓄力"}[e.attackIntent]||"攻擊"))+' · '+e.counter+' 回合</span>':"已被擊敗")+'</div></div>'}).join("");
+wrap.innerHTML=(state.enemyParty||[]).map((e,i)=>{let pct=Math.max(0,e.hp/e.max*100),selected=i===state.targetEnemy;return '<div class="enemy-unit trait-'+(e.trait||"normal")+' '+(e.boss?"boss":"")+(e.hp<=0?" defeated":"")+(selected?" selected":"")+'" data-target="'+i+'"><div class="hp-caption"><b>'+(e.boss?icon("crown"):"")+e.name+(selected?'<span class="aim" aria-label="鎖定">'+icon("aim")+'</span>':"")+'</b><small>HP '+e.hp+' / '+e.max+'</small></div><div class="bar enemy-health"><i data-hp-target="'+pct+'" style="width:100%"></i></div><div class="enemyicon">'+monsterPortrait(e)+(e.trait==="normal"?"":'<span class="trait-icon" aria-label="'+labels[e.trait]+'">'+icon(e.trait)+'</span>')+'</div><div class="counter-label'+(e.counter===1&&e.hp>0?' imminent':'')+'">'+(e.hp>0?'<span class="intent-icon">'+battleIconMap[e.attackIntent].icon+'</span><span class="intent-text">'+labels[e.attackIntent]+' · '+e.counter+' 回合</span>':"已被擊敗")+'</div></div>'}).join("");
 // Retain damage indicators when a counterattack refreshes the same enemies.
 oldCards.forEach((old,i)=>{
  const card=wrap.children[i];
@@ -336,12 +469,87 @@ oldCards.forEach((old,i)=>{
  old.querySelectorAll(".damage-bar-loss").forEach(node=>bar.append(node));
 });
 requestAnimationFrame(()=>{wrap.querySelectorAll("[data-hp-target]").forEach(bar=>{bar.style.width=bar.dataset.hpTarget+"%"})});wrap.querySelectorAll("[data-target]").forEach(card=>card.onclick=()=>{let i=+card.dataset.target;if(state.enemyParty[i]?.hp>0){state.targetEnemy=i;state.enemyHp=state.enemyParty[i].hp;renderEnemy();save()}openEnemyDetail(i)});if(checkStageClear()&&!stageAdvancing){setTimeout(()=>{if(checkStageClear()&&!stageAdvancing)win()},180)}}$("closeEnemyDetail").onclick=closeEnemyDetail;$("enemyDetail").onclick=e=>{if(e.target===$("enemyDetail"))closeEnemyDetail()};document.addEventListener("keydown",e=>{if(e.key==="Escape")closeEnemyDetail()});
-let battleActive=false,stageAdvancing=false;function randomCounter(){return 2+Math.floor(Math.random()*3)}function advanceEnemyTurns(){let events=[],stun=false,alive=(state.enemyParty||[]).filter(e=>e.hp>0);alive.forEach(enemy=>{enemy.counter=Math.max(0,enemy.counter-1);if(enemy.counter<=0){let base=Math.round((90+state.stage*8)*(enemy.boss?1.7:1)),hits=1,critical=enemy.attackIntent==="critical";if(enemy.attackIntent==="combo"){enemy.swiftCount=(enemy.swiftCount||0)+1;if(enemy.swiftCount%3===0)hits=2}for(let n=0;n<hits;n++){let hit=Math.round(base*(critical?2:1));events.push({enemy,hit,critical,index:n+1,hits,follow:false});if(enemy.trait==="vampire"){let drained=Math.max(1,Math.round(hit*.3));enemy.hp=Math.min(enemy.max,enemy.hp+drained);log(enemy.name+" 吸取 "+drained+" 點生命！")}if(enemy.attackIntent==="charge")stun=true}enemy.counter=randomCounter()+(enemy.attackIntent==="charge"?1:0);enemy.counterMax=4}});const followupMonsters=alive.filter(e=>e.trait==="followup");events.slice().forEach(ev=>{followupMonsters.forEach(f=>{let hit=Math.max(1,Math.round((90+state.stage*8)*(f.boss?1.7:1)*.5));events.push({enemy:f,hit,critical:false,index:1,hits:1,follow:true})})});if(events.length){let total=events.reduce((n,x)=>n+x.hit,0);state.playerHp=Math.max(1,state.playerHp-total);battleEffect("teamPanel",total,true);events.forEach(x=>log(x.enemy.name+(x.follow?" 追打追加":"")+(x.critical?" 暴擊":"")+(x.hits===2?" 第 "+x.index+" 擊":"")+"，造成 "+x.hit+" 傷害！"));if(stun){state.playerStunned=true;log("🔨 蓄力重擊命中！我方進入暈眩：下一次轉珠攻擊傷害強制歸零，攻擊型隊長技能封鎖，治療仍有效。")}renderEnemy();renderStunStatus();renderTeamStatuses();save();log("敵方攻擊合計造成 "+total+" 傷害！")}}function playerCritChance(comboCount){return Math.min(0.5,Math.max(0,comboCount)*0.05)}
-const battleIconMap={normal:{icon:"🗡️",label:"普攻"},combo:{icon:'<svg viewBox="0 0 36 36" aria-hidden="true"><path transform="rotate(45 18 19)" d="M17 32v-5h-4v-3h3V7l2-5 2 5v17h3v3h-4v5z" fill="#bcfaff" stroke="#19365b"/><path transform="rotate(-45 18 19)" d="M17 32v-5h-4v-3h3V7l2-5 2 5v17h3v3h-4v5z" fill="#bcfaff" stroke="#19365b"/><path transform="rotate(0 18 19)" d="M17 32v-5h-4v-3h3V7l2-5 2 5v17h3v3h-4v5z" fill="#bcfaff" stroke="#19365b"/></svg>',label:"連擊"},critical:{icon:"<svg class=\"crit-sword-icon\" viewBox=\"0 0 96 72\" aria-hidden=\"true\"><path d=\"M48 4 55 19 73 10 67 28 91 31 72 42 84 59 61 54 51 70 43 52 21 63 28 43 5 34 28 27 22 8 42 19Z\" fill=\"#ff642b\" stroke=\"#ffd56a\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M17 57 65 9 78 3 73 18 25 66Z\" fill=\"#eaf7ff\" stroke=\"#553b5d\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M65 9 73 18 25 66 17 57Z\" fill=\"#8bb4d5\"/><path d=\"M10 62 31 41 40 50 19 70Z\" fill=\"#d8a34f\" stroke=\"#51334b\" stroke-width=\"3\"/><path d=\"M25 45 34 54\" stroke=\"#fff0b0\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>",label:"爆擊"},followup:{icon:"🏹",label:"追打"},lifesteal:{icon:"🩸🔄",label:"吸血"},charge:{icon:"<svg class=\"charge-hammer-icon\" viewBox=\"0 0 72 72\" aria-hidden=\"true\"><path d=\"M31 31 42 42 18 66 7 55Z\" fill=\"#9b633e\" stroke=\"#402b35\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M20 24 28 16 53 41 45 49Z\" fill=\"#c88b55\" stroke=\"#402b35\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M7 12 18 4 29 12 36 5 45 13 39 22 47 30 39 39 30 31 22 39 13 30 20 22Z\" fill=\"#d8e2ec\" stroke=\"#3b3545\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M7 12 18 4 29 12 36 5 45 13 39 22 47 30 39 39 30 31 22 39 13 30 20 22Z\" fill=\"#9eafc1\"/><path d=\"M7 12 18 4 29 12 36 5 45 13 39 22 47 30 39 39 30 31 22 39 13 30 20 22Z\" fill=\"none\" stroke=\"#3b3545\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M13 14 22 23M39 14 30 23\" stroke=\"#f5fbff\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>",label:"蓄力"}};
-function showEnemyDamage(index,amount,critical=false,attackType="normal"){const card=$("enemyPanel").querySelector('[data-target="'+index+'"]');if(!card||amount<=0)return;const type=critical?"critical":attackType,style=battleIconMap[type]||battleIconMap.normal;card.classList.remove("critical-hit","damage-hit");void card.offsetWidth;card.classList.add("damage-hit");setTimeout(()=>card.classList.remove("damage-hit"),900);if(critical){card.classList.add("critical-hit");setTimeout(()=>card.classList.remove("critical-hit"),950)}const bar=card.querySelector(".enemy-health");const enemy=state.enemyParty[index];if(bar&&enemy){const loss=document.createElement("i");loss.className="damage-bar-loss";const remain=Math.max(0,enemy.hp/enemy.max*100);loss.style.left=remain+"%";loss.style.width=Math.min(amount/enemy.max*100,100-remain)+"%";bar.appendChild(loss);setTimeout(()=>loss.remove(),4300)}const pop=document.createElement("div");pop.className="damage-float attack-"+type+(critical?" critical-damage":"");pop.innerHTML=critical?'<div class="crit-emblem" aria-label="爆擊"><svg class="crit-sword-icon" viewBox="0 0 96 72" aria-label="大劍爆炸圖標"><path d="M48 4 55 19 73 10 67 28 91 31 72 42 84 59 61 54 51 70 43 52 21 63 28 43 5 34 28 27 22 8 42 19Z" fill="#ff642b" stroke="#ffd56a" stroke-width="3" stroke-linejoin="round"/><path d="M17 57 65 9 78 3 73 18 25 66Z" fill="#eaf7ff" stroke="#553b5d" stroke-width="3" stroke-linejoin="round"/><path d="M65 9 73 18 25 66 17 57Z" fill="#8bb4d5"/><path d="M10 62 31 41 40 50 19 70Z" fill="#d8a34f" stroke="#51334b" stroke-width="3"/><path d="M25 45 34 54" stroke="#fff0b0" stroke-width="4" stroke-linecap="round"/></svg><i>✦</i><i>✦</i><i>✦</i></div><strong>爆擊</strong><span>-'+amount+'</span>':'<div class="attack-icon" aria-label="'+style.label+'">'+style.icon+'</div><strong>'+style.label+'</strong><span>-'+amount+'</span>';card.appendChild(pop);setTimeout(()=>pop.remove(),1500)}
-function battleEffect(target,amount,isPlayer=false){let panel=$(target);panel.classList.remove("hit","hurt");void panel.offsetWidth;panel.classList.add(isPlayer?"hurt":"hit");if(isPlayer){panel.classList.remove("hp-damage");void panel.offsetWidth;panel.classList.add("hp-damage");setTimeout(()=>panel.classList.remove("hp-damage"),850);document.body.classList.remove("player-hit-flash");void document.body.offsetWidth;document.body.classList.add("player-hit-flash");setTimeout(()=>document.body.classList.remove("player-hit-flash"),650)}let pop=document.createElement("div");pop.className="damage-float"+(isPlayer?" player-damage":"");pop.textContent="-"+amount;panel.appendChild(pop);setTimeout(()=>{pop.remove();panel.classList.remove("hit","hurt")},1250)}
-function win(){if(stageAdvancing||!checkStageClear())return;stageAdvancing=true;try{const clearedStage=state.stage;state.stageCleared=true;state.wins=(state.wins||0)+1;const reward=70+clearedStage*25;state.gold+=reward;log("第 "+clearedStage+" 關完成！獲得 "+reward+" 金幣，進入下一關。");team().forEach(h=>{if(Math.random()<.2)state.levels[h.id]++});state.playerHp=maxHp();state.stage=clearedStage+1;makeStageEnemies();newBoard();state.skillReady=true;$("skill").textContent="隊長技能："+(team()[0]?.skill||"技能");$("combo").textContent="";renderAll();save();showStageIntro()}catch(err){console.error("關卡推進錯誤",err);save()}finally{stageAdvancing=false}}function checkStageClear(){return Array.isArray(state.enemyParty)&&state.enemyParty.length>0&&state.enemyParty.every(e=>Number(e.hp)<=0)}
+let battleActive=false,stageAdvancing=false;function randomCounter(){return 2+Math.floor(Math.random()*3)}
+function advanceEnemyTurns(){let events=[],stun=false,alive=(state.enemyParty||[]).filter(e=>e.hp>0);alive.forEach(enemy=>{enemy.counter=Math.max(0,enemy.counter-1);if(enemy.counter<=0){let base=Math.round((90+state.stage*8)*(enemy.boss?1.7:1)),hits=1,critical=enemy.attackIntent==="critical";if(enemy.attackIntent==="combo"){enemy.swiftCount=(enemy.swiftCount||0)+1;if(enemy.boss||enemy.swiftCount%3===0)hits=2}for(let n=0;n<hits;n++){let hit=Math.round(base*(critical?2:1));events.push({enemy,hit,critical,index:n+1,hits,follow:false});if(enemy.trait==="vampire"){let drained=Math.max(1,Math.round(hit*.3));enemy.hp=Math.min(enemy.max,enemy.hp+drained);log(enemy.name+" 吸取 "+drained+" 點生命！")}}
+ // Heavy attacks stun on hit. All intents share the same cooldown.
+ if(enemy.attackIntent==="heavy")stun=true;
+ if(enemy.boss)advanceBossMove(enemy);
+ enemy.counter=randomCounter();
+ enemy.counterMax=4}});const followupMonsters=alive.filter(e=>e.trait==="followup");events.slice().forEach(ev=>{followupMonsters.forEach(f=>{let hit=Math.max(1,Math.round((90+state.stage*8)*(f.boss?1.7:1)*.5));events.push({enemy:f,hit,critical:false,index:1,hits:1,follow:true})})});if(events.length){let total=events.reduce((n,x)=>n+x.hit,0);state.playerHp=Math.max(1,state.playerHp-total);battleEffect("teamPanel",total,true,stun);events.forEach(x=>log(x.enemy.name+(x.follow?" 追打追加":"")+(x.critical?" 暴擊":"")+(x.hits===2?" 第 "+x.index+" 擊":"")+"，造成 "+x.hit+" 傷害！"));if(stun){state.playerStunned=true;log("🔨 重擊命中！我方進入暈眩：下一次轉珠攻擊傷害強制歸零，攻擊型隊長技能封鎖，治療仍有效。")}renderEnemy();renderStunStatus();renderTeamStatuses();save();log("敵方攻擊合計造成 "+total+" 傷害！")}}function playerCritChance(comboCount){return Math.min(0.5,Math.max(0,comboCount)*0.05)}
+function showEnemyDamage(index,amount,critical=false,attackType="normal"){const card=$("enemyPanel").querySelector('[data-target="'+index+'"]');if(!card||amount<=0)return;const type=critical?"critical":attackType,style=battleIconMap[type]||battleIconMap.normal;card.classList.remove("critical-hit","damage-hit");void card.offsetWidth;card.classList.add("damage-hit");setTimeout(()=>card.classList.remove("damage-hit"),900);if(critical){card.classList.add("critical-hit");setTimeout(()=>card.classList.remove("critical-hit"),950)}const bar=card.querySelector(".enemy-health");const enemy=state.enemyParty[index];if(bar&&enemy){const loss=document.createElement("i");loss.className="damage-bar-loss";const remain=Math.max(0,enemy.hp/enemy.max*100);loss.style.left=remain+"%";loss.style.width=Math.min(amount/enemy.max*100,100-remain)+"%";bar.appendChild(loss);setTimeout(()=>loss.remove(),4300)}const pop=document.createElement("div");pop.className="damage-float attack-"+type+(critical?" critical-damage":"");pop.innerHTML='<div class="attack-icon" aria-label="'+style.label+'">'+style.icon+'</div><strong>'+style.label+'</strong><span>-'+amount+'</span>';card.appendChild(pop);setTimeout(()=>pop.remove(),1500)}
+function battleEffect(target,amount,isPlayer=false,stun=false){let panel=$(target);panel.classList.remove("hit","hurt");void panel.offsetWidth;panel.classList.add(isPlayer?"hurt":"hit");if(isPlayer){panel.classList.remove("hp-damage");void panel.offsetWidth;panel.classList.add("hp-damage");setTimeout(()=>panel.classList.remove("hp-damage"),850);document.body.classList.remove("player-hit-flash");void document.body.offsetWidth;document.body.classList.add("player-hit-flash");setTimeout(()=>document.body.classList.remove("player-hit-flash"),650)}let pop=document.createElement("div");pop.className="damage-float"+(isPlayer?" player-damage":"");pop.textContent="-"+amount;if(stun)pop.insertAdjacentHTML("afterbegin",icon("heavy"));panel.appendChild(pop);setTimeout(()=>{pop.remove();panel.classList.remove("hit","hurt")},1250)}
+function win(){if(stageAdvancing||!checkStageClear())return;stageAdvancing=true;try{const clearedStage=state.stage;state.stageCleared=true;state.wins=(state.wins||0)+1;const reward=70+clearedStage*25;state.gold+=reward;log("第 "+clearedStage+" 關完成！獲得 "+reward+" 金幣，進入下一關。");team().forEach(h=>{if(Math.random()<.2)state.levels[h.id]++});state.playerHp=maxHp();state.stage=clearedStage+1;makeStageEnemies();newBoard();state.skillReady=true;$("skillLabel").textContent="隊長技能："+(team()[0]?.skill||"技能");$("combo").textContent="";renderAll();save();showStageIntro()}catch(err){console.error("關卡推進錯誤",err);save()}finally{stageAdvancing=false}}function checkStageClear(){return Array.isArray(state.enemyParty)&&state.enemyParty.length>0&&state.enemyParty.every(e=>Number(e.hp)<=0)}
 
-$("skill").onclick=()=>{if(!state.skillReady){log("隊長技能尚未準備完成。");return}let h=team()[0];if(!h)return;if(state.playerStunned&&h.type!=="heart"){log("🔒 暈眩中，攻擊型隊長技能無法使用；請以轉珠結束暈眩回合。");return}const stunnedAtSkill=!!state.playerStunned;hideCombo();state.skillReady=false;let skillCritical=false,skillDamage=0,hitIndex=-1,skillHits=[];if(h.type==="heart"){state.playerHp=Math.min(maxHp(),state.playerHp+h.power);if(state.playerStunned)log("💫 暈眩中仍成功補血；暈眩會持續至本回合結束。")}else if(state.playerStunned){log("💫 我方暈眩，攻擊技能失效！")}else{let target=state.enemyParty?.[state.targetEnemy];if(!target||target.hp<=0){state.targetEnemy=state.enemyParty.findIndex(e=>e.hp>0);target=state.enemyParty[state.targetEnemy]}hitIndex=state.targetEnemy;const skillCritChance=playerCritChance(state.lastClearStats?.combos||0);skillCritical=Math.random()<skillCritChance;skillDamage=h.power*(skillCritical?3:1);const skillResult=applyDamageToEnemies(hitIndex,skillDamage);skillDamage=skillResult.applied;skillHits=skillResult.hits}$("skill").textContent=h.skill+"（已使用）";log(h.type==="heart"?h.skill+" 發動！"+h.desc+(stunnedAtSkill?"　治療成功，解除暈眩！":""):h.skill+" 發動！"+h.desc+(skillCritical?"　💥暴擊 3 倍！":""));renderAll();if(hitIndex>=0)skillHits.forEach(hit=>showEnemyDamage(hit.index,hit.damage,skillCritical));save();if((state.enemyParty||[]).length&&state.enemyParty.every(enemy=>enemy.hp<=0))setTimeout(()=>{if(checkStageClear())win()},250)};function setView(view){hideCombo();window.scrollTo(0,0);battleActive=view==="battle";document.querySelector(".app").dataset.view=view;document.querySelector(".app").classList.toggle("home-mode",view==="home");const home=$("homeScreen"),battleIds=["enemyPanel","battlePanel","rewardPanel","logPanel"];home.classList.toggle("view-hidden",view!=="home");battleIds.forEach(id=>$(id).classList.toggle("view-hidden",view!=="battle"));$("teamPanel").classList.toggle("view-hidden",view==="home");$("rosterPanel").classList.toggle("view-hidden",view!=="training");if(view==="training"){$("teamPanel").classList.remove("view-hidden");$("rosterPanel").classList.remove("view-hidden")}if(view==="battle"){renderAll()}$("trainingNav").classList.toggle("hidden",view!=="training");if(view==="home"){$("homeProgress").textContent="目前進度：第 "+state.stage+" 關 · 金幣 "+state.gold}}$("restartStage").onclick=()=>{if(resolving||stageAdvancing||dragging)return;if(!confirm("重新從第一關開始？保留英雄、等級及金幣。"))return;state.stage=1;state.stageCleared=false;state.playerStunned=false;state.playerStatuses=[];state.lastClearStats=null;state.playerHp=maxHp();state.skillReady=true;makeStageEnemies();newBoard();$("combo").textContent="";$("skill").textContent="隊長技能："+(team()[0]?.skill||"技能");save();setView("battle");showStageIntro()};$("homeBattle").onclick=()=>{setView("battle");showStageIntro()};$("homeTraining").onclick=()=>setView("training");$("exitTraining").onclick=()=>{save();setView("training")};$("trainingHome").onclick=()=>{save();setView("home")};$("trainingBattle").onclick=()=>{setView("battle");showStageIntro()};$("reset").onclick=()=>{if(confirm("確定清除 V2 存檔並重新開始？")){localStorage.removeItem("phantom-orb-v2");location.reload()}};
+$("skill").onclick=()=>{if(resolving||dragging||stageAdvancing)return;if(!state.skillReady){log("隊長技能尚未準備完成。");return}let h=team()[0];if(!h)return;if(state.playerStunned&&h.type!=="heart"){log("🔒 暈眩中，攻擊型隊長技能無法使用；請以轉珠結束暈眩回合。");return}hideCombo();state.skillReady=false;let skillCritical=false,skillDamage=0,hitIndex=-1,skillHits=[];if(h.type==="heart"){state.playerHp=Math.min(maxHp(),state.playerHp+h.power);if(state.playerStunned)log("💫 暈眩中仍成功補血；暈眩會持續至本回合結束。")}else if(state.playerStunned){log("💫 我方暈眩，攻擊技能失效！")}else{let target=state.enemyParty?.[state.targetEnemy];if(!target||target.hp<=0){state.targetEnemy=state.enemyParty.findIndex(e=>e.hp>0);target=state.enemyParty[state.targetEnemy]}hitIndex=state.targetEnemy;const skillCritChance=playerCritChance(state.lastClearStats?.combos||0);skillCritical=Math.random()<skillCritChance;skillDamage=h.power*(skillCritical?3:1);const skillResult=applyDamageToEnemies(hitIndex,skillDamage);skillDamage=skillResult.applied;skillHits=skillResult.hits}$("skillLabel").textContent=h.skill+"（已使用）";log(h.type==="heart"?h.skill+" 發動！"+h.desc:h.skill+" 發動！"+h.desc+(skillCritical?"　💥暴擊 3 倍！":""));renderAll();if(hitIndex>=0)skillHits.forEach(hit=>showEnemyDamage(hit.index,hit.damage,skillCritical));save();if((state.enemyParty||[]).length&&state.enemyParty.every(enemy=>enemy.hp<=0))setTimeout(()=>{if(checkStageClear())win()},250)};
+function setView(view){hideCombo();window.scrollTo(0,0);battleActive=view==="battle";document.querySelector(".app").dataset.view=view;document.querySelector(".app").classList.toggle("home-mode",view==="home");const home=$("homeScreen"),battleIds=["enemyPanel","battlePanel","rewardPanel","logPanel"];home.classList.toggle("view-hidden",view!=="home");battleIds.forEach(id=>$(id).classList.toggle("view-hidden",view!=="battle"));$("teamPanel").classList.toggle("view-hidden",view==="home");$("rosterPanel").classList.toggle("view-hidden",view!=="training");if(view==="training"){$("teamPanel").classList.remove("view-hidden");$("rosterPanel").classList.remove("view-hidden")}if(view==="battle"){renderAll()}$("trainingNav").classList.toggle("hidden",view!=="training");if(view==="home"){$("homeProgress").textContent="目前進度：第 "+state.stage+" 關 · 金幣 "+state.gold}}
+// Test battles run on a copy. Leaving restores the party, board and pending turn.
+const picker=$("stagePicker"), stageInput=$("stageNumber");
+$("closePicker").innerHTML=$("closeEnemyDetail").innerHTML=icon("close");
+$("exitTraining").innerHTML=icon("exit");
+for(const [id,symbol] of Object.entries({homeBattle:"gate",homeTraining:"book",chooseStage:"map",trainingHome:"gate",trainingBattle:"normal",pickTitle:"map"})){
+ $(id).insertAdjacentHTML("afterbegin",icon(symbol));
+}
+$("bossPicks").innerHTML=bossRoster.map((boss,i)=>{
+ const n=(i+1)*10;
+ return '<button type="button" data-stage="'+n+'">'+portrait(boss.art)+'<span><b>'+boss.name+'</b><small>'+bossPlan(boss)+'</small></span><strong>第 '+n+' 關</strong></button>';
+}).join("");
+function openPicker(stage){
+ stageInput.value=stage;
+ $("pickError").textContent="";
+ picker.showModal();
+}
+function selectedStage(){
+ const s=stageInput.value.trim(), n=Number(s);
+ return /^[0-9]+$/.test(s)&&Number.isSafeInteger(n)&&n>=1&&n<=999999?n:null;
+}
+function enterTest(stage){
+ if(resolving||stageAdvancing||dragging)return;
+ if(stage===null){$("pickError").textContent="請輸入 1 至 999999 的整數";stageInput.focus();return}
+ picker.close();
+ regularState=state;
+ state=structuredClone(regularState);
+ Object.assign(state,{stage,stageCleared:false,playerStunned:false,playerStatuses:[],lastClearStats:null,playerHp:maxHp(),skillReady:true});
+ makeStageEnemies();
+ newBoard();
+ $("exitTraining").title="結束測試並返回選關";
+ $("exitTraining").setAttribute("aria-label",$("exitTraining").title);
+ $("exitTraining").innerHTML=icon("map");
+ setView("battle");
+ showStageIntro();
+}
+function leaveTest(){
+ const stage=state.stage;
+ closeEnemyDetail();
+ $("teamPanel").querySelectorAll(".damage-float").forEach(node=>node.remove());
+ state=regularState;
+ regularState=null;
+ $("exitTraining").title="保留進度並退出到養成";
+ $("exitTraining").setAttribute("aria-label",$("exitTraining").title);
+ $("exitTraining").innerHTML=icon("exit");
+ setView("home");
+ renderAll();
+ openPicker(stage);
+}
+$("chooseStage").onclick=()=>openPicker(state.stage);
+$("closePicker").onclick=()=>picker.close();
+stageInput.oninput=()=>{$("pickError").textContent=""};
+for(const [id,step] of [["minusStage",-1],["plusStage",1]]){
+ $(id).onclick=()=>{
+  stageInput.value=Math.max(1,Math.min(999999,(selectedStage()||1)+step));
+  $("pickError").textContent="";
+ };
+}
+$("pickForm").onsubmit=event=>{event.preventDefault();enterTest(selectedStage())};
+$("bossPicks").onclick=event=>{
+ const button=event.target.closest("[data-stage]");
+ if(button)enterTest(Number(button.dataset.stage));
+};
+
+$("goldDisplay").insertAdjacentHTML("afterbegin",icon("coin"));
+$("skill").insertAdjacentHTML("afterbegin",icon("star"));
+$("teamPanel").querySelector(".hp-caption b").insertAdjacentHTML("afterbegin",icon("hp"));
+$("rosterPanel").querySelector("h2").innerHTML=icon("book")+"英雄養成";
+$("teamPanel").querySelector("h2").innerHTML=icon("crown")+"我的五人隊伍";
+$("homeBattle").onclick=()=>{setView("battle");showStageIntro()};$("homeTraining").onclick=()=>setView("training");$("exitTraining").onclick=()=>{if(regularState){if(!resolving&&!dragging&&!stageAdvancing)leaveTest();return}save();setView("training")};$("trainingHome").onclick=()=>{save();setView("home")};$("trainingBattle").onclick=()=>{setView("battle");showStageIntro()};$("reset").onclick=()=>{if(confirm("確定清除 V2 存檔並重新開始？")){localStorage.removeItem("phantom-orb-v2");location.reload()}};
 load();$("rewardPanel").hidden=true;$("homeProgress").hidden=true;state.stageCleared=false;state.enemyParty=[];state.stageEnemyTotal=0;state.team=state.team.filter(id=>hero(id));if(!state.team.length)state.team=["flame","tide","forest","star","shade"];if(!Array.isArray(state.enemyParty)||!state.enemyParty.length){makeStageEnemies()}ensureStageEnemies();if(!state.enemyHp)state.enemyHp=enemyMaxHp();newBoard();renderAll();setView("home");})();
 </script></body></html>

@@ -33,7 +33,7 @@ button:active:not(:disabled){filter:brightness(1.18);transform:translateY(1px)}
 .home-action:not(.test-action):before,.home-action:not(.test-action):after{content:"✦";position:absolute;left:9%;top:50%;transform:translateY(-50%);font-size:15px;opacity:.8}
 .home-action:not(.test-action):after{left:auto;right:9%}
 #homeTraining{margin:1.55svh 0 .65svh}
-.app[data-view="home"] #restartStage{min-height:42px;border:0;background:none;box-shadow:none;font-size:12px;color:#c7d3e9;text-shadow:0 1px 4px #000}
+.app[data-view="home"] #chooseStage{min-height:42px;border:0;background:none;box-shadow:none;font-size:12px;color:#c7d3e9;text-shadow:0 1px 4px #000}
 @media(max-height:500px){.app.home-mode{max-width:330px}}
 /* Each panel clips a portrait from the 3 by 4 illustration sheet. */
 .portrait{display:block;position:relative;overflow:hidden;aspect-ratio:1.54;width:100%;background:#0f1a33}
@@ -91,7 +91,7 @@ button:active:not(:disabled){filter:brightness(1.18);transform:translateY(1px)}
 #teamPanel .hero small{display:block;margin-top:2px;font-size:9px}
 #battlePanel .board{padding:5px;border:1px solid #bda16f;background:linear-gradient(#16284a,#07132d);box-shadow:inset 0 0 0 2px #020b22,0 3px 8px #010314aa;gap:3px}
 #board .orb{min-width:0;position:relative;background:radial-gradient(ellipse at 50% 100%,var(--shine),transparent 44%),radial-gradient(circle at 40% 25%,var(--lit),var(--hue) 53%,var(--deep) 83%);border:1px solid var(--lit);box-shadow:inset 0 0 2px 1px #fff6,inset 0 -3px 4px #0004,0 2px 2px #000a}
-#board .orb svg{pointer-events:none;display:block;width:61%;height:61%;fill:#fffce8;filter:drop-shadow(0 1px 1px var(--deep)) drop-shadow(0 0 2px var(--deep))}
+#board .orb svg{pointer-events:none;display:block;width:61%;height:61%;fill:url(#pearl);filter:drop-shadow(0 1px 1px var(--deep)) drop-shadow(0 0 2px var(--deep))}
 #board .orb:not(.clearing):before{width:52%;height:24%;top:6%;left:14%;background:linear-gradient(#fffd,transparent)}
 #board .orb.sel{outline:3px solid #fff;z-index:5;filter:brightness(1.18)}
 .fire{--hue:#ef3819;--lit:#ffb168;--deep:#9d0520;--shine:#ffa827}
@@ -169,3 +169,84 @@ button:active:not(:disabled){filter:brightness(1.18);transform:translateY(1px)}
 @media (min-aspect-ratio:3/5) and (max-height:800px){
  .app[data-view="battle"]{max-width:max(304px,54dvh)}
 }
+
+/* Shared symbol sizes for narrow phone layouts. */
+.sigil{width:1.32em;height:1.32em;vertical-align:-.27em;pointer-events:none;flex:none;filter:drop-shadow(0 1px 1px #02061a88)}
+button>.sigil,h2>.sigil,h3>.sigil,.hp-caption b>.sigil,#detailDesc>.sigil,#detailTrait>.sigil,.status-chip .sigil{margin-right:5px}
+.home-action .sigil{width:1.16em;height:1.16em;vertical-align:-.2em;margin-right:9px;filter:none}
+#homeScreen #chooseStage{font-size:14px;letter-spacing:2px;color:#ffe5aa}
+#chooseStage .sigil{vertical-align:-.24em}
+#exitTraining .sigil,#closeEnemyDetail .sigil,#closePicker .sigil{width:23px;height:23px;margin:0}
+#goldDisplay:before,#enemyPanel .enemy-unit.boss .hp-caption b:before,#skill:before,#skill:after{display:none}
+#goldDisplay{display:flex;align-items:center;gap:5px;padding-inline:6px;max-width:100%}
+#coinCount{overflow:hidden;text-overflow:ellipsis}
+#skill .sigil{margin-right:8px;filter:none}
+#enemyPanel .enemyicon{position:relative}
+#enemyPanel .trait-icon{position:absolute;right:1px;bottom:1px;display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#071229eb;box-shadow:0 1px 3px #000;border:1px solid #ffdc91cc}
+.trait-icon .sigil{width:18px;height:18px}
+#enemyPanel .hp-caption b{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+#enemyPanel .hp-caption .sigil{width:14px;height:14px;margin-right:2px}
+#enemyPanel .aim{display:flex;align-items:center;margin-left:2px}
+#enemyPanel .aim .sigil{margin:0}
+#enemyPanel .enemy:has(> :nth-child(4)) .hp-caption .sigil{width:11px;height:11px}
+#enemyPanel .enemy:has(> :nth-child(4)) .boss.selected .hp-caption .sigil-crown{display:none}
+#enemyPanel .intent-icon .sigil{width:23px;height:23px}
+#enemyPanel .counter-label:has(.sigil-heavy){color:#ffd178}
+#enemyPanel .counter-label:has(.sigil-combo){color:#acf4ff}
+#enemyPanel .counter-label:has(.sigil-critical){color:#ffb090}
+#enemyPanel .enemy:has(> :nth-child(4)) .intent-icon .sigil{width:18px;height:19px}
+#enemyPanel .enemy:has(> :nth-child(4)) .counter-label{white-space:nowrap;flex-wrap:nowrap}
+#enemyPanel .enemy-unit .hp-caption small{overflow-wrap:anywhere}
+#detailDesc{white-space:pre-line;margin:10px 0}
+#detailTrait{font-size:14px;line-height:1.6}
+#detailDesc .sigil,#detailTrait .sigil{width:25px;height:25px;vertical-align:-7px}
+#enemyPanel .damage-float .attack-icon{letter-spacing:0}
+#teamPanel .player-damage:has(.sigil-heavy){display:flex;flex-direction:row;align-items:center;color:#ffd774!important}
+#teamPanel .player-damage .sigil-heavy{animation:smash .38s ease-out;transform-origin:35% 82%}
+@keyframes smash{from{transform:rotate(-58deg) scale(1.4)}65%{transform:rotate(16deg) scale(.9)}to{transform:rotate(0)}}
+#teamPanel .status-chip:has(.sigil-stun){background:linear-gradient(90deg,#721b34,#411739);border-color:#feab64;color:#ffe7b0;padding:3px 8px}
+#combo .sigil{width:1.12em;height:1.12em;vertical-align:-.16em}
+#board .orb svg{width:65%;height:65%}
+#board .orb:not(.clearing):after{content:"";position:absolute;inset:4%;border-radius:50%;border-bottom:1px solid #ffffff66;pointer-events:none}
+#board .orb.heart svg{width:70%;height:70%}
+
+/* Each portrait occupies one quadrant of the second sheet. */
+.art-12:before,.art-13:before,.art-14:before,.art-15:before{
+ background-image:url(bosses.webp);background-size:205% auto;
+ padding-top:calc(max(100%,var(--min-w,0px)) * 2.05);transform:translate(-50%,var(--y))
+}
+.art-12,.art-14{--cx:1%}
+.art-13,.art-15{--cx:99%}
+.art-12,.art-13{--y:-24%}
+.art-14,.art-15{--y:-73%}
+#stagePicker{box-sizing:border-box;width:min(calc(100% - 24px),398px);max-width:none;max-height:92dvh;padding:16px;border:1px solid #cfa56d;border-radius:17px;color:#f8e7bd;background:linear-gradient(155deg,#203d68,#081930 46%,#091127);box-shadow:0 20px 55px #020519cf,inset 0 0 0 4px #101d34;overscroll-behavior:contain}
+#stagePicker::backdrop{background:#02091ed9;backdrop-filter:blur(4px)}
+.pickHeader,.pickRow{display:flex;align-items:center;gap:7px}
+.pickHeader{justify-content:space-between}
+#stagePicker h2,#stagePicker h3{font-family:var(--serif);margin:0;letter-spacing:.08em;color:#ffe4ac}
+#stagePicker h2{font-size:21px}
+#stagePicker h3{font-size:15px;margin:14px 0 8px}
+#stagePicker p{color:#c6d8ef;font-size:12px;line-height:1.5;margin:7px 0 13px}
+#stagePicker .cycleNote{margin:11px 0 2px;text-align:center}
+#stagePicker label{display:block;margin:0 0 7px;font-size:14px;font-weight:700}
+#stagePicker button{min-height:42px;font-size:15px}
+#closePicker{padding:6px;width:42px}
+.pickRow button{min-width:42px;font-size:18px}
+.pickRow .gold{min-width:64px}
+#stageNumber{appearance:none;min-width:0;flex:1;text-align:center;height:43px;border:1px solid #577699;border-radius:8px;background:#060f23;color:white;font:bold 20px system-ui}
+#pickError{display:block;color:#ffb597;margin-top:6px}
+#bossPicks{display:grid;gap:6px}
+#bossPicks button{display:grid;grid-template-columns:63px 1fr auto;text-align:left;align-items:center;padding:4px 10px 4px 4px;gap:10px;background:linear-gradient(110deg,#254474,#0e1c39);border-color:#546b90;color:#ffe6b2}
+#bossPicks .portrait{height:48px;border-radius:5px;--min-w:75px}
+#bossPicks small{display:block;color:#cce2fa;font-weight:500;font-size:12px;margin-top:1px}
+#bossPicks strong{font-size:12px;color:#ffda8b}
+#bossPicks strong:after{content:" ›";font-size:17px}
+@media(max-width:350px){
+ #stagePicker{padding:12px}
+ #bossPicks button{font-size:14px;grid-template-columns:52px 1fr auto;padding-right:6px;gap:6px}
+ #bossPicks small{font-size:11px}
+ #enemyPanel .enemy:has(> :nth-child(4)) .intent-icon .sigil{width:15px}
+ #enemyPanel .enemy:has(> :nth-child(4)) .intent-text{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){#teamPanel .player-damage .sigil-heavy{animation:none}}
+#enemyPanel .counter-label.imminent{background:#77233b;color:#fff4b4;box-shadow:inset 0 0 0 1px #ff9670;border-radius:5px}

@@ -1,0 +1,88 @@
+# 開發紀錄
+
+以下依 GitHub 提交紀錄整理，時間採 UTC；保留原始提交訊息以便追溯。
+
+- 2026-12-17 · [`9ca1b80`](https://github.com/youck405-create/phantom-orb-rpg/commit/9ca1b808026ee791c2e00aaf19da92c2a268d163) — Highlight targeted orbs and animate the V3 fire conversion in sequence
+- 2026-12-17 · [`79d64b7`](https://github.com/youck405-create/phantom-orb-rpg/commit/79d64b7f48a67b2ad6a950368c22ca95068631ee) — Launch V3 with six hero skills, lava mechanics and a stage 10 finale
+- 2026-12-17 · [`00a7680`](https://github.com/youck405-create/phantom-orb-rpg/commit/00a7680a78815643f6d36daa21d3c046419f6c31) — Add boss entrances and gradual soul healing, split on-hit traits, unify debuffs and cap turn-end terrain
+- 2026-12-17 · [`5c9ced5`](https://github.com/youck405-create/phantom-orb-rpg/commit/5c9ced5d75470447abb192c0e0b11a2288f54143) — Keep the board bright during stun and show compact status emblems with turns and tap details
+- 2026-12-17 · [`5bb842e`](https://github.com/youck405-create/phantom-orb-rpg/commit/5bb842eaca6d5f4d4e3d0da36ff1a08a0bb88f21) — Make enemy strikes lethal, animate hits, count two full status turns and keep burning tiles in place
+- 2026-12-17 · [`97f3c9f`](https://github.com/youck405-create/phantom-orb-rpg/commit/97f3c9f976c2d10cfd29fab7ad6bace3b0a9f2a1) — Add three-phase Scorpion King, soul revivals, boss-only neutral affinity and board hazards
+- 2026-12-17 · [`ee3b706`](https://github.com/youck405-create/phantom-orb-rpg/commit/ee3b7065b43dcc7bff20e983ea85acd6da1ff7f3) — Use five combat elements and recovery-only hearts, animate individual matching heroes and enemy attacks
+- 2026-12-17 · [`6207e67`](https://github.com/youck405-create/phantom-orb-rpg/commit/6207e670404e831816eb8f41d4c19de45dc229d2) — Resolve affinities for each target, apply passive leader effects and show counted multi-hit attacks
+- 2026-12-17 · [`83e6ae4`](https://github.com/youck405-create/phantom-orb-rpg/commit/83e6ae44f247d471686815aaa2f763d040b1deea) — Trigger a fresh Pages deployment after duplicate artifacts on retry
+- 2026-12-17 · [`8d72c53`](https://github.com/youck405-create/phantom-orb-rpg/commit/8d72c53a07de1fb99cfeb6010432fc5110727b8b) — Add instant heavy stun, custom icon set, isolated stage picker and five rotating milestone bosses
+- 2026-12-17 · [`d2303f2`](https://github.com/youck405-create/phantom-orb-rpg/commit/d2303f220eff255485353a23933101d494560c92) — Start portrait loading on the title screen and prioritize cover art
+- 2026-12-17 · [`41a95a2`](https://github.com/youck405-create/phantom-orb-rpg/commit/41a95a2154a5003a20b9914890589386b539a439) — Refresh V2 with moonlit dragon art, illustrated cards and elemental gems; restore battle feedback
+- 2026-12-16 · [`9e8e4d2`](https://github.com/youck405-create/phantom-orb-rpg/commit/9e8e4d20ef92c1357dbb4a43c497be6c4875d697) — Add stage-one testing restart and refine fantasy UI art
+- 2026-12-16 · [`401e57e`](https://github.com/youck405-create/phantom-orb-rpg/commit/401e57ef6ee77d67d04fa0dbb5e43a49316cd8b6) — Move save-and-exit to top-left icon; keep leader skill visible
+- 2026-12-16 · [`5c0058d`](https://github.com/youck405-create/phantom-orb-rpg/commit/5c0058d39302a9367401dee8d700911c737f69d7) — V2.1 mobile battle UI polish; preserve combat logic
+- 2026-12-16 · [`9581cb7`](https://github.com/youck405-create/phantom-orb-rpg/commit/9581cb7b364baeadab3e79b545534ea4630f4204) — Fix charge stun turn flow and simplify home screen
+- 2026-12-16 · [`13cdca8`](https://github.com/youck405-create/phantom-orb-rpg/commit/13cdca868fbfe49b7e0ddc924a9e03dac33f620d) — Fix charge stun lock, team status bar, and minimal home screen
+- 2026-12-16 · [`a6f8584`](https://github.com/youck405-create/phantom-orb-rpg/commit/a6f8584a29695c6118ee2a775115537579a45ad7) — Strengthen stun damage lock, add team status bar, slow HP drain
+- 2026-12-16 · [`7d5d1a7`](https://github.com/youck405-create/phantom-orb-rpg/commit/7d5d1a75eae61d993966b2e0fbf6725162598e7a) — Separate enemy statuses from attack intents and slow HP drain
+- 2026-12-16 · [`85127e5`](https://github.com/youck405-create/phantom-orb-rpg/commit/85127e52678b0f19101b5067ddbe2f3c0adbf50f) — Block offensive leader skill during stun
+- 2026-12-16 · [`5939650`](https://github.com/youck405-create/phantom-orb-rpg/commit/5939650f8c55fc72497fc7b7122681b51ffc7ee4) — Make charge stun visible and enforce skipped attack
+- 2026-12-16 · [`ff6ee0d`](https://github.com/youck405-create/phantom-orb-rpg/commit/ff6ee0d171fef119538ae690234f5cdddff38d02) — Animate player and enemy HP bar drain
+- 2026-12-16 · [`342daa0`](https://github.com/youck405-create/phantom-orb-rpg/commit/342daa03729236380219e9012da1ccddac86d3ec) — Keep player HP bar visible during battle
+- 2026-12-16 · [`6bc474e`](https://github.com/youck405-create/phantom-orb-rpg/commit/6bc474e639152ff02871a5ef5d429102dca60f6f) — Fix saved enemy mechanics and overflow damage
+- 2026-12-16 · [`adbc504`](https://github.com/youck405-create/phantom-orb-rpg/commit/adbc50431009cb419adb6d19e07c9a7e32b9c00a) — Update enemy intent icons for mechanics
+- 2026-12-16 · [`8bffd28`](https://github.com/youck405-create/phantom-orb-rpg/commit/8bffd285d6e73f8aad2da1b9a07869e7ed3f0e7f) — Fix battle initialization JavaScript syntax
+- 2026-12-16 · [`748e73b`](https://github.com/youck405-create/phantom-orb-rpg/commit/748e73b71c00706481cef3fb7f19b7e34b71c009) — Add guaranteed mechanic enemies to first five stages
+- 2026-12-16 · [`39f67ad`](https://github.com/youck405-create/phantom-orb-rpg/commit/39f67ade698b3bd119c0d27f4d480cadc6cfa7a1) — Replace charge icon with large double-faced hammer
+- 2026-12-16 · [`a43feab`](https://github.com/youck405-create/phantom-orb-rpg/commit/a43feab41e064e03bea205452d55c908e44010b1) — Consume stun on the next player turn
+- 2026-12-16 · [`6a7e857`](https://github.com/youck405-create/phantom-orb-rpg/commit/6a7e8570868ac63b911375ecbd7a3d3cf64f3d03) — Add follow-up and charge enemy mechanics
+- 2026-12-16 · [`6e6a7b9`](https://github.com/youck405-create/phantom-orb-rpg/commit/6e6a7b91fbbe576439ef7383cd1f9a1583398e8c) — Make stage advancement recover safely after clear
+- 2026-12-16 · [`ccf7583`](https://github.com/youck405-create/phantom-orb-rpg/commit/ccf7583b74a1f0b45abf46d4debffe8c754bc964) — Add automatic stage-clear recovery after enemy rendering
+- 2026-12-16 · [`5258704`](https://github.com/youck405-create/phantom-orb-rpg/commit/525870481e7bfac437e43492a3ca304f58c766b7) — Use one combined greatsword explosion icon for critical hits
+- 2026-12-16 · [`9be8dbe`](https://github.com/youck405-create/phantom-orb-rpg/commit/9be8dbe269d29e5a3cf8f07ea1c72c2f4b09edf1) — Refine critical and combo weapon icons
+- 2026-12-16 · [`b755bca`](https://github.com/youck405-create/phantom-orb-rpg/commit/b755bca344d98f3d567d944a08a26fb16e610b2b) — Redesign battle damage mechanism icons
+- 2026-12-16 · [`653e2cb`](https://github.com/youck405-create/phantom-orb-rpg/commit/653e2cb2c68d1cf4efed6fc5b829a3dc6f14e429) — Hide progress panels and harden stage auto-advance
+- 2026-12-16 · [`0b7b961`](https://github.com/youck405-create/phantom-orb-rpg/commit/0b7b961aaf1023b1842945a336f88fb9558ed54c) — Fix stage clear flow and hide reward and battle log panels
+- 2026-12-16 · [`c3e358c`](https://github.com/youck405-create/phantom-orb-rpg/commit/c3e358c41bb8357c2c9f69894839247fb13aa61b) — Temporarily reduce enemy HP for stage progression testing
+- 2026-12-16 · [`af24402`](https://github.com/youck405-create/phantom-orb-rpg/commit/af24402a5bb4ba2f391e2cf04370abdfbb7edd72) — Repair stage advancement and training-only panels
+- 2026-12-16 · [`3f09946`](https://github.com/youck405-create/phantom-orb-rpg/commit/3f09946edcf29867ca2a839d550d8be0292b1fc3) — Fix automatic stage progression and remove battle prompts
+- 2026-12-16 · [`df9c1ed`](https://github.com/youck405-create/phantom-orb-rpg/commit/df9c1edca2af771a4394ff0e207636072dddd587) — Automate stage progression and treat no-match as idle turn
+- 2026-12-16 · [`f667cef`](https://github.com/youck405-create/phantom-orb-rpg/commit/f667ceff6e9fed1698b092544a62234eb1503391) — Restyle monster formation and add tap-for-details panel
+- 2026-12-16 · [`fdd10b2`](https://github.com/youck405-create/phantom-orb-rpg/commit/fdd10b2e63b57c94738085fabf87ba0d5e03a2b5) — Replace critical text with animated icon effect
+- 2026-12-16 · [`46833c9`](https://github.com/youck405-create/phantom-orb-rpg/commit/46833c9eaf620cadbb89ecf643187d88024c9435) — Show accurate damage for skills
+- 2026-12-16 · [`ec7aae5`](https://github.com/youck405-create/phantom-orb-rpg/commit/ec7aae5cf01dbd0cff0cec54ffa1e8aa0e2ebf2e) — Fix stage progression and clarify damage and combo summary
+- 2026-12-16 · [`ed4a257`](https://github.com/youck405-create/phantom-orb-rpg/commit/ed4a2576992c33c59201c9a0a1e3f3e2f58f26bf) — Fix monster trait labels and styling
+- 2026-12-16 · [`2b03b96`](https://github.com/youck405-create/phantom-orb-rpg/commit/2b03b9639b5cc1bfd0ea757d9a896935e71d1d30) — Add monster traits and stronger damage feedback
+- 2026-12-16 · [`753f3d5`](https://github.com/youck405-create/phantom-orb-rpg/commit/753f3d56023f187d5ea0858ba419fd23db306f17) — Make HP loss effects clearer and remove countdown bar
+- 2026-12-16 · [`5a3fda3`](https://github.com/youck405-create/phantom-orb-rpg/commit/5a3fda327f12061434721558de907c353b5bf48f) — Keep damage effects visible after battle rerender
+- 2026-12-16 · [`ff847ff`](https://github.com/youck405-create/phantom-orb-rpg/commit/ff847ffc622b6db01a8b5df06a0606f7dd3de1b1) — Scale player critical chance with combos and enhance hit effects
+- 2026-12-16 · [`d4d1d0b`](https://github.com/youck405-create/phantom-orb-rpg/commit/d4d1d0b9740f884ad7747cdb218d990f980c2a55) — Remove damage amount from orb combo display
+- 2026-12-16 · [`e46147f`](https://github.com/youck405-create/phantom-orb-rpg/commit/e46147fe8cce6cc55d727a19dd54fd9aa9b2dd33) — Show damage numbers directly on targeted monsters
+- 2026-12-16 · [`a2214d4`](https://github.com/youck405-create/phantom-orb-rpg/commit/a2214d49cb70cd9117346b4863e443cce2517a2e) — Randomize enemy counter turns and add critical hits
+- 2026-12-16 · [`1d0fb69`](https://github.com/youck405-create/phantom-orb-rpg/commit/1d0fb697b8a927ad1ada00be7d084dadc79996fa) — Use dagger icon for enemy counter turn display
+- 2026-12-16 · [`43c8d6e`](https://github.com/youck405-create/phantom-orb-rpg/commit/43c8d6ea6213cfe7f2eec5692c9b33782ae7a9a0) — Restore playable build while fixing enemy turn update
+- 2026-12-16 · [`56fdd04`](https://github.com/youck405-create/phantom-orb-rpg/commit/56fdd04a4a439a025978a5112709cc71e70d48ac) — Randomize enemy counter turns and add boss combo attacks
+- 2026-12-16 · [`ee29558`](https://github.com/youck405-create/phantom-orb-rpg/commit/ee2955840ba03c7f8dfed7482907bc61039a685d) — Change enemy counterattack timer to turn count
+- 2026-12-16 · [`3cd6c4b`](https://github.com/youck405-create/phantom-orb-rpg/commit/3cd6c4bfc530059f96023cca5ad6e24e7a5c1c00) — Add single-target enemy selection and individual counterattack timers
+- 2026-12-16 · [`d4db05c`](https://github.com/youck405-create/phantom-orb-rpg/commit/d4db05cbd2ae823f1d8e6f4ac399eb50ebe5e2f4) — Fix home screen text and add simultaneous enemies and milestone bosses
+- 2026-12-16 · [`3e5fdef`](https://github.com/youck405-create/phantom-orb-rpg/commit/3e5fdefa0c0eb7ce51ecbcc123ab7287d0fe3079) — Keep party HP details visible and remove extra team instruction text
+- 2026-12-16 · [`868d281`](https://github.com/youck405-create/phantom-orb-rpg/commit/868d281e93614ec2a74fe82093ee405c199748d5) — Add navigation between training, home, and saved battle
+- 2026-12-16 · [`6538e84`](https://github.com/youck405-create/phantom-orb-rpg/commit/6538e849a016ffb2b10eed707503f1c580d2b6ae) — Add home hub, training mode, saved battle exit, and random stage enemy counts
+- 2026-12-16 · [`6959d88`](https://github.com/youck405-create/phantom-orb-rpg/commit/6959d88b1357c61f82f87f40a71f309d958739ca) — Keep recovery silent without displaying flow error prompts
+- 2026-12-16 · [`9d95cf5`](https://github.com/youck405-create/phantom-orb-rpg/commit/9d95cf582bd27130d0a4f8f9f9b78be446ea0e23) — Make orb resolution recover safely and always unlock controls
+- 2026-12-16 · [`4af8d16`](https://github.com/youck405-create/phantom-orb-rpg/commit/4af8d16093a69f212c893b777be3580a1113c1b6) — Fix pointer capture and move combo overlay onto orb board
+- 2026-12-16 · [`cbd6829`](https://github.com/youck405-create/phantom-orb-rpg/commit/cbd68290fdbf82156b2e87550ca00a1a4fb28fe5) — Fix orb input lock and add stage intro and live gold
+- 2026-12-16 · [`3e17584`](https://github.com/youck405-create/phantom-orb-rpg/commit/3e17584e29cf9ecc7d1a1c44dfd6a183d4dd88f2) — Move enemy HP above monster portrait and simplify battle HUD
+- 2026-12-16 · [`b6b82b8`](https://github.com/youck405-create/phantom-orb-rpg/commit/b6b82b88d49ee41405fb05f71ff0de68a626a00d) — Add party and enemy HP bars with battle hit effects
+- 2026-12-16 · [`9d81f81`](https://github.com/youck405-create/phantom-orb-rpg/commit/9d81f8188f40ba81265020d7a4d0074a47534190) — Delay victory until skyfall resolution completes
+- 2026-12-16 · [`50c5965`](https://github.com/youck405-create/phantom-orb-rpg/commit/50c5965b26a67d2c608b52b32149ab3063fd38b3) — Rework battle screen into PAD-style dungeon layout
+- 2026-12-16 · [`62ec8bc`](https://github.com/youck405-create/phantom-orb-rpg/commit/62ec8bcdc7fdfcdc816a4d4360b74177d291b28a) — Animate orb gravity with position-based falling motion
+- 2026-12-16 · [`d0287eb`](https://github.com/youck405-create/phantom-orb-rpg/commit/d0287eb432ad0ee46e6cb5a7d5c63c4a0b96b22d) — Display group-based combo count during clears
+- 2026-12-16 · [`f326370`](https://github.com/youck405-create/phantom-orb-rpg/commit/f32637025ac4d0045f379cda9abfad39bd5bc544) — Count each clear group as a combo and increase group animation spacing
+- 2026-12-16 · [`6660e2b`](https://github.com/youck405-create/phantom-orb-rpg/commit/6660e2b835ccb1d84f85663c66ec7312ff6c24e9) — Sequence orb clear groups and track clear counts
+- 2026-12-16 · [`664fb6c`](https://github.com/youck405-create/phantom-orb-rpg/commit/664fb6c707562d0b552e51f348dd9229ba7cdd01) — Make orb clearing animation more pronounced
+- 2026-12-16 · [`c7b7062`](https://github.com/youck405-create/phantom-orb-rpg/commit/c7b7062826092367426de44790ef8e97a7953d06) — Enhance falling orb drop and extend match clear animation
+- 2026-12-16 · [`bf9410c`](https://github.com/youck405-create/phantom-orb-rpg/commit/bf9410cbc034663d5396e82e87acab5bfdb62c8e) — Replace bright meteor skyfall with clear match animations
+- 2026-12-16 · [`6dd2daa`](https://github.com/youck405-create/phantom-orb-rpg/commit/6dd2daae0100e472b6fc15403612972dec1b1cc2) — Make skyfall cascade animation dramatically more visible
+- 2026-12-16 · [`647c167`](https://github.com/youck405-create/phantom-orb-rpg/commit/647c167420bfcccce288b289b900f1cdacc8ff0c) — Improve skyfall drop animations and board impact effects
+- 2026-12-16 · [`e60cad6`](https://github.com/youck405-create/phantom-orb-rpg/commit/e60cad6e234043e4a9a03e3eb97b7a8b222d180e) — Add visible skyfall combo cascade system to V2
+- 2026-12-16 · [`11962a2`](https://github.com/youck405-create/phantom-orb-rpg/commit/11962a234e5789c9bf7d12bc47f08538adb18b0c) — Add Phantom Orb RPG V2 playable prototype
+- 2026-12-16 · [`ed81599`](https://github.com/youck405-create/phantom-orb-rpg/commit/ed8159910ecb71fa807337a2fe6b1721c86f60da) — Deploy site to GitHub Pages
+- 2026-12-16 · [`e4cafb4`](https://github.com/youck405-create/phantom-orb-rpg/commit/e4cafb476e7e13ffe70d54b6542f51afa109c314) — Add Firebase config placeholder
+- 2026-12-16 · [`100707a`](https://github.com/youck405-create/phantom-orb-rpg/commit/100707a2091024302087d43ea82bead5e25578a2) — Add Phantom Orb RPG V1 web game
